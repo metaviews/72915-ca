@@ -1,6 +1,21 @@
 {
-  "updated": "2026-11-27",
+  "updated": "2026-11-30",
   "profiles": [
+    {
+      "name": "Mississippi Mudds",
+      "type": "organization",
+      "place": "Carleton Place",
+      "blurb": "Carleton Place's volunteer community theatre company — music, drama and dance on stage in the historic Carleton Place Town Hall since 1973. Over 53 years the Mudds have presented more than 130 performances, from musical revues and family-friendly musicals to Broadway showcases and murder mysteries.",
+      "facts": [
+        "Founded in 1973; the company's own count is over 130 performances across 53 years — musical revues, family-friendly musicals, Broadway showcases, murder mysteries and community performances.",
+        "Its stage is set within the historic Carleton Place Town Hall, which it calls a venue for experiencing 'the magic of live theatre.'",
+        "Still active in 2026: auditions with online registration are open now, and current-show tickets sell through its box office, mudds.ticketsplease.ca."
+      ],
+      "links": [
+        {"label": "mississippimudds.ca", "url": "https://www.mississippimudds.ca/"},
+        {"label": "mudds.ticketsplease.ca", "url": "https://mudds.ticketsplease.ca/"}
+      ]
+    },
     {
       "name": "Carleton Place Canoe Club",
       "type": "organization",
