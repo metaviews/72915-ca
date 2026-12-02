@@ -1,6 +1,20 @@
 {
-  "updated": "2026-11-30",
+  "updated": "2026-12-02",
   "profiles": [
+    {
+      "name": "Lanark County Food Bank – The Hunger Stop",
+      "type": "organization",
+      "place": "Lanark County · Carleton Place",
+      "blurb": "Lanark County's food bank — non-denominational, non-political, and needs-based, providing food to everyone who asks — operating from its 'forever home' at 115 Industrial Avenue in Carleton Place since October 2026. 'Communities without Hunger' is its working motto: it runs client delivery service, food-bank gardens and drop-off programs county-wide.",
+      "facts": [
+        "Started operation in October 1988, begun by concerned Carleton Place residents during the recession of the 1980s — first from a volunteer's living room, then storefronts on Bridge and Allan Streets, 84 Mill Street (2020) and now 115 Industrial Avenue.",
+        "Sustained solely by private donations and receiving no government support — run by a volunteer board, a full-time and a part-time paid manager, and roughly 190 volunteers.",
+        "Charity registration 892308768RR0001; client service hours five days a week plus Monday/Wednesday drop-off windows, and home delivery for clients who can't shop or travel."
+      ],
+      "links": [
+        {"label": "lanarkcountyfoodbank.ca", "url": "https://lanarkcountyfoodbank.ca/"}
+      ]
+    },
     {
       "name": "Mississippi Mudds",
       "type": "organization",
