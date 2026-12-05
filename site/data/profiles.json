@@ -1,6 +1,21 @@
 {
-  "updated": "2026-12-04",
+  "updated": "2026-12-05",
   "profiles": [
+    {
+      "name": "Learning Again in Almonte",
+      "type": "organization",
+      "place": "Almonte · Mississippi Mills",
+      "blurb": "Completely volunteer-run lifelong-learning non-profit — an amalgamation of Learning In Almonte and Almonte Lectures — bringing multi-week courses and public lectures to Almonte, pay-what-you-can, with registration through its own ticketing site.",
+      "facts": [
+        "Roots go to 2008, when Carleton University professor Don Wiles launched 'Learning in Almonte'; after the Covid shutdown, a group of volunteers relaunched the tradition as Learning Again in Almonte.",
+        "Any money left at year's end is donated to local charities — 'particularly our treasured public library.'",
+        "Winter/Spring 2027 season announced: courses 'Eating Locally, All Year Long', 'Talking Across Differences' (Dr. Deborah Connors, March) and 'One Mississippi', a April celebration of the Mississippi River; lectures at the Almonte library branch (155 High St) include Dr. Val Steeves on 'Beyond the Algorithms: Revealing the True Cost of AI'."
+      ],
+      "links": [
+        {"label": "learningagainalmonte.ca", "url": "https://www.learningagainalmonte.ca/"},
+        {"label": "learningagainalmonte.ticketsplease.ca", "url": "https://learningagainalmonte.ticketsplease.ca/"}
+      ]
+    },
     {
       "name": "Downtown Carleton Place BIA",
       "type": "organization",
