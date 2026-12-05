@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#council — 72915</title>
+<meta name="description" content="A public feed of information about the Highway 7 / 29 / 15 district around Carleton Place, Ontario.">
+<style>
+:root {
+  --bg: #fdfcf9; --panel: #f6f3ed; --hairline: #e5dfd3;
+  --ink: #211d17; --body: #3a342b; --muted: #837b6d; --faint: #a39a89;
+  --accent: #234a73;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--body);
+  font: 16px/1.6 -apple-system, "Segoe UI", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 680px; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+.wrap.wide { max-width: 1260px; }
+.masthead { margin-bottom: 0.4rem; }
+.masthead a { text-decoration: none; color: inherit; }
+h1 {
+  font: 500 3.4rem/1 "Charter", "Bitstream Charter", Georgia, serif;
+  letter-spacing: 0.04em; color: var(--ink); margin: 0;
+}
+h1 .hwy { color: var(--accent); }
+.sub {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.72rem; color: var(--muted); letter-spacing: 0.08em;
+  text-transform: uppercase; margin-top: 0.55rem;
+}
+nav {
+  margin: 1.6rem 0 0; padding: 0.65rem 0; border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+}
+nav a {
+  color: var(--accent); text-decoration: none; font-size: 0.85rem;
+  margin-right: 1.4rem;
+}
+nav a[aria-current] { color: var(--ink); font-weight: 600; }
+nav a:hover { text-decoration: underline; }
+.updated {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.75rem; color: var(--faint); margin: 1.4rem 0 0;
+}
+/* home: three columns */
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr);
+  margin-top: 0.6rem;
+}
+.col { min-width: 0; padding: 0 1.6rem; }
+.col-news { padding-left: 0; }
+.col-wom { border-left: 1px solid var(--hairline); }
+.col-dir { padding-right: 0; border-left: 1px solid var(--hairline); }
+.colhead {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.72rem; font-weight: 600; color: var(--muted);
+  letter-spacing: 0.1em; text-transform: uppercase;
+  margin: 1.4rem 0 0.2rem;
+}
+.colid { font-size: 0.8rem; color: var(--faint); margin: 0 0 0.4rem; }
+.colid a { color: var(--accent); text-decoration: none; }
+.colid a:hover { text-decoration: underline; }
+.item { padding: 1.15rem 0; border-bottom: 1px solid var(--hairline); }
+.item:last-child { border-bottom: 0; }
+.item.lead { padding: 1.5rem 0; }
+.item.lead h2 { font-size: 1.5rem; line-height: 1.3; margin-bottom: 0.4rem; }
+.item.lead p { font-size: 0.95rem; color: var(--body); }
+.tag {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.7rem; color: var(--accent); text-decoration: none;
+  margin-left: 0.55rem;
+}
+.tag:hover { text-decoration: underline; }
+.noted .tag { margin-left: 0.5rem; font-size: 0.66rem; }
+.item .when {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.72rem; color: var(--faint); letter-spacing: 0.03em;
+  margin-bottom: 0.25rem;
+}
+.item h2 {
+  font: 500 1.05rem/1.4 "Charter", "Bitstream Charter", Georgia, serif;
+  margin: 0 0 0.3rem;
+}
+.item h2 a { color: var(--ink); text-decoration: none; }
+.item h2 a:hover { color: var(--accent); text-decoration: underline; }
+.item p { margin: 0; font-size: 0.92rem; color: var(--muted); }
+/* word of mouth */
+.thread { padding: 0.95rem 0; border-bottom: 1px solid var(--hairline); }
+.thread:last-child { border-bottom: 0; }
+.thread .twhen {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.7rem; color: var(--faint); letter-spacing: 0.03em;
+  margin-bottom: 0.2rem;
+}
+.thread h4 {
+  font: 500 0.98rem/1.4 "Charter", "Bitstream Charter", Georgia, serif;
+  margin: 0 0 0.25rem;
+}
+.thread h4 a { color: var(--ink); text-decoration: none; }
+.thread h4 a:hover { color: var(--accent); text-decoration: underline; }
+.thread .tgroup { font-size: 0.8rem; color: var(--muted); margin: 0; }
+.thread .tmeta {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.68rem; color: var(--faint); margin: 0.3rem 0 0;
+}
+/* directory */
+.profile { padding: 0.95rem 0; border-bottom: 1px solid var(--hairline); }
+.profile:last-child { border-bottom: 0; }
+.profile .ptype {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.66rem; color: var(--accent); letter-spacing: 0.08em;
+  text-transform: uppercase; margin-bottom: 0.2rem;
+}
+.profile h4 {
+  font: 500 1.02rem/1.35 "Charter", "Bitstream Charter", Georgia, serif;
+  margin: 0 0 0.3rem;
+}
+.profile p { margin: 0; font-size: 0.85rem; color: var(--muted); }
+.profile ul {
+  list-style: none; margin: 0.55rem 0 0; padding: 0;
+  font-size: 0.8rem; color: var(--body);
+}
+.profile li { padding: 0.3rem 0 0.3rem 0.9rem; position: relative; }
+.profile li::before {
+  content: ""; position: absolute; left: 0; top: 0.72em;
+  width: 0.32em; height: 0.32em; background: var(--faint);
+}
+.profile .plink {
+  display: inline-block; margin-top: 0.55rem;
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.72rem; color: var(--accent); text-decoration: none;
+}
+.profile .plink:hover { text-decoration: underline; }
+.quiet {
+  font-size: 0.82rem; color: var(--faint); padding: 1rem 0;
+  font-style: italic;
+}
+footer {
+  margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--hairline);
+  font-size: 0.8rem; color: var(--faint);
+}
+footer a { color: var(--accent); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+/* about */
+.noted { margin-top: 2.6rem; }
+.noted h3 {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.72rem; font-weight: 600; color: var(--muted);
+  letter-spacing: 0.1em; text-transform: uppercase; margin: 0 0 0.3rem;
+}
+.noted ul { list-style: none; margin: 0; padding: 0; }
+.noted li {
+  padding: 0.55rem 0; border-bottom: 1px solid var(--hairline);
+  font-size: 0.85rem;
+}
+.noted li:last-child { border-bottom: 0; }
+.noted .nwhen {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.68rem; color: var(--faint); margin-right: 0.7rem;
+}
+.noted a { color: var(--body); text-decoration: none; }
+.noted a:hover { color: var(--accent); text-decoration: underline; }
+.page h2 {
+  font: 500 1.25rem/1.3 "Charter", "Bitstream Charter", Georgia, serif;
+  color: var(--ink); margin: 2rem 0 0.5rem;
+}
+.page p, .page li { font-size: 0.95rem; }
+.page ul { padding-left: 1.2rem; }
+.page li { margin-bottom: 0.4rem; }
+.page strong { color: var(--ink); }
+.sq { display: inline-block; width: 0.5em; height: 0.5em; background: var(--accent); margin-right: 0.5em; }
+@media (max-width: 1060px) {
+  .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .col-dir {
+    grid-column: 1 / -1; border-left: 0; padding: 0 0 1.6rem;
+    border-top: 1px solid var(--hairline);
+  }
+}
+@media (max-width: 760px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .col { padding: 0; border-left: 0; }
+  .col-wom { border-top: 1px solid var(--hairline); }
+}
+@media (max-width: 480px) { h1 { font-size: 2.6rem; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="masthead"><a href="../index.html"><h1>7<span class="hwy">2</span>9<span class="hwy">1</span>5</h1></a></div>
+  <div class="sub">Highway 7 · 29 · 15 — the Carleton Place district</div>
+  <nav>
+    <a href="../index.html">Feed</a>
+    <a href="../about.html" aria-current="page">About</a>
+  </nav>
+  <div class="updated">21 items</div>
+  <article class="item">
+  <div class="when">Nov 29, 2026 · 17:00 <a class="tag" href="../tags/council.html">#council</a> <a class="tag" href="../tags/community.html">#community</a> <a class="tag" href="../tags/events.html">#events</a></div>
+  <h2><a href="https://lanarkleedstoday.ca/2026/11/29/whats-good-sixteen-years-of-making-christmas-brighter-for-lonely-seniors-dawns-at-it-again/" rel="noopener">What’s good? Sixteen years of making Christmas brighter for lonely seniors – Dawn’s at it again</a></h2>
+  <p>It started with 30 Christmas stockings. Now Smiths Falls Councillor Dawn Quinn&#x27;s holiday tradition touches hundreds of lives. Quinn says the idea was ...</p>
+</article>
+<article class="item">
+  <div class="when">Nov 30, 2026 · 06:05 <a class="tag" href="../tags/district.html">#district</a> <a class="tag" href="../tags/council.html">#council</a></div>
+  <h2><a href="https://lanarkleedstoday.ca/2026/11/30/smiths-falls-facing-mounting-financial-pressures-heading-into-2027-budget/" rel="noopener">Smiths Falls facing mounting financial pressures heading into 2027 budget</a></h2>
+  <p>Smiths Falls is preparing for a challenging 2027 budget, with rising costs and declining revenue expected to put pressure on municipal finances. The t...</p>
+</article>
+<article class="item">
+  <div class="when">Nov 30, 2026 · 11:48 <a class="tag" href="../tags/district.html">#district</a> <a class="tag" href="../tags/council.html">#council</a> <a class="tag" href="../tags/community.html">#community</a></div>
+  <h2><a href="https://hometownnews.ca/rideau-lakes-recreation-cost-sharing-extension-2/" rel="noopener">Rideau Lakes seeks seat at regional recreation table, backs cost-sharing extension</a></h2>
+  <p>Rideau Lakes Township wants to extend its recreation cost-sharing agreement with Smiths Falls through Dec. 31, 2027, with an estimated contribution of $154,000 for the coming year. At its Nov. […]</p>
+</article>
+<article class="item">
+  <div class="when">Nov 30, 2026 · 09:49 <a class="tag" href="../tags/safety.html">#safety</a> <a class="tag" href="../tags/council.html">#council</a></div>
+  <h2><a href="https://hometownnews.ca/rideau-lakes-smiths-falls-automatic-fire-aid/" rel="noopener">Rideau Lakes won’t entertain automatic fire aid with Smiths Falls at this time</a></h2>
+  <p>Rideau Lakes Fire Chief Gene Richardson says the township has eliminated an annual contract cost of approximately $85,000 by cancelling its automatic fire aid agreement with Smiths Falls in December […]</p>
+</article>
+<article class="item">
+  <div class="when">Dec 1, 2026 · 06:01 <a class="tag" href="../tags/council.html">#council</a></div>
+  <h2><a href="https://lanarkleedstoday.ca/2026/12/01/scott-cameron-outlines-priorities-as-new-reeve-of-drummond-north-elmsley/" rel="noopener">Scott Cameron outlines priorities as new Reeve of Drummond/North Elmsley</a></h2>
+  <p>DNE Reeve Scott Cameron (Submitted)</p>
+</article>
+<article class="item">
+  <div class="when">Dec 1, 2026 · 06:00 <a class="tag" href="../tags/district.html">#district</a> <a class="tag" href="../tags/development.html">#development</a> <a class="tag" href="../tags/council.html">#council</a></div>
+  <h2><a href="https://lanarkleedstoday.ca/2026/12/01/want-to-help-shape-the-future-of-perth-or-smiths-falls-heres-your-chance/" rel="noopener">Want to help shape the future of Perth or Smiths Falls? Here’s your chance</a></h2>
+  <p>Grant Deme photo</p>
+</article>
+<article class="item">
+  <div class="when">Dec 1, 2026 · 17:50 <a class="tag" href="../tags/council.html">#council</a> <a class="tag" href="../tags/safety.html">#safety</a></div>
+  <h2><a href="https://hometownnews.ca/smiths-falls-police-threats-lockdown-and-warrant/" rel="noopener">Threats, town hall lockdown and outstanding warrant lead to arrests in Smiths Falls</a></h2>
+  <p>Male arrested in threats investigation On Nov. 16, 2026, members of the Smiths Falls Police Service received a complaint regarding a male making threats on Chambers Street. Officers attended and […]</p>
+</article>
+<article class="item">
+  <div class="when">Dec 1, 2026 · 17:29 <a class="tag" href="../tags/council.html">#council</a> <a class="tag" href="../tags/environment.html">#environment</a> <a class="tag" href="../tags/health.html">#health</a></div>
+  <h2><a href="https://hometownnews.ca/smiths-falls-to-disband-drug-strategy-committee/" rel="noopener">Smiths Falls moves to disband drug strategy committee, reviews arts and climate mandates</a></h2>
+  <p>An inactive drug strategy committee is on its way out, while the mandates of two other municipal advisory groups will be subject to further discussion as Smiths Falls council reviews […]</p>
+</article>
+<article class="item">
+  <div class="when">Dec 1, 2026 · 17:20 <a class="tag" href="../tags/council.html">#council</a> <a class="tag" href="../tags/safety.html">#safety</a></div>
+  <h2><a href="https://hometownnews.ca/mcguire-backed-police-services-board-smiths-falls/" rel="noopener">McGuire retains police services board seat as Smiths Falls assigns committee roles</a></h2>
+  <p>Eight years of experience on the Smiths Falls Police Services Board helped Coun. Chris McGuire secure council’s support to continue in the role as the board navigates changes in police […]</p>
+</article>
+<article class="item">
+  <div class="when">Dec 1, 2026 · 16:55 <a class="tag" href="../tags/council.html">#council</a> <a class="tag" href="../tags/events.html">#events</a> <a class="tag" href="../tags/business.html">#business</a></div>
+  <h2><a href="https://hometownnews.ca/smiths-falls-council-holiday-events-2027-calendar/" rel="noopener">Holiday festivities, cycling tourism and municipal communications on the agenda in Smiths Falls</a></h2>
+  <p>Smiths Falls is gearing up for a busy holiday season, with downtown festivities, museum programming and a shop-local campaign among the highlights of the Nov. 23 committee of the whole […]</p>
+</article>
+<article class="item">
+  <div class="when">Dec 2, 2026 · 15:28 <a class="tag" href="../tags/community.html">#community</a> <a class="tag" href="../tags/council.html">#council</a></div>
+  <h2><a href="https://lanarkist.com/2026/12/02/town-of-perth-proclaims-december-christian-heritage-month/" rel="noopener">Town of Perth proclaims December Christian Heritage Month</a></h2>
+  <p>The Town of Perth has proclaimed December 2026 as Christian Heritage Month, recognizing the role of Christian communities in the town&#x27;s history and ongoing community life.</p>
+</article>
+<article class="item">
+  <div class="when">Dec 3, 2026 · 09:27 <a class="tag" href="../tags/council.html">#council</a></div>
+  <h2><a href="https://lanarkist.com/2026/12/03/municipality-of-mississippi-mills-reports-5-7-million-surplus-in-2025-financial-statements/" rel="noopener">Municipality of Mississippi Mills reports $5.7 million surplus in 2025 financial statements</a></h2>
+  <p>Auditors from KPMG presented the Municipality&#x27;s 2025 draft financial statements at the start of the council meeting on Tuesday, December 1, 2026, indicating that the municipality remained in a strong financial position.</p>
+</article>
+<article class="item">
+  <div class="when">Dec 3, 2026 · 15:53 <a class="tag" href="../tags/council.html">#council</a> <a class="tag" href="../tags/community.html">#community</a></div>
+  <h2><a href="https://lanarkist.com/2026/12/03/community-concerns-over-christian-heritage-month-prompt-policy-review-in-perth/" rel="noopener">Community concerns over Christian Heritage Month prompt policy review in Perth</a></h2>
+  <p>The Town of Perth will review its process for issuing official proclamations after Mayor Ed McPherson received feedback from residents following his mayor&#x27;s proclamation to declare December 2026 as Christian Heritage Month.</p>
+</article>
+<article class="item">
+  <div class="when">Dec 3, 2026 · 14:22 <a class="tag" href="../tags/council.html">#council</a></div>
+  <h2><a href="https://lanarkist.com/2026/12/03/mississippi-mills-mayor-lowry-seeks-to-continue-advocating-for-eastern-ontario-municipalities-on-roma-board/" rel="noopener">Mississippi Mills’ Mayor Lowry seeks to continue advocating for Eastern Ontario municipalities on ROMA board</a></h2>
+  <p>Mississippi Mills Mayor Christa Lowry is seeking a second term representing Eastern Ontario municipalities on the Rural Ontario Municipal Association&#x27;s Board of Directors, following a show of support and nomination endorsement from the municipal council.</p>
+</article>
+<article class="item">
+  <div class="when">Dec 3, 2026 · 13:46 <a class="tag" href="../tags/council.html">#council</a></div>
+  <h2><a href="https://hometownnews.ca/andrew-tennant-lanark-county-warden-2027/" rel="noopener">Lanark County Warden for 2027</a></h2>
+  <p>Carleton Place Deputy Mayor Andrew Tennant has been elected Lanark County warden for 2027, marking an important milestone in his municipal career and bringing a new regional responsibility to the […]</p>
+</article>
+<article class="item">
+  <div class="when">Dec 3, 2026 · 14:20 <a class="tag" href="../tags/council.html">#council</a></div>
+  <h2><a href="https://lanarkist.com/2026/12/03/carleton-place-council-appoints-members-to-committees-and-working-groups/" rel="noopener">Carleton Place council appoints members to committees and working groups</a></h2>
+  <p>Carleton Place Council has officially appointed its members to municipal committees, local organizations, and Lanark County working groups for the 2026-2030 term.</p>
+</article>
+<article class="item">
+  <div class="when">Dec 4, 2026 · 06:05 <a class="tag" href="../tags/district.html">#district</a> <a class="tag" href="../tags/council.html">#council</a></div>
+  <h2><a href="https://lanarkleedstoday.ca/2026/12/04/perth-to-review-proclamation-process-after-christian-heritage-month-announcement/" rel="noopener">Perth to review proclamation process after Christian Heritage Month announcement</a></h2>
+  <p>Grant Deme photo</p>
+</article>
+<article class="item">
+  <div class="when">Dec 4, 2026 · 06:42 <a class="tag" href="../tags/council.html">#council</a></div>
+  <h2><a href="https://lanarkleedstoday.ca/2026/12/04/perth-mayor-apologizes-following-backlash-over-christian-heritage-month-proclamation/" rel="noopener">Perth mayor apologizes following backlash over Christian Heritage Month proclamation</a></h2>
+  <p>Perth Mayor Ed McPherson (File Photo)</p>
+</article>
+<article class="item">
+  <div class="when">Dec 4, 2026 · 06:02 <a class="tag" href="../tags/council.html">#council</a></div>
+  <h2><a href="https://lanarkleedstoday.ca/2026/12/04/mississippi-mills-mayor-christa-lowry-sseking-another-roma-board-term/" rel="noopener">Mississippi Mills Mayor Christa Lowry sseking another ROMA board term</a></h2>
+  <p>Mississippi Mills Mayor Christa Lowry is looking to continue her role as one of rural Ontario&#x27;s leading municipal voices, seeking a second term as Zon...</p>
+</article>
+<article class="item">
+  <div class="when">Dec 4, 2026 · 12:31 <a class="tag" href="../tags/council.html">#council</a></div>
+  <h2><a href="https://lanarkist.com/2026/12/04/community-concerns-over-christian-heritage-month-prompt-policy-review-in-perth/" rel="noopener">UPDATE: Perth mayor withdraws Christian Heritage Month proclamation after public pushback, policy to be reviewed</a></h2>
+  <p>The Town of Perth will review its process for issuing official proclamations after Mayor Ed McPherson received feedback from residents following his mayor&#x27;s proclamation to declare December 2026 as Christian Heritage Month.</p>
+</article>
+<article class="item">
+  <div class="when">Dec 4, 2026 · 20:13 <a class="tag" href="../tags/council.html">#council</a></div>
+  <h2><a href="https://lanarkist.com/2026/12/04/perth-mayor-delegates-key-powers-to-council-and-cao-ahead-of-2027-budget/" rel="noopener">Perth mayor delegates key powers to council and CAO ahead of 2027 budget</a></h2>
+  <p>Less than a month into the 2026-2030 term, newly-elected Perth Mayor Ed McPherson has issued a series of decisions and a directive aimed at maintaining the town’s established approach to municipal governance, including how its 2027 budget will be prepared and reviewed.</p>
+</article>
+  <footer>A Metaviews initiative · <a href="../about.html">About</a></footer>
+</div>
+</body>
+</html>
