@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#district — 72915</title>
+<meta name="description" content="A public feed of information about the Highway 7 / 29 / 15 district around Carleton Place, Ontario.">
+<style>
+:root {
+  --bg: #fdfcf9; --panel: #f6f3ed; --hairline: #e5dfd3;
+  --ink: #211d17; --body: #3a342b; --muted: #837b6d; --faint: #a39a89;
+  --accent: #234a73;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--body);
+  font: 16px/1.6 -apple-system, "Segoe UI", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 680px; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+.wrap.wide { max-width: 1260px; }
+.masthead { margin-bottom: 0.4rem; }
+.masthead a { text-decoration: none; color: inherit; }
+h1 {
+  font: 500 3.4rem/1 "Charter", "Bitstream Charter", Georgia, serif;
+  letter-spacing: 0.04em; color: var(--ink); margin: 0;
+}
+h1 .hwy { color: var(--accent); }
+.sub {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.72rem; color: var(--muted); letter-spacing: 0.08em;
+  text-transform: uppercase; margin-top: 0.55rem;
+}
+nav {
+  margin: 1.6rem 0 0; padding: 0.65rem 0; border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+}
+nav a {
+  color: var(--accent); text-decoration: none; font-size: 0.85rem;
+  margin-right: 1.4rem;
+}
+nav a[aria-current] { color: var(--ink); font-weight: 600; }
+nav a:hover { text-decoration: underline; }
+.updated {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.75rem; color: var(--faint); margin: 1.4rem 0 0;
+}
+/* home: three columns */
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr);
+  margin-top: 0.6rem;
+}
+.col { min-width: 0; padding: 0 1.6rem; }
+.col-news { padding-left: 0; }
+.col-wom { border-left: 1px solid var(--hairline); }
+.col-dir { padding-right: 0; border-left: 1px solid var(--hairline); }
+.colhead {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.72rem; font-weight: 600; color: var(--muted);
+  letter-spacing: 0.1em; text-transform: uppercase;
+  margin: 1.4rem 0 0.2rem;
+}
+.colid { font-size: 0.8rem; color: var(--faint); margin: 0 0 0.4rem; }
+.colid a { color: var(--accent); text-decoration: none; }
+.colid a:hover { text-decoration: underline; }
+.item { padding: 1.15rem 0; border-bottom: 1px solid var(--hairline); }
+.item:last-child { border-bottom: 0; }
+.item.lead { padding: 1.5rem 0; }
+.item.lead h2 { font-size: 1.5rem; line-height: 1.3; margin-bottom: 0.4rem; }
+.item.lead p { font-size: 0.95rem; color: var(--body); }
+.tag {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.7rem; color: var(--accent); text-decoration: none;
+  margin-left: 0.55rem;
+}
+.tag:hover { text-decoration: underline; }
+.noted .tag { margin-left: 0.5rem; font-size: 0.66rem; }
+.item .when {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.72rem; color: var(--faint); letter-spacing: 0.03em;
+  margin-bottom: 0.25rem;
+}
+.item h2 {
+  font: 500 1.05rem/1.4 "Charter", "Bitstream Charter", Georgia, serif;
+  margin: 0 0 0.3rem;
+}
+.item h2 a { color: var(--ink); text-decoration: none; }
+.item h2 a:hover { color: var(--accent); text-decoration: underline; }
+.item p { margin: 0; font-size: 0.92rem; color: var(--muted); }
+/* word of mouth */
+.thread { padding: 0.95rem 0; border-bottom: 1px solid var(--hairline); }
+.thread:last-child { border-bottom: 0; }
+.thread .twhen {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.7rem; color: var(--faint); letter-spacing: 0.03em;
+  margin-bottom: 0.2rem;
+}
+.thread h4 {
+  font: 500 0.98rem/1.4 "Charter", "Bitstream Charter", Georgia, serif;
+  margin: 0 0 0.25rem;
+}
+.thread h4 a { color: var(--ink); text-decoration: none; }
+.thread h4 a:hover { color: var(--accent); text-decoration: underline; }
+.thread .tgroup { font-size: 0.8rem; color: var(--muted); margin: 0; }
+.thread .tmeta {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.68rem; color: var(--faint); margin: 0.3rem 0 0;
+}
+/* directory */
+.profile { padding: 0.95rem 0; border-bottom: 1px solid var(--hairline); }
+.profile:last-child { border-bottom: 0; }
+.profile .ptype {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.66rem; color: var(--accent); letter-spacing: 0.08em;
+  text-transform: uppercase; margin-bottom: 0.2rem;
+}
+.profile h4 {
+  font: 500 1.02rem/1.35 "Charter", "Bitstream Charter", Georgia, serif;
+  margin: 0 0 0.3rem;
+}
+.profile p { margin: 0; font-size: 0.85rem; color: var(--muted); }
+.profile ul {
+  list-style: none; margin: 0.55rem 0 0; padding: 0;
+  font-size: 0.8rem; color: var(--body);
+}
+.profile li { padding: 0.3rem 0 0.3rem 0.9rem; position: relative; }
+.profile li::before {
+  content: ""; position: absolute; left: 0; top: 0.72em;
+  width: 0.32em; height: 0.32em; background: var(--faint);
+}
+.profile .plink {
+  display: inline-block; margin-top: 0.55rem;
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.72rem; color: var(--accent); text-decoration: none;
+}
+.profile .plink:hover { text-decoration: underline; }
+.quiet {
+  font-size: 0.82rem; color: var(--faint); padding: 1rem 0;
+  font-style: italic;
+}
+footer {
+  margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--hairline);
+  font-size: 0.8rem; color: var(--faint);
+}
+footer a { color: var(--accent); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+/* about */
+.noted { margin-top: 2.6rem; }
+.noted h3 {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.72rem; font-weight: 600; color: var(--muted);
+  letter-spacing: 0.1em; text-transform: uppercase; margin: 0 0 0.3rem;
+}
+.noted ul { list-style: none; margin: 0; padding: 0; }
+.noted li {
+  padding: 0.55rem 0; border-bottom: 1px solid var(--hairline);
+  font-size: 0.85rem;
+}
+.noted li:last-child { border-bottom: 0; }
+.noted .nwhen {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.68rem; color: var(--faint); margin-right: 0.7rem;
+}
+.noted a { color: var(--body); text-decoration: none; }
+.noted a:hover { color: var(--accent); text-decoration: underline; }
+.page h2 {
+  font: 500 1.25rem/1.3 "Charter", "Bitstream Charter", Georgia, serif;
+  color: var(--ink); margin: 2rem 0 0.5rem;
+}
+.page p, .page li { font-size: 0.95rem; }
+.page ul { padding-left: 1.2rem; }
+.page li { margin-bottom: 0.4rem; }
+.page strong { color: var(--ink); }
+.sq { display: inline-block; width: 0.5em; height: 0.5em; background: var(--accent); margin-right: 0.5em; }
+@media (max-width: 1060px) {
+  .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .col-dir {
+    grid-column: 1 / -1; border-left: 0; padding: 0 0 1.6rem;
+    border-top: 1px solid var(--hairline);
+  }
+}
+@media (max-width: 760px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .col { padding: 0; border-left: 0; }
+  .col-wom { border-top: 1px solid var(--hairline); }
+}
+@media (max-width: 480px) { h1 { font-size: 2.6rem; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="masthead"><a href="../index.html"><h1>7<span class="hwy">2</span>9<span class="hwy">1</span>5</h1></a></div>
+  <div class="sub">Highway 7 · 29 · 15 — the Carleton Place district</div>
+  <nav>
+    <a href="../index.html">Feed</a>
+    <a href="../about.html" aria-current="page">About</a>
+  </nav>
+  <div class="updated">19 items</div>
+  <article class="item">
+  <div class="when">Jun 11, 2026 · 10:50 <a class="tag" href="../tags/district.html">#district</a> <a class="tag" href="../tags/roads.html">#roads</a> <a class="tag" href="../tags/development.html">#development</a></div>
+  <h2><a href="https://www.lanarkcounty.ca/lanark_news/lanark-county-hosting-public-drop-in-events-for-transportation-master-plan-update/" rel="noopener">Lanark County hosting public drop-in events for Transportation Master Plan update</a></h2>
+  <p>Lanark County is undertaking an update of its current Transportation Master Plan (TMP) and is inviting the public to learn more and provide input to guide</p>
+</article>
+<article class="item">
+  <div class="when">Nov 30, 2026 · 06:05 <a class="tag" href="../tags/district.html">#district</a> <a class="tag" href="../tags/council.html">#council</a></div>
+  <h2><a href="https://lanarkleedstoday.ca/2026/11/30/smiths-falls-facing-mounting-financial-pressures-heading-into-2027-budget/" rel="noopener">Smiths Falls facing mounting financial pressures heading into 2027 budget</a></h2>
+  <p>Smiths Falls is preparing for a challenging 2027 budget, with rising costs and declining revenue expected to put pressure on municipal finances. The t...</p>
+</article>
+<article class="item">
+  <div class="when">Nov 30, 2026 · 06:02 <a class="tag" href="../tags/district.html">#district</a> <a class="tag" href="../tags/business.html">#business</a></div>
+  <h2><a href="https://lanarkleedstoday.ca/2026/11/30/monday-mornings-gas-prices/" rel="noopener">Monday Morning’s Gas Prices</a></h2>
+  <p>Here are your local gas prices powered by Gas Buddy Perth MacEwen - 125.6 Esso - 124.9 Petro Canada &amp; Canadian Tire - 125.9 Ultramar - 125.2 Shell...</p>
+</article>
+<article class="item">
+  <div class="when">Nov 29, 2026 · 19:05 <a class="tag" href="../tags/district.html">#district</a> <a class="tag" href="../tags/business.html">#business</a></div>
+  <h2><a href="https://lanarkist.com/2026/11/29/best-breakfast-spot-in-the-lanark-region-2026/" rel="noopener">Best breakfast spot in the Lanark region 2026</a></h2>
+  <p>There’s something to be said for a good diner breakfast. Hot coffee, eggs cooked the way you like them, and the all-important question: home fries or hash browns? Many of us have our favourites, and some of those favourites have been around for decades. Penny’s Place in Perth, for example,</p>
+</article>
+<article class="item">
+  <div class="when">Nov 30, 2026 · 17:00 <a class="tag" href="../tags/district.html">#district</a> <a class="tag" href="../tags/events.html">#events</a></div>
+  <h2><a href="https://lanarkleedstoday.ca/2026/11/30/whats-good-a-little-local-creativity-goes-a-long-way-holly-jolly-art-show-returns-to-perth/" rel="noopener">What’s good? A little local creativity goes a long way – Holly Jolly Art Show returns to Perth</a></h2>
+  <p>Looking for a Christmas gift that&#x27;s a little different this year? The Holly Jolly Art Show and Sale is bringing together local artists, handmade creat...</p>
+</article>
+<article class="item">
+  <div class="when">Nov 30, 2026 · 12:43 <a class="tag" href="../tags/district.html">#district</a> <a class="tag" href="../tags/business.html">#business</a></div>
+  <h2><a href="https://hometownnews.ca/railway-museum-of-eastern-ontario-economic-impact/" rel="noopener">Railway Museum of Eastern Ontario reports estimated $10M tourism impact for Smiths Falls and area</a></h2>
+  <p>A new station roof, growing overnight bookings and an estimated tourism-related economic impact of more than $10 million were among the 2026 highlights for the Railway Museum of Eastern Ontario. […]</p>
+</article>
+<article class="item">
+  <div class="when">Nov 30, 2026 · 11:48 <a class="tag" href="../tags/district.html">#district</a> <a class="tag" href="../tags/council.html">#council</a> <a class="tag" href="../tags/community.html">#community</a></div>
+  <h2><a href="https://hometownnews.ca/rideau-lakes-recreation-cost-sharing-extension-2/" rel="noopener">Rideau Lakes seeks seat at regional recreation table, backs cost-sharing extension</a></h2>
+  <p>Rideau Lakes Township wants to extend its recreation cost-sharing agreement with Smiths Falls through Dec. 31, 2027, with an estimated contribution of $154,000 for the coming year. At its Nov. […]</p>
+</article>
+<article class="item">
+  <div class="when">Dec 1, 2026 · 06:01 <a class="tag" href="../tags/district.html">#district</a> <a class="tag" href="../tags/environment.html">#environment</a></div>
+  <h2><a href="https://lanarkleedstoday.ca/2026/12/01/behind-every-glass-of-water-perths-grant-machan-honoured-for-three-decades-of-service/" rel="noopener">Behind every glass of water: Perth’s Grant Machan honoured for three decades of service</a></h2>
+  <p>Photo: Town of Perth</p>
+</article>
+<article class="item">
+  <div class="when">Nov 30, 2026 · 19:44 <a class="tag" href="../tags/district.html">#district</a> <a class="tag" href="../tags/schools.html">#schools</a> <a class="tag" href="../tags/community.html">#community</a></div>
+  <h2><a href="https://lanarkist.com/2026/11/30/carleton-place-public-library-launches-new-yoto-player-and-card-collection/" rel="noopener">Carleton Place Public Library launches new Yoto Player and card collection</a></h2>
+  <p>The Carleton Place Public Library (CPPL) is adding a new way for children and families to enjoy stories and audio adventures with the launch of its Yoto Player and card collection later this week.</p>
+</article>
+<article class="item">
+  <div class="when">Dec 1, 2026 · 14:24 <a class="tag" href="../tags/district.html">#district</a></div>
+  <h2><a href="https://hometownnews.ca/smiths-falls-bears-rally-past-ottawa-19-seconds/" rel="noopener">Bears strike twice in 19 seconds to clinch 4-3 win over Ottawa</a></h2>
+  <p>Friday night proved to be hard work for the Smiths Falls Bears, but in the end they emerged victorious against the Ottawa Junior Senators with a 4-3 win. The first […]</p>
+</article>
+<article class="item">
+  <div class="when">Dec 1, 2026 · 06:00 <a class="tag" href="../tags/district.html">#district</a> <a class="tag" href="../tags/development.html">#development</a> <a class="tag" href="../tags/council.html">#council</a></div>
+  <h2><a href="https://lanarkleedstoday.ca/2026/12/01/want-to-help-shape-the-future-of-perth-or-smiths-falls-heres-your-chance/" rel="noopener">Want to help shape the future of Perth or Smiths Falls? Here’s your chance</a></h2>
+  <p>Grant Deme photo</p>
+</article>
+<article class="item">
+  <div class="when">Dec 1, 2026 · 17:00 <a class="tag" href="../tags/district.html">#district</a> <a class="tag" href="../tags/events.html">#events</a> <a class="tag" href="../tags/community.html">#community</a></div>
+  <h2><a href="https://lanarkleedstoday.ca/2026/12/01/carleton-places-childrens-holiday-market-returns/" rel="noopener">What’s good? Carleton Place’s Children’s Holiday Market returns</a></h2>
+  <p>The Children&#x27;s Holiday Market is returning to Carleton Place for a fifth year, giving local youngsters a chance to do their own Christmas shopping whi...</p>
+</article>
+<article class="item">
+  <div class="when">Dec 2, 2026 · 06:10 <a class="tag" href="../tags/district.html">#district</a> <a class="tag" href="../tags/events.html">#events</a> <a class="tag" href="../tags/business.html">#business</a></div>
+  <h2><a href="https://lanarkleedstoday.ca/2026/12/02/142974/" rel="noopener">Christmas shopping with a local twist: Perth’s Nick of Time market returns for its 32nd year</a></h2>
+  <p>Dagmar Sagat</p>
+</article>
+<article class="item">
+  <div class="when">Dec 2, 2026 · 06:02 <a class="tag" href="../tags/district.html">#district</a> <a class="tag" href="../tags/business.html">#business</a></div>
+  <h2><a href="https://lanarkleedstoday.ca/2026/12/02/looking-where-to-fill-up-today-check-the-latest-gas-prices/" rel="noopener">Looking where to fill up today? Check the latest Gas Prices</a></h2>
+  <p>Here are your local gas prices powered by Gas Buddy Perth MacEwen - 131.6 Esso - 131.9 Petro Canada &amp; Canadian Tire - 131.6 Ultramar - 139.9 Shell...</p>
+</article>
+<article class="item">
+  <div class="when">Dec 2, 2026 · 11:18 <a class="tag" href="../tags/district.html">#district</a> <a class="tag" href="../tags/roads.html">#roads</a></div>
+  <h2><a href="https://lanarkist.com/2026/12/02/gemill-park-in-almonte-to-undergo-geotechnical-testing-next-week/" rel="noopener">Gemill Park in Almonte to undergo geotechnical testing next week</a></h2>
+  <p>The Municipality of Mississippi Mills is advising residents that they will be conducting geotechnical testing at Gemmill Park in Almonte next week, which may affect park users.</p>
+</article>
+<article class="item">
+  <div class="when">Dec 3, 2026 · 06:02 <a class="tag" href="../tags/district.html">#district</a> <a class="tag" href="../tags/business.html">#business</a></div>
+  <h2><a href="https://lanarkleedstoday.ca/2026/12/03/gas-prices-are-in-heres-where-to-fill-up-today-4/" rel="noopener">Gas Prices are in! Here’s where to fill up today</a></h2>
+  <p>Here are your local gas prices powered by Gas Buddy Perth MacEwen - 131.3 Esso - 128.9 Petro Canada &amp; Canadian Tire - 131.6 Ultramar - 131.6 Shell...</p>
+</article>
+<article class="item">
+  <div class="when">Dec 4, 2026 · 06:05 <a class="tag" href="../tags/district.html">#district</a> <a class="tag" href="../tags/council.html">#council</a></div>
+  <h2><a href="https://lanarkleedstoday.ca/2026/12/04/perth-to-review-proclamation-process-after-christian-heritage-month-announcement/" rel="noopener">Perth to review proclamation process after Christian Heritage Month announcement</a></h2>
+  <p>Grant Deme photo</p>
+</article>
+<article class="item">
+  <div class="when">Dec 4, 2026 · 06:05 <a class="tag" href="../tags/district.html">#district</a> <a class="tag" href="../tags/health.html">#health</a> <a class="tag" href="../tags/community.html">#community</a></div>
+  <h2><a href="https://lanarkleedstoday.ca/2026/12/04/wilence-broken-perth-vigil-introduces-a-powerful-new-symbol-of-healing/" rel="noopener">Silence Broken: Perth vigil introduces a powerful new symbol of healing</a></h2>
+  <p>Remembering lives lost, honouring survivors and taking action against violence are the focus of this week&#x27;s Silence Broken: The IPV Talks. Sunday, Dec...</p>
+</article>
+<article class="item">
+  <div class="when">Dec 4, 2026 · 08:21 <a class="tag" href="../tags/district.html">#district</a> <a class="tag" href="../tags/community.html">#community</a> <a class="tag" href="../tags/events.html">#events</a></div>
+  <h2><a href="https://lanarkleedstoday.ca/2026/12/04/a-little-cookie-with-a-big-local-impact-holiday-smile-cookies-support-three-local-causes/" rel="noopener">A little cookie with a big local impact: Holiday Smile Cookies support three local causes</a></h2>
+  <p>Photo: Kathy Botham YourTV Smiths Falls</p>
+</article>
+  <footer>A Metaviews initiative · <a href="../about.html">About</a></footer>
+</div>
+</body>
+</html>
