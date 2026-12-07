@@ -48,10 +48,15 @@ h1 {
   letter-spacing: 0.04em; color: var(--ink); margin: 0;
 }
 h1 .hwy { color: var(--accent); }
+.tagline {
+  font: 400 1.05rem/1.55 "Charter", "Bitstream Charter", Georgia, serif;
+  color: var(--body); max-width: 44rem; margin-top: 0.95rem;
+}
+.tagline .sq { margin-right: 0.55em; }
 .sub {
   font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
   font-size: 0.72rem; color: var(--muted); letter-spacing: 0.08em;
-  text-transform: uppercase; margin-top: 0.55rem;
+  text-transform: uppercase; margin-top: 0.7rem;
 }
 nav {
   margin: 1.6rem 0 0; padding: 0.65rem 0; border-top: 1px solid var(--hairline);
@@ -276,13 +281,14 @@ def page(title_aria: str, body: str, updated: str = "", base: str = "",
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title_aria)}</title>
-<meta name="description" content="A public feed of information about the Highway 7 / 29 / 15 district around Carleton Place, Ontario.">
+<meta name="description" content="What the Highway 7 / 29 / 15 district is saying — community discussion, local news, and the people behind both. Carleton Place, Ontario.">
 <style>{CSS}</style>
 </head>
 <body>
 <div class="{wrap}">
   <div class="masthead"><a href="{base}index.html"><h1>7<span class="hwy">2</span>9<span class="hwy">1</span>5</h1></a></div>
-  <div class="sub">Highway 7 · 29 · 15 — the Carleton Place district</div>
+  <div class="tagline"><span class="sq"></span>What the district is saying — community discussion first, local news second, and the people and organizations behind both.</div>
+  <div class="sub">Highway 7 · 29 · 15 — Carleton Place, Ontario · est. 2026</div>
   <nav>
     <a href="{base}index.html"{current_feed}>Feed</a>
     <a href="{base}about.html"{current_about}>About</a>
