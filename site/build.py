@@ -89,8 +89,8 @@ nav a:hover { text-decoration: underline; }
 .item { padding: 1.15rem 0; border-bottom: 1px solid var(--hairline); }
 .item:last-child { border-bottom: 0; }
 .item.lead { padding: 1.5rem 0; }
-.item.lead h2 { font-size: 1.5rem; line-height: 1.3; margin-bottom: 0.4rem; }
-.item.lead p { font-size: 0.95rem; color: var(--body); }
+.item.lead h2 { font-size: 1.2rem; line-height: 1.3; margin-bottom: 0.4rem; }
+.item.lead p { font-size: 0.9rem; color: var(--body); }
 .tag {
   font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
   font-size: 0.7rem; color: var(--accent); text-decoration: none;
@@ -104,27 +104,27 @@ nav a:hover { text-decoration: underline; }
   margin-bottom: 0.25rem;
 }
 .item h2 {
-  font: 500 1.05rem/1.4 "Charter", "Bitstream Charter", Georgia, serif;
+  font: 500 0.95rem/1.4 "Charter", "Bitstream Charter", Georgia, serif;
   margin: 0 0 0.3rem;
 }
 .item h2 a { color: var(--ink); text-decoration: none; }
 .item h2 a:hover { color: var(--accent); text-decoration: underline; }
 .item p { margin: 0; font-size: 0.92rem; color: var(--muted); }
 /* word of mouth */
-.thread { padding: 0.95rem 0; border-bottom: 1px solid var(--hairline); }
+.thread { padding: 1.05rem 0; border-bottom: 1px solid var(--hairline); }
 .thread:last-child { border-bottom: 0; }
 .thread .twhen {
   font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
   font-size: 0.7rem; color: var(--faint); letter-spacing: 0.03em;
-  margin-bottom: 0.2rem;
+  margin-bottom: 0.25rem;
 }
 .thread h4 {
-  font: 500 0.98rem/1.4 "Charter", "Bitstream Charter", Georgia, serif;
-  margin: 0 0 0.25rem;
+  font: 500 1.2rem/1.35 "Charter", "Bitstream Charter", Georgia, serif;
+  margin: 0 0 0.3rem;
 }
 .thread h4 a { color: var(--ink); text-decoration: none; }
 .thread h4 a:hover { color: var(--accent); text-decoration: underline; }
-.thread .tgroup { font-size: 0.8rem; color: var(--muted); margin: 0; }
+.thread .tgroup { font-size: 0.85rem; color: var(--muted); margin: 0; }
 .thread .tmeta {
   font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
   font-size: 0.68rem; color: var(--faint); margin: 0.3rem 0 0;
