@@ -436,12 +436,9 @@ def main() -> None:
         '</div>'
     )
 
-    tier_note = f", {len(lead)} of them front and centre" if lead else ""
-    updated = (
-        f'<div class="updated">Updated {html.escape(feed["generated_at"])}'
-        f" — {len(items)} items{tier_note}</div>"
-    )
-    (DIST / "index.html").write_text(page("72915", grid, updated, wide=True))
+    # front page carries no "Updated N items" line (initiator 2026-12-07);
+    # freshness shows as the per-item dates and the WOM "as of" stamp
+    (DIST / "index.html").write_text(page("72915", grid, wide=True))
 
     # tag pages: every hashtag links to similar items on the site
     by_tag: dict = {}
