@@ -1,6 +1,20 @@
 {
-  "updated": "2026-12-05",
+  "updated": "2026-12-07",
   "profiles": [
+    {
+      "name": "Stalwart Brewing Co.",
+      "type": "organization",
+      "place": "Carleton Place",
+      "blurb": "Carleton Place's craft brewery and taproom at 10 High Street — small-batch beers from timeless classics to innovative brews, hand pies and charcuterie boards, free pool all day every day, and a rolling events calendar, open seven days a week.",
+      "facts": [
+        "Opened in December 2015 by friends who had been brewing their own beer on the side while working at Ottawa's Wellington Gastropub — now a full production brewery in the heart of town.",
+        "Its flagship Dr. Feelgood IPA was renamed Snake Oil IPA for LCBO shelves after a label dispute — the CBC story is linked from the brewery's own site.",
+        "Taproom programming runs year-round: quiz nights, Thursday all-you-can-eat Taco Nights (with beef braised in its Thriller Chocolate Double Porter) and Pints Against Humanity, its twisted take on Cards Against Humanity."
+      ],
+      "links": [
+        {"label": "stalwartbrewing.ca", "url": "https://www.stalwartbrewing.ca/"}
+      ]
+    },
     {
       "name": "Learning Again in Almonte",
       "type": "organization",
