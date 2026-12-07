@@ -55,8 +55,8 @@ h1 .hwy { color: var(--accent); }
 .tagline .sq { margin-right: 0.55em; }
 .sub {
   font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
-  font-size: 0.72rem; color: var(--muted); letter-spacing: 0.08em;
-  text-transform: uppercase; margin-top: 0.7rem;
+  font-size: 0.75rem; color: var(--muted);
+  margin-top: 0.7rem;
 }
 nav {
   margin: 1.6rem 0 0; padding: 0.65rem 0; border-top: 1px solid var(--hairline);
@@ -84,8 +84,7 @@ nav a:hover { text-decoration: underline; }
 .col-dir { padding-right: 0; border-left: 1px solid var(--hairline); }
 .colhead {
   font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
-  font-size: 0.72rem; font-weight: 600; color: var(--muted);
-  letter-spacing: 0.1em; text-transform: uppercase;
+  font-size: 0.8rem; font-weight: 500; color: var(--ink);
   margin: 1.4rem 0 0.2rem;
 }
 .colid { font-size: 0.8rem; color: var(--faint); margin: 0 0 0.4rem; }
@@ -139,8 +138,7 @@ nav a:hover { text-decoration: underline; }
 .profile:last-child { border-bottom: 0; }
 .profile .ptype {
   font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
-  font-size: 0.66rem; color: var(--accent); letter-spacing: 0.08em;
-  text-transform: uppercase; margin-bottom: 0.2rem;
+  font-size: 0.72rem; color: var(--accent); margin-bottom: 0.2rem;
 }
 .profile h4 {
   font: 500 1.02rem/1.35 "Charter", "Bitstream Charter", Georgia, serif;
@@ -176,8 +174,8 @@ footer a:hover { text-decoration: underline; }
 .noted { margin-top: 2.6rem; }
 .noted h3 {
   font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
-  font-size: 0.72rem; font-weight: 600; color: var(--muted);
-  letter-spacing: 0.1em; text-transform: uppercase; margin: 0 0 0.3rem;
+  font-size: 0.8rem; font-weight: 500; color: var(--ink);
+  margin: 0 0 0.3rem;
 }
 .noted ul { list-style: none; margin: 0; padding: 0; }
 .noted li {
@@ -281,21 +279,21 @@ def page(title_aria: str, body: str, updated: str = "", base: str = "",
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title_aria)}</title>
-<meta name="description" content="What the Highway 7 / 29 / 15 district is saying — community discussion, local news, and the people behind both. Carleton Place, Ontario.">
+<meta name="description" content="Talk around town, news up the valley, and the folks who make it home. Serving Carleton Place, Mississippi Mills, Beckwith and Lanark.">
 <style>{CSS}</style>
 </head>
 <body>
 <div class="{wrap}">
   <div class="masthead"><a href="{base}index.html"><h1>7<span class="hwy">2</span>9<span class="hwy">1</span>5</h1></a></div>
-  <div class="tagline"><span class="sq"></span>What the district is saying — community discussion first, local news second, and the people and organizations behind both.</div>
-  <div class="sub">Highway 7 · 29 · 15 — Carleton Place, Ontario · est. 2026</div>
+  <div class="tagline"><span class="sq"></span>Talk around town, news up the valley, and the folks who make it home.</div>
+  <div class="sub">Serving Carleton Place, Mississippi Mills, Beckwith and Lanark, on Highways 7, 29 and 15.</div>
   <nav>
-    <a href="{base}index.html"{current_feed}>Feed</a>
+    <a href="{base}index.html"{current_feed}>Around town</a>
     <a href="{base}about.html"{current_about}>About</a>
   </nav>
   {updated}
   {body}
-  <footer>A Metaviews initiative · <a href="{base}about.html">About</a></footer>
+  <footer>Made by Metaviews in Carleton Place · <a href="{base}about.html">About</a></footer>
 </div>
 </body>
 </html>
@@ -325,8 +323,8 @@ def colhead(title: str, intro: str = "") -> str:
 
 
 def wom_thread(t: dict) -> str:
-    place = " · ".join(p for p in (t.get("group"), t.get("town")) if p)
-    meta = " · ".join(
+    place = ", ".join(p for p in (t.get("group"), t.get("town")) if p)
+    meta = ", ".join(
         f"{t[k]} {k}" for k in ("comments", "reactions") if t.get(k))
     meta_html = (f'\n  <p class="tmeta">{html.escape(meta)}</p>'
                  if meta else "")
@@ -347,7 +345,7 @@ def profile_card(p: dict) -> str:
         for l in p.get("links", []))
     links_html = f"\n  <div>{links}</div>" if links else ""
     return f"""<article class="profile">
-  <div class="ptype">{html.escape(p.get('type', ''))} · {html.escape(p.get('place', ''))}</div>
+  <div class="ptype">{html.escape(p.get('type', ''))}, {html.escape(p.get('place', ''))}</div>
   <h4>{html.escape(p['name'])}</h4>
   <p>{html.escape(p.get('blurb', ''))}</p>{facts}{links_html}
 </article>"""
@@ -396,17 +394,17 @@ def main() -> None:
     wom_path = HERE / "data" / "wom.json"
     wom_body = colhead(
         "Word of mouth",
-        "What the district is talking about, as seen in local community "
-        "groups — links go to the original discussions.")
+        "What folks are saying in the local groups — every thread links "
+        "back to the original.")
     if wom_path.exists():
         wom = json.loads(wom_path.read_text())
-        wom_body += (f'\n<p class="colid">checked {html.escape(wom["generated_at"])}</p>')
+        wom_body += (f'\n<p class="colid">as of {html.escape(wom["generated_at"])}</p>')
         if wom.get("items"):
             wom_body += "\n" + "\n".join(wom_thread(t) for t in wom["items"])
         else:
-            wom_body += '\n<p class="quiet">No current threads.</p>'
+            wom_body += '\n<p class="quiet">Quiet today. Check back tomorrow.</p>'
     else:
-        wom_body += '\n<p class="quiet">Community discussion watch connecting.</p>'
+        wom_body += '\n<p class="quiet">Just getting set up.</p>'
 
     # --- district feed (secondary column): news aggregation ---
     # (rows built above)
@@ -414,8 +412,8 @@ def main() -> None:
     # --- directory (right column): curated profiles ---
     dir_path = HERE / "data" / "profiles.json"
     dir_body = colhead(
-        "Directory",
-        "People and organizations of the district.")
+        "Who's who",
+        "The people, businesses and groups that make the district tick.")
     n_dir = 0
     if dir_path.exists():
         profiles = json.loads(dir_path.read_text())
@@ -424,24 +422,24 @@ def main() -> None:
             dir_body += "\n" + "\n".join(
                 profile_card(p) for p in profiles["profiles"])
         else:
-            dir_body += '\n<p class="quiet">In curation.</p>'
+            dir_body += '\n<p class="quiet">Still gathering names.</p>'
     else:
-        dir_body += '\n<p class="quiet">In curation.</p>'
+        dir_body += '\n<p class="quiet">Still gathering names.</p>'
 
     grid = (
         '<div class="grid">\n'
         f'<div class="col col-wom">{wom_body}</div>\n'
-        f'<div class="col col-news">{colhead("District feed")}\n'
+        f'<div class="col col-news">{colhead("In the news")}\n'
         + "\n".join(rows)
         + '</div>\n'
         f'<div class="col col-dir">{dir_body}</div>\n'
         '</div>'
     )
 
-    tier_note = f" · {len(lead)} lead" if lead else ""
+    tier_note = f", {len(lead)} of them front and centre" if lead else ""
     updated = (
         f'<div class="updated">Updated {html.escape(feed["generated_at"])}'
-        f" · {len(items)} items{tier_note}</div>"
+        f" — {len(items)} items{tier_note}</div>"
     )
     (DIST / "index.html").write_text(page("72915", grid, updated, wide=True))
 
