@@ -10,12 +10,3 @@ An open-source intelligence project for the highway district, still in its early
 
 What you see is a working project, not a finished product. The site updates as our process allows, and it will grow as the work does. Times are Eastern, as the church marquee says. The hashtags are our own and they grow too, tying similar stories together.
 
-## What this isn't
-
-- **We're not a news outlet.** What you'll find here are short excerpts from public sources, each linked to the original. The reporting belongs to the people who did it.
-- **We don't see everything.** Coverage is still coming together and there are gaps. If something's missing from this site, that doesn't mean nothing's happening.
-- **We're not the town hall.** No affiliation with any municipality or agency.
-
-## Corrections
-
-Every item links back to its source, so if something's wrong, the original publisher is the first stop. If the mistake is ours, we'd like to hear about it — contact details will be posted here as the project opens up.
