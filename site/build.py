@@ -7,8 +7,8 @@ muse-data community corpus — front matter + topic links only) and
 data/profiles.json (hand-curated directory), writes dist/index.html,
 dist/about.html and dist/tags/*.html.
 
-Home is three columns: district feed (news, left), word of mouth
-(community discussion, middle), directory (curated profiles, right).
+Home is three columns: word of mouth (community discussion, left/primary),
+district feed (news, secondary), directory (curated profiles, right).
 Columns stack on narrow screens in that order.
 
 Design language mirrors the admin dashboard (settled unslop pass):
@@ -74,8 +74,8 @@ nav a:hover { text-decoration: underline; }
   margin-top: 0.6rem;
 }
 .col { min-width: 0; padding: 0 1.6rem; }
-.col-news { padding-left: 0; }
-.col-wom { border-left: 1px solid var(--hairline); }
+.col-wom { padding-left: 0; }
+.col-news { border-left: 1px solid var(--hairline); }
 .col-dir { padding-right: 0; border-left: 1px solid var(--hairline); }
 .colhead {
   font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
@@ -205,7 +205,7 @@ footer a:hover { text-decoration: underline; }
 @media (max-width: 760px) {
   .grid { grid-template-columns: minmax(0, 1fr); }
   .col { padding: 0; border-left: 0; }
-  .col-wom { border-top: 1px solid var(--hairline); }
+  .col-news { border-top: 1px solid var(--hairline); }
 }
 @media (max-width: 480px) { h1 { font-size: 2.6rem; } }
 """
@@ -386,7 +386,7 @@ def main() -> None:
 </section>"""
         )
 
-    # --- word of mouth (middle column): community discussion watch ---
+    # --- word of mouth (primary column): community discussion watch ---
     wom_path = HERE / "data" / "wom.json"
     wom_body = colhead(
         "Word of mouth",
@@ -401,6 +401,9 @@ def main() -> None:
             wom_body += '\n<p class="quiet">No current threads.</p>'
     else:
         wom_body += '\n<p class="quiet">Community discussion watch connecting.</p>'
+
+    # --- district feed (secondary column): news aggregation ---
+    # (rows built above)
 
     # --- directory (right column): curated profiles ---
     dir_path = HERE / "data" / "profiles.json"
@@ -421,10 +424,10 @@ def main() -> None:
 
     grid = (
         '<div class="grid">\n'
+        f'<div class="col col-wom">{wom_body}</div>\n'
         f'<div class="col col-news">{colhead("District feed")}\n'
         + "\n".join(rows)
         + '</div>\n'
-        f'<div class="col col-wom">{wom_body}</div>\n'
         f'<div class="col col-dir">{dir_body}</div>\n'
         '</div>'
     )
