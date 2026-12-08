@@ -1,6 +1,20 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "profiles": [
+    {
+      "name": "Ashton Brewing Company",
+      "type": "organization",
+      "place": "Ashton",
+      "blurb": "Craft brewery and English-style brew pub on the banks of the Jock River at 113 Old Mill Road, Ashton — its own ales on tap alongside traditional pub fare, open daily from 11 am, with beer to go through the ABC Beer Shop online.",
+      "facts": [
+        "Born against the banks of the Jock River with renowned brewmaster Lorne Hart; 2011 saw the birth of its flagship Amber Ale.",
+        "One of only a few breweries in North America still practising open fermentation — it is generations into its original Ringwood house yeast, and as of 2023 had brewed more than 3,000 batches.",
+        "The family has owned and operated over 20 pubs, including Patty's Pub and Quinn's Ale House in Ottawa; it acquired the Old Mill in Ashton, which it calls 'undoubtedly one of Canada's most authentic English pubs.'"
+      ],
+      "links": [
+        {"label": "ashtonbrewingcompany.com", "url": "https://www.ashtonbrewingcompany.com/"}
+      ]
+    },
     {
       "name": "Stalwart Brewing Co.",
       "type": "organization",
