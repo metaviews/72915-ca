@@ -2,6 +2,20 @@
   "updated": "2026-12-08",
   "profiles": [
     {
+      "name": "The Cannabis Shop",
+      "type": "organization",
+      "place": "Carleton Place · Perth",
+      "blurb": "Locally rooted, AGCO-licensed recreational cannabis retailer — its Carleton Place store at 2b 545 McNeely Avenue, opened in 2021, with a second store at 95 Dufferin Street, Perth — stocking only Cannabis Act-authorized product, from dried flower and pre-rolls to edibles, oils and vapes, with a staff its reviewers call fast, friendly and knowledgeable.",
+      "facts": [
+        "Fully licensed and printed on its own site: store authorizations CRSA1239100 (Carleton Place) and CRSA1239099 (Perth), operated by 13569838 Canada Inc. o/a The Cannabis Shop (CROL1233257).",
+        "Reviewers single out the service — 'Service was fast and friendly. Associate was helpful and knowledgeable when answering my questions' (verified shopper, Leafly) — and Weedmaps shoppers rate the store 5 stars.",
+        "Its own site sets the environment: a 'High there!' welcome, staff 'here to answer your questions and help you find just what you're looking for,' and a promised friendly environment with knowledgeable staff; online ordering serves the Perth store."
+      ],
+      "links": [
+        {"label": "cannabis-shop.ca", "url": "https://cannabis-shop.ca/"}
+      ]
+    },
+    {
       "name": "Ashton Brewing Company",
       "type": "organization",
       "place": "Ashton",
