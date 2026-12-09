@@ -34,6 +34,7 @@ CSS = """
   --accent: #234a73;
 }
 * { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 body {
   margin: 0; background: var(--bg); color: var(--body);
   font: 16px/1.6 -apple-system, "Segoe UI", system-ui, sans-serif;
@@ -270,7 +271,6 @@ def tag_links(item: dict, base: str = "") -> str:
 
 def page(title_aria: str, body: str, updated: str = "", base: str = "",
          wide: bool = False) -> str:
-    current_feed = ' aria-current="page"' if title_aria == "72915" else ""
     current_about = ' aria-current="page"' if title_aria != "72915" else ""
     wrap = "wrap wide" if wide else "wrap"
     return f"""<!doctype html>
@@ -288,7 +288,9 @@ def page(title_aria: str, body: str, updated: str = "", base: str = "",
   <div class="tagline"><span class="sq"></span>Talk around town, news up the valley, and the folks who make it home.</div>
   <div class="sub">Serving Carleton Place, Mississippi Mills, Beckwith and Lanark, on Highways 7, 29 and 15.</div>
   <nav>
-    <a href="{base}index.html"{current_feed}>Around town</a>
+    <a href="{base}index.html#word-of-mouth">Word of mouth</a>
+    <a href="{base}index.html#in-the-news">In the news</a>
+    <a href="{base}index.html#whos-who">Who's who</a>
     <a href="{base}about.html"{current_about}>About</a>
   </nav>
   {updated}
@@ -428,11 +430,11 @@ def main() -> None:
 
     grid = (
         '<div class="grid">\n'
-        f'<div class="col col-wom">{wom_body}</div>\n'
-        f'<div class="col col-news">{colhead("In the news")}\n'
+        f'<div class="col col-wom" id="word-of-mouth">{wom_body}</div>\n'
+        f'<div class="col col-news" id="in-the-news">{colhead("In the news")}\n'
         + "\n".join(rows)
         + '</div>\n'
-        f'<div class="col col-dir">{dir_body}</div>\n'
+        f'<div class="col col-dir" id="whos-who">{dir_body}</div>\n'
         '</div>'
     )
 
