@@ -1,6 +1,21 @@
 {
-  "updated": "2026-12-08",
+  "updated": "2026-12-10",
   "profiles": [
+    {
+      "name": "Cornerstone Landing Youth Services",
+      "type": "organization",
+      "place": "Lanark County · serves Almonte, Carleton Place & Perth",
+      "blurb": "The only agency in Lanark County focused solely on preventing and ending youth homelessness — more than 15 years of Housing First for Youth: immediate stable housing plus wraparound support for young people 16–24, in a county with zero emergency youth shelters and no public transit.",
+      "facts": [
+        "Owns its first house since December 2020 — three transitional beds, the county's first secondary housing unit (a one-bedroom affordable home) and a Tiny Home detached bachelor unit in the works.",
+        "2024 impact from its own dashboard: 94 youth reached, 77 housing moves, 11 new jobs secured, 85% housing stability after 12 months — and every $1 invested saves the community an estimated $2.17 in emergency costs.",
+        "Hosts the county's Coldest Night of the Year fundraising walk, February 27, 2027 — registration is open, with 7 teams already signed up."
+      ],
+      "links": [
+        {"label": "cornerstonelanding.com", "url": "https://cornerstonelanding.com/"},
+        {"label": "Coldest Night of the Year — Lanark County", "url": "https://cnoy.org/location/lanarkcounty"}
+      ]
+    },
     {
       "name": "The Cannabis Shop",
       "type": "organization",
