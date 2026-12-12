@@ -1,6 +1,21 @@
 {
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "profiles": [
+    {
+      "name": "Lanark County Community Justice",
+      "type": "organization",
+      "place": "Lanark County · office in Perth",
+      "blurb": "Grassroots restorative-justice charity born in Almonte after the December 1997 main-street fire that killed two people — for over 20 years it has brought the person who caused harm, the people affected and trained community volunteers together in facilitated forums to repair harm and rebuild relationships, alongside youth and adult court diversion.",
+      "facts": [
+        "Started by concerned Almonte citizens — youth workers, police officers, business people and parents — after the 1997 fire; incorporated July 7, 2000, with interest groups in Carleton Place, Lanark Highlands, Mississippi Mills, Perth and Smiths Falls, and charitable status since 2003.",
+        "Programs today run from the Community Service Hub at 1881 Rogers Road, Perth (co-located with YAK Youth Services): community justice forums, youth and adult court diversion, restorative families and parenting, restorative practice training for educators, and Triple P parenting support.",
+        "December 2026: co-hosted a Beckwith forum with Lanark County Interval House on restorative justice as a possible additional pathway for IPV survivors (~60 attendees — survivors, police, Crown attorneys, mental-health professionals), and has secured funding to develop the work, with a community working group forming."
+      ],
+      "links": [
+        {"label": "commjustice.org", "url": "https://www.commjustice.org/"},
+        {"label": "Silence Broken: The IPV Talks", "url": "https://lanarkleedstoday.ca/silencebroken"}
+      ]
+    },
     {
       "name": "Cornerstone Landing Youth Services",
       "type": "organization",
