@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#council — 72915</title>
+<meta name="description" content="Talk around town, news up the valley, and the folks who make it home. Serving Carleton Place, Mississippi Mills, Beckwith and Lanark.">
+<style>
+:root {
+  --bg: #fdfcf9; --panel: #f6f3ed; --hairline: #e5dfd3;
+  --ink: #211d17; --body: #3a342b; --muted: #837b6d; --faint: #a39a89;
+  --accent: #234a73;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--body);
+  font: 16px/1.6 -apple-system, "Segoe UI", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 680px; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+.wrap.wide { max-width: 1260px; }
+.masthead { margin-bottom: 0.4rem; }
+.masthead a { text-decoration: none; color: inherit; }
+h1 {
+  font: 500 3.4rem/1 "Charter", "Bitstream Charter", Georgia, serif;
+  letter-spacing: 0.04em; color: var(--ink); margin: 0;
+}
+h1 .hwy { color: var(--accent); }
+.tagline {
+  font: 400 1.05rem/1.55 "Charter", "Bitstream Charter", Georgia, serif;
+  color: var(--body); max-width: 44rem; margin-top: 0.95rem;
+}
+.tagline .sq { margin-right: 0.55em; }
+.sub {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.75rem; color: var(--muted);
+  margin-top: 0.7rem;
+}
+nav {
+  margin: 1.6rem 0 0; padding: 0.65rem 0; border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+}
+nav a {
+  color: var(--accent); text-decoration: none; font-size: 0.85rem;
+  margin-right: 1.4rem;
+}
+nav a[aria-current] { color: var(--ink); font-weight: 600; }
+nav a:hover { text-decoration: underline; }
+.updated {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.75rem; color: var(--faint); margin: 1.4rem 0 0;
+}
+/* home: three columns */
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr);
+  margin-top: 0.6rem;
+}
+.col { min-width: 0; padding: 0 1.6rem; }
+.col-wom { padding-left: 0; }
+.col-news { border-left: 1px solid var(--hairline); }
+.col-dir { padding-right: 0; border-left: 1px solid var(--hairline); }
+.colhead {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.8rem; font-weight: 500; color: var(--ink);
+  margin: 1.4rem 0 0.2rem;
+}
+.colid { font-size: 0.8rem; color: var(--faint); margin: 0 0 0.4rem; }
+.colid a { color: var(--accent); text-decoration: none; }
+.colid a:hover { text-decoration: underline; }
+.item { padding: 1.15rem 0; border-bottom: 1px solid var(--hairline); }
+.item:last-child { border-bottom: 0; }
+.item.lead { padding: 1.5rem 0; }
+.item.lead h2 { font-size: 1.2rem; line-height: 1.3; margin-bottom: 0.4rem; }
+.item.lead p { font-size: 0.9rem; color: var(--body); }
+.tag {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.7rem; color: var(--accent); text-decoration: none;
+  margin-left: 0.55rem;
+}
+.tag:hover { text-decoration: underline; }
+.noted .tag { margin-left: 0.5rem; font-size: 0.66rem; }
+.item .when {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.72rem; color: var(--faint); letter-spacing: 0.03em;
+  margin-bottom: 0.25rem;
+}
+.item h2 {
+  font: 500 0.95rem/1.4 "Charter", "Bitstream Charter", Georgia, serif;
+  margin: 0 0 0.3rem;
+}
+.item h2 a { color: var(--ink); text-decoration: none; }
+.item h2 a:hover { color: var(--accent); text-decoration: underline; }
+.item p { margin: 0; font-size: 0.92rem; color: var(--muted); }
+/* word of mouth */
+.thread { padding: 1.05rem 0; border-bottom: 1px solid var(--hairline); }
+.thread:last-child { border-bottom: 0; }
+.thread .twhen {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.7rem; color: var(--faint); letter-spacing: 0.03em;
+  margin-bottom: 0.25rem;
+}
+.thread h4 {
+  font: 500 1.2rem/1.35 "Charter", "Bitstream Charter", Georgia, serif;
+  margin: 0 0 0.3rem;
+}
+.thread h4 a { color: var(--ink); text-decoration: none; }
+.thread h4 a:hover { color: var(--accent); text-decoration: underline; }
+.thread .tgroup { font-size: 0.85rem; color: var(--muted); margin: 0; }
+.thread .tmeta {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.68rem; color: var(--faint); margin: 0.3rem 0 0;
+}
+/* directory */
+.profile { padding: 0.95rem 0; border-bottom: 1px solid var(--hairline); }
+.profile:last-child { border-bottom: 0; }
+.profile .ptype {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.72rem; color: var(--accent); margin-bottom: 0.2rem;
+}
+.profile h4 {
+  font: 500 1.02rem/1.35 "Charter", "Bitstream Charter", Georgia, serif;
+  margin: 0 0 0.3rem;
+}
+.profile p { margin: 0; font-size: 0.85rem; color: var(--muted); }
+.profile ul {
+  list-style: none; margin: 0.55rem 0 0; padding: 0;
+  font-size: 0.8rem; color: var(--body);
+}
+.profile li { padding: 0.3rem 0 0.3rem 0.9rem; position: relative; }
+.profile li::before {
+  content: ""; position: absolute; left: 0; top: 0.72em;
+  width: 0.32em; height: 0.32em; background: var(--faint);
+}
+.profile .plink {
+  display: inline-block; margin-top: 0.55rem;
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.72rem; color: var(--accent); text-decoration: none;
+}
+.profile .plink:hover { text-decoration: underline; }
+.quiet {
+  font-size: 0.82rem; color: var(--faint); padding: 1rem 0;
+  font-style: italic;
+}
+footer {
+  margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--hairline);
+  font-size: 0.8rem; color: var(--faint);
+}
+footer a { color: var(--accent); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+/* about */
+.noted { margin-top: 2.6rem; }
+.noted h3 {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.8rem; font-weight: 500; color: var(--ink);
+  margin: 0 0 0.3rem;
+}
+.noted ul { list-style: none; margin: 0; padding: 0; }
+.noted li {
+  padding: 0.55rem 0; border-bottom: 1px solid var(--hairline);
+  font-size: 0.85rem;
+}
+.noted li:last-child { border-bottom: 0; }
+.noted .nwhen {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.68rem; color: var(--faint); margin-right: 0.7rem;
+}
+.noted a { color: var(--body); text-decoration: none; }
+.noted a:hover { color: var(--accent); text-decoration: underline; }
+.page h2 {
+  font: 500 1.25rem/1.3 "Charter", "Bitstream Charter", Georgia, serif;
+  color: var(--ink); margin: 2rem 0 0.5rem;
+}
+.page p, .page li { font-size: 0.95rem; }
+.page ul { padding-left: 1.2rem; }
+.page li { margin-bottom: 0.4rem; }
+.page strong { color: var(--ink); }
+.sq { display: inline-block; width: 0.5em; height: 0.5em; background: var(--accent); margin-right: 0.5em; }
+@media (max-width: 1060px) {
+  .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .col-dir {
+    grid-column: 1 / -1; border-left: 0; padding: 0 0 1.6rem;
+    border-top: 1px solid var(--hairline);
+  }
+}
+@media (max-width: 760px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .col { padding: 0; border-left: 0; }
+  .col-news { border-top: 1px solid var(--hairline); }
+}
+@media (max-width: 480px) { h1 { font-size: 2.6rem; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="masthead"><a href="../index.html"><h1>7<span class="hwy">2</span>9<span class="hwy">1</span>5</h1></a></div>
+  <div class="tagline"><span class="sq"></span>Talk around town, news up the valley, and the folks who make it home.</div>
+  <div class="sub">Serving Carleton Place, Mississippi Mills, Beckwith and Lanark, on Highways 7, 29 and 15.</div>
+  <nav>
+    <a href="../index.html#word-of-mouth">Word of mouth</a>
+    <a href="../index.html#in-the-news">In the news</a>
+    <a href="../index.html#whos-who">Who's who</a>
+    <a href="../about.html" aria-current="page">About</a>
+  </nav>
+  <div class="updated">23 items</div>
+  <article class="item">
+  <div class="when">Dec 7, 2026 · 12:44 <a class="tag" href="../tags/council.html">#council</a> <a class="tag" href="../tags/health.html">#health</a> <a class="tag" href="../tags/community.html">#community</a></div>
+  <h2><a href="https://lanarkist.com/2026/12/07/be-gentle-with-yourself-mississippi-mills-mayor-offers-message-of-comfort-this-holiday-season/" rel="noopener">‘Be gentle with yourself’: Mississippi Mills mayor offers message of comfort this holiday season</a></h2>
+  <p>Although the holiday season is a magical time for many, it can also bring on some difficult emotions for others. With Christmas and New Years only a few weeks away, Mississippi Mills Mayor Christa Lowry is encouraging residents to be gentle with themselves and reminding them that grief and loneliness do not have to be…</p>
+</article>
+<article class="item">
+  <div class="when">Dec 7, 2026 · 06:04 <a class="tag" href="../tags/council.html">#council</a> <a class="tag" href="../tags/housing.html">#housing</a> <a class="tag" href="../tags/community.html">#community</a></div>
+  <h2><a href="https://lanarkleedstoday.ca/2026/12/07/youth-homelessness-reaches-record-levels-in-lanark-county/" rel="noopener">Youth homelessness reaches record levels in Lanark County</a></h2>
+  <p>Elle Halladay of Cornerstone Landing Youth Services presenting to Smiths Falls council in 2024</p>
+</article>
+<article class="item">
+  <div class="when">Dec 7, 2026 · 06:01 <a class="tag" href="../tags/council.html">#council</a></div>
+  <h2><a href="https://lanarkleedstoday.ca/2026/12/07/carleton-place-council-names-representatives-to-committees-and-local-organizations/" rel="noopener">Carleton Place council names representatives to committees and local organizations</a></h2>
+  <p>Carleton Place council has appointed members to several municipal committees, local organizations and Lanark County working groups. The appointments w...</p>
+</article>
+<article class="item">
+  <div class="when">Dec 7, 2026 · 06:00 <a class="tag" href="../tags/district.html">#district</a> <a class="tag" href="../tags/development.html">#development</a> <a class="tag" href="../tags/community.html">#community</a> <a class="tag" href="../tags/council.html">#council</a></div>
+  <h2><a href="https://lanarkleedstoday.ca/2026/12/07/drummond-north-elmsley-considers-8-million-commitment-to-regional-recreation-centre/" rel="noopener">Drummond/North Elmsley considers $8 million commitment to regional recreation centre</a></h2>
+  <p>Drummond/North Elmsley residents could see a major regional recreation centre developed through a partnership with four local municipalities. The newl...</p>
+</article>
+<article class="item">
+  <div class="when">Dec 7, 2026 · 12:47 <a class="tag" href="../tags/council.html">#council</a> <a class="tag" href="../tags/community.html">#community</a> <a class="tag" href="../tags/health.html">#health</a></div>
+  <h2><a href="https://hometownnews.ca/trees-of-care-raises-103966/" rel="noopener">Inaugural Trees of Care raises nearly $104,000 for Perth and Smiths Falls District Hospital Foundation</a></h2>
+  <p>Christmas came early for the Perth and Smiths Falls District Hospital Foundation, with its inaugural Trees of Care fundraiser bringing in $103,966 for priority hospital equipment. More than 3,000 people […]</p>
+</article>
+<article class="item">
+  <div class="when">Dec 7, 2026 · 12:47 <a class="tag" href="../tags/council.html">#council</a> <a class="tag" href="../tags/community.html">#community</a> <a class="tag" href="../tags/health.html">#health</a></div>
+  <h2><a href="https://hometownnews.ca/trees-of-care-raises-103966-smiths-falls-hospital/" rel="noopener">Inaugural Trees of Care raises nearly $104,000 for Perth and Smiths Falls District Hospital Foundation</a></h2>
+  <p>Christmas came early for the Perth and Smiths Falls District Hospital Foundation, with its inaugural Trees of Care fundraiser bringing in $103,966 for priority hospital equipment. More than 3,000 people […]</p>
+</article>
+<article class="item">
+  <div class="when">Dec 8, 2026 · 06:02 <a class="tag" href="../tags/district.html">#district</a> <a class="tag" href="../tags/development.html">#development</a> <a class="tag" href="../tags/council.html">#council</a></div>
+  <h2><a href="https://lanarkleedstoday.ca/2026/12/08/perth-heritage-building-restoration-grant-gets-more-flexible/" rel="noopener">Perth heritage building restoration grant gets more flexible</a></h2>
+  <p>The Town of Perth is looking to make its Heritage Building Restoration Grant Program more flexible, potentially allowing some property owners to recei...</p>
+</article>
+<article class="item">
+  <div class="when">Dec 8, 2026 · 06:03 <a class="tag" href="../tags/council.html">#council</a> <a class="tag" href="../tags/environment.html">#environment</a> <a class="tag" href="../tags/development.html">#development</a></div>
+  <h2><a href="https://lanarkleedstoday.ca/2026/12/08/carleton-place-chops-clear-cutting-proposal/" rel="noopener">Carleton Place chops clear cutting proposal for new aquatic rec centre</a></h2>
+  <p>Carleton Place council put the brakes on a staff proposal to clear-cut 7 acres of town-owned property which is slated to be the future home of a new a...</p>
+</article>
+<article class="item">
+  <div class="when">Dec 8, 2026 · 08:51 <a class="tag" href="../tags/district.html">#district</a> <a class="tag" href="../tags/council.html">#council</a> <a class="tag" href="../tags/community.html">#community</a></div>
+  <h2><a href="https://lanarkleedstoday.ca/2026/12/08/an-8-million-decision-drummond-north-elmsley-weighs-regional-recreation-centre-partnership/" rel="noopener">An $8-million decision: Drummond/North Elmsley weighs regional recreation centre partnership</a></h2>
+  <p>A new regional recreation centre could change the way Lanark County residents swim, skate and stay active, but it comes with a significant financial c...</p>
+</article>
+<article class="item">
+  <div class="when">Dec 8, 2026 · 14:00 <a class="tag" href="../tags/council.html">#council</a> <a class="tag" href="../tags/environment.html">#environment</a></div>
+  <h2><a href="https://www.lanarkcounty.ca/lanark_news/county-council-december-2-2026/" rel="noopener">County Council – December 2, 2026</a></h2>
+  <p>Here are highlights from the Lanark County Council meeting held Dec. 2, 2026. Salt Management Plan Update Approved: Lanark County Council has adopted its revised Salt</p>
+</article>
+<article class="item">
+  <div class="when">Dec 8, 2026 · 16:46 <a class="tag" href="../tags/council.html">#council</a> <a class="tag" href="../tags/community.html">#community</a></div>
+  <h2><a href="https://carletonplace.ca/help-preserve-carleton-places-heritage-buildings-join-the-municipal-heritage-committee" rel="noopener">Help Preserve Carleton Place’s Heritage Buildings: Join the Municipal Heritage Committee</a></h2>
+  <p>The Town is looking for residents with an interest in built form heritage to serve on the Municipal Heritage Committee for the 2026–2030 term. Five (5) positions available. Application deadline: Wednesday, December 16th, 2026 What the Committee does:The Municipal Heritage Committee advises Council on matters under the…</p>
+</article>
+<article class="item">
+  <div class="when">Dec 8, 2026 · 14:45 <a class="tag" href="../tags/council.html">#council</a> <a class="tag" href="../tags/safety.html">#safety</a> <a class="tag" href="../tags/community.html">#community</a></div>
+  <h2><a href="https://hometownnews.ca/carleton-place-council-briefs-dec-1/" rel="noopener">Carleton Place council briefs: Committee appointments, seniors’ programming and emergency services</a></h2>
+  <p>Carleton Place councillors settled on committee appointments, heard recommendations for expanding seniors’ programming at the Station Active Living Centre and received a third-quarter update on protective services during meetings on […]</p>
+</article>
+<article class="item">
+  <div class="when">Dec 9, 2026 · 01:03 <a class="tag" href="../tags/district.html">#district</a> <a class="tag" href="../tags/council.html">#council</a> <a class="tag" href="../tags/development.html">#development</a></div>
+  <h2><a href="https://hometownnews.ca/carleton-place-recreation-complex-land-clearing/" rel="noopener">Carleton Place holds off on clearing land for proposed recreation complex</a></h2>
+  <p>Carleton Place councillors are reluctant to clear seven acres of land for a proposed recreation complex without knowing the project’s final cost, despite warnings that delaying the work could jeopardize […]</p>
+</article>
+<article class="item">
+  <div class="when">Dec 9, 2026 · 11:35 <a class="tag" href="../tags/district.html">#district</a> <a class="tag" href="../tags/council.html">#council</a> <a class="tag" href="../tags/development.html">#development</a></div>
+  <h2><a href="https://lanarkist.com/2026/12/09/carleton-place-seeking-residents-to-serve-on-municipal-heritage-committee/" rel="noopener">Carleton Place seeking residents to serve on Municipal Heritage Committee</a></h2>
+  <p>The Town of Carleton Place is looking for residents interested in local history, architecture and heritage preservation to serve on its Municipal Heritage Committee for the 2026–2030 term.</p>
+</article>
+<article class="item">
+  <div class="when">Dec 9, 2026 · 20:08 <a class="tag" href="../tags/district.html">#district</a> <a class="tag" href="../tags/council.html">#council</a> <a class="tag" href="../tags/community.html">#community</a></div>
+  <h2><a href="https://hometownnews.ca/perth-regional-recreation-centre-funding-decisions/" rel="noopener">Perth, neighbouring townships face funding decisions on $51.8-million recreation centre</a></h2>
+  <p>Perth and its municipal neighbours have some big decisions to make in the coming weeks as plans for a $51.8-million regional recreation centre take shape ahead of a Dec. 22 […]</p>
+</article>
+<article class="item">
+  <div class="when">Dec 10, 2026 · 06:05 <a class="tag" href="../tags/district.html">#district</a> <a class="tag" href="../tags/council.html">#council</a></div>
+  <h2><a href="https://lanarkleedstoday.ca/2026/12/10/perth-explores-new-way-to-generate-revenue-without-raising-taxes-on-residents/" rel="noopener">Perth explores new way to generate revenue without raising taxes on residents</a></h2>
+  <p>The Town of Perth is exploring a new way to generate revenue from its popularity as a tourist destination while easing the reliance on local taxpayers...</p>
+</article>
+<article class="item">
+  <div class="when">Dec 10, 2026 · 06:02 <a class="tag" href="../tags/district.html">#district</a> <a class="tag" href="../tags/council.html">#council</a></div>
+  <h2><a href="https://lanarkleedstoday.ca/2026/12/10/mississippi-mills-reports-5-7-million-surplus-in-2025-auditors-say-finances-remain-strong/" rel="noopener">Mississippi Mills reports $5.7-million surplus in 2025, auditors say finances remain strong</a></h2>
+  <p>Mississippi Mills finished 2025 in a strong financial position, with a $5.7-million surplus in a budget of $40M and an increase in the value of its mu...</p>
+</article>
+<article class="item">
+  <div class="when">Dec 10, 2026 · 11:03 <a class="tag" href="../tags/housing.html">#housing</a> <a class="tag" href="../tags/roads.html">#roads</a> <a class="tag" href="../tags/development.html">#development</a> <a class="tag" href="../tags/council.html">#council</a></div>
+  <h2><a href="https://hometownnews.ca/smiths-falls-26-unit-development/" rel="noopener">Smiths Falls seeks affordable housing, more green space in 26-unit development</a></h2>
+  <p>Smiths Falls councillors want to secure four affordable rental units and additional green space in a proposed 26-unit development downtown without delaying construction. At the Dec. 7 committee of the […]</p>
+</article>
+<article class="item">
+  <div class="when">Dec 10, 2026 · 16:53 <a class="tag" href="../tags/council.html">#council</a> <a class="tag" href="../tags/safety.html">#safety</a> <a class="tag" href="../tags/environment.html">#environment</a> <a class="tag" href="../tags/community.html">#community</a></div>
+  <h2><a href="https://hometownnews.ca/perth-council-briefs-dec-1-grants-canada-day/" rel="noopener">Perth council briefs: Heritage grants, Canada Day and municipal services on committee agenda</a></h2>
+  <p>Fire safety in heritage buildings, an expanded Canada Day celebration, community grant spending, waste and recycling contracts and emergency preparedness were among the issues discussed by Perth’s committee of the […]</p>
+</article>
+<article class="item">
+  <div class="when">Dec 11, 2026 · 07:57 <a class="tag" href="../tags/district.html">#district</a> <a class="tag" href="../tags/council.html">#council</a></div>
+  <h2><a href="https://lanarkleedstoday.ca/2026/12/11/smiths-falls-outlines-nearly-11-5-million-capital-spending-plan-for-2027/" rel="noopener">Smiths Falls outlines nearly $11.5-million capital spending plan for 2027</a></h2>
+  <p>Smiths Falls is considering nearly $11.5 million in new capital projects for 2027, while also working through a substantial backlog of previously appr...</p>
+</article>
+<article class="item">
+  <div class="when">Dec 11, 2026 · 06:02 <a class="tag" href="../tags/council.html">#council</a> <a class="tag" href="../tags/community.html">#community</a></div>
+  <h2><a href="https://lanarkleedstoday.ca/2026/12/11/an-update-on-the-carleton-place-senior-active-living-station/" rel="noopener">An update on the Carleton Place Senior Active Living Station</a></h2>
+  <p>Jenni Poulin of the Carebridge Services Team at the Seniors Active Living Station in Carleton Place provided council with a report from a user survey ...</p>
+</article>
+<article class="item">
+  <div class="when">Dec 11, 2026 · 09:29 <a class="tag" href="../tags/council.html">#council</a> <a class="tag" href="../tags/business.html">#business</a></div>
+  <h2><a href="https://lanarkist.com/2026/12/11/perth-exploring-four-per-cent-municipal-accommodation-tax-seeks-public-feedback/" rel="noopener">Perth exploring four per cent municipal accommodation tax, seeks public feedback</a></h2>
+  <p>The Town of Perth is considering introducing a four per cent Municipal Accommodation Tax (MAT) on short-term stays, and is inviting residents, businesses and tourism partners to weigh in before council considers the proposal next year. According to a release issued by the Town of Perth on Thursday, December 10,</p>
+</article>
+<article class="item">
+  <div class="when">Dec 11, 2026 · 15:37 <a class="tag" href="../tags/council.html">#council</a> <a class="tag" href="../tags/roads.html">#roads</a></div>
+  <h2><a href="https://www.lanarkcounty.ca/lanark_news/county-council-december-9-2026/" rel="noopener">County Council – December 9, 2026</a></h2>
+  <p>Here are highlights from the Lanark County Council meeting held Dec. 9, 2026. 2026 Construction Update Received: Lanark County Council received an update on the status</p>
+</article>
+  <footer>Made by Metaviews in Carleton Place · <a href="../about.html">About</a></footer>
+</div>
+</body>
+</html>
