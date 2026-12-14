@@ -1,6 +1,21 @@
 {
-  "updated": "2026-12-11",
+  "updated": "2026-12-14",
   "profiles": [
+    {
+      "name": "The Cheerful Giver",
+      "type": "organization",
+      "place": "Carleton Place",
+      "blurb": "Volunteer-scale thrift shop on the Lansdowne Avenue corner — affordable second-hand shopping whose back room quietly runs a free Community Fridge & Food Pantry for neighbours in need: groceries and pantry items, no questions, for families, retirees and people experiencing homelessness.",
+      "facts": [
+        "The Community Fridge & Food Pantry at 2 Lansdowne Avenue is free and open to anyone, Tuesday–Saturday, 10 am–4 pm (613-519-2517) — the thrift shop's affordable shopping and donation drop-offs sustain it.",
+        "No website — its presence is the storefront, its Facebook page, and its listing in the Carleton Place library's community resources directory.",
+        "When a resident asked on the Carleton Place Neighbours and Community group where to donate clothing in town (December 2026), neighbours named The Cheerful Giver first — with several arguing for giving locally over chain thrift stores."
+      ],
+      "links": [
+        {"label": "Facebook page", "url": "https://www.facebook.com/cheerful.giver.676049/"},
+        {"label": "Library community resources listing", "url": "https://carletonplacelibrary.ca/community-resources/"}
+      ]
+    },
     {
       "name": "Lanark County Community Justice",
       "type": "organization",
