@@ -8,10 +8,11 @@ The number is the district: the highways that tie Carleton Place and its neighbo
 
 Only the **publication layer**:
 
-- `site/build.py` — stdlib static generator. Renders the home feed (three relevance tiers), the About page, and one page per taxonomy tag. No dependencies, no framework, no tracking.
+- `site/build.py` — stdlib static generator. Renders the three-column home, the About page, and one page per taxonomy tag. No dependencies, no framework, no tracking.
 - `site/about.md` — About-page copy.
+- `site/data/profiles.json` — hand-curated directory of community actors; nothing auto-populates it.
 
-**Feed content is never committed to this repository on any branch.** The pilot host renders the feed and publishes the built site to the `site` branch (see Build and deploy). One content source: items can be corrected or withdrawn at the source, and this repo's public history never accumulates content copies.
+**Generated feed content is not tracked on `main`.** The publisher writes `site/data/feed.json` and `site/data/wom.json` into its working tree at build time (both are gitignored); only rendered HTML reaches the `site` branch (see Build and deploy). One content source: items can be corrected or withdrawn at the source, and this repo's public history never accumulates content copies.
 
 Collection, scoring, classification, the source registry and all research live in the private pilot repository and are out of scope for this one.
 
@@ -22,7 +23,7 @@ There is **no build on Cloudflare's side and no deploy credentials anywhere**. T
 - The host exports the feed, builds the site, and force-pushes the rendered output to the **`site` branch** of this repository as a **single squashed orphan commit** — so the branch always contains exactly the current publication, public history never accumulates content copies, and withdrawn items vanish entirely.
 - Cloudflare Pages is git-connected to this repository with **production branch `site`**, no framework, and build output directory `dist` (the build command is empty — the branch is already built).
 - Every push to `site` triggers a deploy; the pilot host pings the Pages deploy hook after publishing, so updates land semi-randomly with the work, not on a fixed schedule.
-- The site code itself lives on `main` (`site/build.py`, `site/about.md`); feed content is never committed to this repository in any branch.
+- The site code and the hand-curated directory live on `main` (`site/build.py`, `site/about.md`, `site/data/profiles.json`); generated feed and word-of-mouth data is gitignored and exists only in the publisher's working tree.
 
 ## Feedback
 
