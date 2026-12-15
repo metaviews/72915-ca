@@ -14,6 +14,11 @@ Columns stack on narrow screens in that order.
 Design language mirrors the admin dashboard (settled unslop pass):
 warm stone neutrals, ink-blue civic accent used sparingly, serif page
 title, timestamps in tabular mono, square status marks not pills.
+
+Dark is the default palette (declared on :root); [data-theme="light"]
+overrides it with the original warm-stone light palette. A small nav
+button toggles and remembers the choice in localStorage — no cookies,
+no tracking. The head script applies the saved choice before first paint.
 """
 import html
 import json
@@ -29,6 +34,13 @@ OTTAWA = ZoneInfo("America/Toronto")
 
 CSS = """
 :root {
+  color-scheme: dark;
+  --bg: #171613; --panel: #211f1a; --hairline: #35312a;
+  --ink: #f5f1e8; --body: #d8d1c3; --muted: #a49b89; --faint: #948c7c;
+  --accent: #8fb6dd;
+}
+[data-theme="light"] {
+  color-scheme: light;
   --bg: #fdfcf9; --panel: #f6f3ed; --hairline: #e5dfd3;
   --ink: #211d17; --body: #3a342b; --muted: #837b6d; --faint: #a39a89;
   --accent: #234a73;
@@ -39,6 +51,7 @@ body {
   margin: 0; background: var(--bg); color: var(--body);
   font: 16px/1.6 -apple-system, "Segoe UI", system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.18s ease, color 0.18s ease;
 }
 .wrap { max-width: 680px; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
 .wrap.wide { max-width: 1260px; }
@@ -60,6 +73,7 @@ h1 .hwy { color: var(--accent); }
   margin-top: 0.7rem;
 }
 nav {
+  display: flex; align-items: center; flex-wrap: wrap;
   margin: 1.6rem 0 0; padding: 0.65rem 0; border-top: 1px solid var(--hairline);
   border-bottom: 1px solid var(--hairline);
 }
@@ -69,6 +83,17 @@ nav a {
 }
 nav a[aria-current] { color: var(--ink); font-weight: 600; }
 nav a:hover { text-decoration: underline; }
+.theme-toggle {
+  margin-left: auto; display: inline-flex; align-items: center; gap: 0.45rem;
+  padding: 0.32rem 0.6rem; border: 1px solid var(--hairline); border-radius: 0;
+  background: var(--panel); color: var(--accent); cursor: pointer;
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.72rem; line-height: 1.3;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+.theme-toggle:hover { border-color: var(--accent); }
+.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.theme-toggle .swatch { width: 0.55em; height: 0.55em; background: var(--accent); }
 .updated {
   font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
   font-size: 0.75rem; color: var(--faint); margin: 1.4rem 0 0;
@@ -211,8 +236,51 @@ footer a:hover { text-decoration: underline; }
   .col { padding: 0; border-left: 0; }
   .col-news { border-top: 1px solid var(--hairline); }
 }
-@media (max-width: 480px) { h1 { font-size: 2.6rem; } }
+@media (max-width: 480px) {
+  h1 { font-size: 2.6rem; }
+  .theme-toggle { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  body, .theme-toggle { transition: none; }
+}
 """
+
+
+# Applied in <head> before the stylesheet, so a saved light choice never
+# flashes the dark default. Dark requires no attribute: :root already is dark.
+THEME_INIT = """(function () {
+  try {
+    if (localStorage.getItem("72915-theme") === "light") {
+      document.documentElement.setAttribute("data-theme", "light");
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute("content", "#fdfcf9");
+    }
+  } catch (e) {}
+})();"""
+
+# Runs at the end of <body> once the button exists. Label names the theme
+# you would switch TO, so the control reads as an action in plain language.
+THEME_TOGGLE = """(function () {
+  var root = document.documentElement;
+  var btn = document.getElementById("theme-toggle");
+  var label = btn.querySelector(".theme-label");
+  var meta = document.querySelector('meta[name="theme-color"]');
+  function sync(theme) {
+    var light = theme === "light";
+    label.textContent = light ? "Dark mode" : "Light mode";
+    btn.setAttribute("aria-label", light ? "Switch to dark theme" : "Switch to light theme");
+    if (meta) meta.setAttribute("content", light ? "#fdfcf9" : "#171613");
+  }
+  sync(root.getAttribute("data-theme") === "light" ? "light" : "dark");
+  btn.addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+    if (next === "light") root.setAttribute("data-theme", "light");
+    else root.removeAttribute("data-theme");
+    try { localStorage.setItem("72915-theme", next); } catch (e) {}
+    sync(next);
+  });
+})();"""
 
 
 def md_inline(text: str) -> str:
@@ -280,6 +348,9 @@ def page(title_aria: str, body: str, updated: str = "", base: str = "",
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title_aria)}</title>
 <meta name="description" content="Talk around town, news up the valley, and the folks who make it home. Serving Carleton Place, Mississippi Mills, Beckwith and Lanark.">
+<meta name="theme-color" content="#171613">
+<script>{THEME_INIT}</script>
+<noscript><style>.theme-toggle {{ display: none; }}</style></noscript>
 <style>{CSS}</style>
 </head>
 <body>
@@ -292,11 +363,13 @@ def page(title_aria: str, body: str, updated: str = "", base: str = "",
     <a href="{base}index.html#in-the-news">In the news</a>
     <a href="{base}index.html#whos-who">Who's who</a>
     <a href="{base}about.html"{current_about}>About</a>
+    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch to light theme"><span class="swatch" aria-hidden="true"></span><span class="theme-label">Light mode</span></button>
   </nav>
   {updated}
   {body}
   <footer>Made by Metaviews in Carleton Place · <a href="{base}about.html">About</a></footer>
 </div>
+<script>{THEME_TOGGLE}</script>
 </body>
 </html>
 """

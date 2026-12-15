@@ -12,6 +12,8 @@ Only the **publication layer**:
 - `site/about.md` — About-page copy.
 - `site/data/profiles.json` — hand-curated directory of community actors; nothing auto-populates it.
 
+Dark is the default theme; a small toggle in the nav switches to light. The choice is remembered in `localStorage` (no cookies, no tracking) and applied before the first paint so a returning light-mode reader never sees a dark flash. With JavaScript off the toggle is hidden and the site stays dark.
+
 **Generated feed content is not tracked on `main`.** The publisher writes `site/data/feed.json` and `site/data/wom.json` into its working tree at build time (both are gitignored); only rendered HTML reaches the `site` branch (see Build and deploy). One content source: items can be corrected or withdrawn at the source, and this repo's public history never accumulates content copies.
 
 Collection, scoring, classification, the source registry and all research live in the private pilot repository and are out of scope for this one.
