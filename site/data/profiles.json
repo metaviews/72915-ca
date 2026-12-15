@@ -1,6 +1,21 @@
 {
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "profiles": [
+    {
+      "name": "Rethinkery Exchange",
+      "type": "organization",
+      "place": "Carleton Place",
+      "blurb": "A small-group workshop room on Bridge Street — \"Do the work in the room\" — the Carleton Place space of Rethinkery Inc., a leadership-and-culture practice running full-day in-person workshops and open houses with seats limited and new dates announced by newsletter.",
+      "facts": [
+        "Upcoming full-day workshops at the Rethinkery Exchange, 92 Bridge Street: the NaturalStrengths Intensive (January 28, 2027, 9:30 am–4 pm) and The Leadership Gap: Women in Leadership (March 25, 2027, 9 am–4 pm), both booked through Eventbrite.",
+        "Rethinkery Inc. does personal and professional development for leaders in high-stakes industries — coaching and consulting, 15 workshop formats, fractional leadership and its year-long Boat Rockers mastermind — with a free Hidden Threats Assessment offer.",
+        "Its own events page is the place new dates appear, alongside an email newsletter for getting them; contact hello@rethinkery.ca."
+      ],
+      "links": [
+        {"label": "rethinkery.ca/events", "url": "https://www.rethinkery.ca/events/"},
+        {"label": "rethinkery.ca", "url": "https://www.rethinkery.ca/"}
+      ]
+    },
     {
       "name": "The Cheerful Giver",
       "type": "organization",
