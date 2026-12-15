@@ -61,7 +61,11 @@ h1 {
   font: 500 3.4rem/1 "Charter", "Bitstream Charter", Georgia, serif;
   letter-spacing: 0.04em; color: var(--ink); margin: 0;
 }
-h1 .hwy { color: var(--accent); }
+/* The masthead is the district: highways 7, 29 and 15, each its own group.
+   29 carries the accent; the others sit at opposite ends of the ink scale. */
+h1 .hwy-7 { color: var(--ink); }
+h1 .hwy-29 { color: var(--accent); }
+h1 .hwy-15 { color: var(--muted); }
 .tagline {
   font: 400 1.05rem/1.55 "Charter", "Bitstream Charter", Georgia, serif;
   color: var(--body); max-width: 44rem; margin-top: 0.95rem;
@@ -355,7 +359,7 @@ def page(title_aria: str, body: str, updated: str = "", base: str = "",
 </head>
 <body>
 <div class="{wrap}">
-  <div class="masthead"><a href="{base}index.html"><h1>7<span class="hwy">2</span>9<span class="hwy">1</span>5</h1></a></div>
+  <div class="masthead"><a href="{base}index.html"><h1><span class="hwy-7">7</span><span class="hwy-29">29</span><span class="hwy-15">15</span></h1></a></div>
   <div class="tagline"><span class="sq"></span>Talk around town, news up the valley, and the folks who make it home.</div>
   <div class="sub">Serving Carleton Place, Mississippi Mills, Beckwith and Lanark, on Highways 7, 29 and 15.</div>
   <nav>
