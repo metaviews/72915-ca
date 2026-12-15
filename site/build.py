@@ -4,12 +4,14 @@
 Reads data/feed.json (produced by scripts/export_public_feed.py in the
 main pilot repo), data/wom.json (scripts/export_word_of_mouth.py, from the
 muse-data community corpus — front matter + topic links only) and
-data/profiles.json (hand-curated directory), writes dist/index.html,
-dist/about.html and dist/tags/*.html.
+data/profiles.json (hand-curated directory) and data/events.json
+(hand-curated, approved-only events listing), writes dist/index.html,
+dist/about.html, dist/events.html and dist/tags/*.html.
 
 Home is three columns: word of mouth (community discussion, left/primary),
 district feed (news, secondary), directory (curated profiles, right).
-Columns stack on narrow screens in that order.
+Columns stack on narrow screens in that order. The events listing gets its
+own page; the settled three-column home is untouched.
 
 Design language mirrors the admin dashboard (settled unslop pass):
 warm stone neutrals, ink-blue civic accent used sparingly, serif page
@@ -211,6 +213,37 @@ nav a:hover { text-decoration: underline; }
   font-size: 0.82rem; color: var(--faint); padding: 1rem 0;
   font-style: italic;
 }
+/* events: hand-picked listing, ordered by how soon each one happens */
+.event { padding: 1.4rem 0; border-bottom: 1px solid var(--hairline); }
+.event:last-child { border-bottom: 0; }
+.event .edate {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.72rem; color: var(--faint); letter-spacing: 0.03em;
+  margin-bottom: 0.25rem;
+}
+.event h3 {
+  font: 500 1.45rem/1.3 "Charter", "Bitstream Charter", Georgia, serif;
+  color: var(--ink); margin: 0 0 0.35rem;
+}
+.event .emeta {
+  font-size: 0.85rem; color: var(--muted); margin: 0 0 0.6rem;
+}
+.event p { margin: 0; font-size: 0.95rem; color: var(--body); }
+.event ul {
+  list-style: none; margin: 0.7rem 0 0; padding: 0;
+  font-size: 0.85rem; color: var(--body);
+}
+.event li { padding: 0.3rem 0 0.3rem 0.9rem; position: relative; }
+.event li::before {
+  content: ""; position: absolute; left: 0; top: 0.72em;
+  width: 0.32em; height: 0.32em; background: var(--faint);
+}
+.event .elink {
+  display: inline-block; margin: 0.65rem 1.1rem 0 0;
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.72rem; color: var(--accent); text-decoration: none;
+}
+.event .elink:hover { text-decoration: underline; }
 footer {
   margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--hairline);
   font-size: 0.8rem; color: var(--faint);
@@ -383,7 +416,9 @@ def tag_links(item: dict, base: str = "") -> str:
 
 def page(title_aria: str, body: str, updated: str = "", base: str = "",
          wide: bool = False, brief: str = "") -> str:
-    current_about = ' aria-current="page"' if title_aria != "72915" else ""
+    current_page = title_aria.split(" — ")[0] if " — " in title_aria else "72915"
+    current_about = ' aria-current="page"' if current_page == "About" else ""
+    current_events = ' aria-current="page"' if current_page == "Events" else ""
     wrap = "wrap wide" if wide else "wrap"
     return f"""<!doctype html>
 <html lang="en">
@@ -407,6 +442,7 @@ def page(title_aria: str, body: str, updated: str = "", base: str = "",
     <a href="{base}index.html#word-of-mouth">Word of mouth</a>
     <a href="{base}index.html#in-the-news">In the news</a>
     <a href="{base}index.html#whos-who">Who's who</a>
+    <a href="{base}events.html"{current_events}>Events</a>
     <a href="{base}about.html"{current_about}>About</a>
     <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch to light theme"><span class="swatch" aria-hidden="true"></span><span class="theme-label">Light mode</span></button>
   </nav>
@@ -468,6 +504,32 @@ def profile_card(p: dict) -> str:
   <div class="ptype">{html.escape(p.get('type', ''))}, {html.escape(p.get('place', ''))}</div>
   <h4>{html.escape(p['name'])}</h4>
   <p>{html.escape(p.get('blurb', ''))}</p>{facts}{links_html}
+</article>"""
+
+
+def event_card(e: dict) -> str:
+    """One hand-picked event, in the same plain-spoken card language."""
+    raw_date = str(e.get("date", ""))
+    try:
+        date_label = datetime.strptime(raw_date, "%Y-%m-%d").strftime("%b %-d, %Y")
+    except ValueError:
+        date_label = raw_date
+    meta = ", ".join(
+        str(e[k]) for k in ("when", "venue", "organizer", "cost") if e.get(k))
+    meta_html = f'\n  <p class="emeta">{html.escape(meta)}</p>' if meta else ""
+    facts = ""
+    if e.get("facts"):
+        lis = "\n".join(f"  <li>{html.escape(f)}</li>" for f in e["facts"])
+        facts = f"\n<ul>\n{lis}\n</ul>"
+    links = "\n  <div>" + " ".join(
+        f'<a class="elink" href="{html.escape(l["url"])}" rel="noopener">'
+        f'{html.escape(l["label"])} ↗</a>'
+        for l in e.get("links", [])) + "</div>"
+    links_html = links if e.get("links") else ""
+    return f"""<article class="event">
+  <div class="edate">{html.escape(date_label)}</div>
+  <h3><span class="sq"></span>{html.escape(e['name'])}</h3>{meta_html}
+  <p>{html.escape(e.get('blurb', ''))}</p>{facts}{links_html}
 </article>"""
 
 
@@ -576,9 +638,31 @@ def main() -> None:
     (DIST / "about.html").write_text(
         page("About — 72915", f'<div class="page">{md_to_html(about_md)}</div>')
     )
+
+    # events page: approved entries only, soonest first, home columns untouched
+    ev_path = HERE / "data" / "events.json"
+    ev_body = colhead(
+        "What's coming up",
+        "A short hand-picked list of things worth showing up for, "
+        "checked against their own listings.")
+    n_events = 0
+    if ev_path.exists():
+        events = sorted(json.loads(ev_path.read_text()).get("events", []),
+                        key=lambda e: str(e.get("date", "")))
+        n_events = len(events)
+        if n_events:
+            ev_body += "\n" + "\n".join(event_card(e) for e in events)
+        else:
+            ev_body += '\n<p class="quiet">Nothing on the list right now. Check back soon.</p>'
+    else:
+        ev_body += '\n<p class="quiet">Nothing on the list right now. Check back soon.</p>'
+    (DIST / "events.html").write_text(
+        page("Events — 72915", f'<div class="events">{ev_body}</div>')
+    )
+
     n_wom = len(json.loads(wom_path.read_text())["items"]) if wom_path.exists() else 0
     print(f"dist/: index.html ({len(items)} items, {n_wom} threads, "
-          f"{n_dir} profiles), about.html")
+          f"{n_dir} profiles), about.html, events.html ({n_events} events)")
 
 
 if __name__ == "__main__":
