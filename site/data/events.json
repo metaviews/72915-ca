@@ -1,0 +1,23 @@
+{
+  "updated": "2026-12-15",
+  "events": [
+    {
+      "name": "Local Food All Year Long",
+      "date": "2027-01-22",
+      "when": "Six Fridays — January 22 and 29, February 5, 12, 19 and 26, 2027 — 1:30 to 3:30 pm (February 26: 11:30 am to 3:30 pm)",
+      "venue": "Almonte United Church, 106 Elgin St, Almonte",
+      "organizer": "Learning Again in Almonte",
+      "cost": "$125 for all six sessions, spaces limited",
+      "blurb": "A practical six-day guide to seasonal eating: learn how, and why, to source, preserve and store local food through every season, even in the dead of winter. Move beyond the summer farmers' market, ending with a potluck lunch and a collaborative digital cookbook.",
+      "facts": [
+        "Covers smart storage from standard fridges to root cellars, plus zero-waste composting — a hands-on course on making local food work through all four seasons.",
+        "Six sessions at the Almonte United Church, with the last running longer for the potluck; registration is through Learning Again in Almonte's own ticketing page.",
+        "The organizer, Learning Again in Almonte, already appears in the 72915.ca directory; this is the first of its dated courses to be listed."
+      ],
+      "links": [
+        {"label": "theHumm calendar listing", "url": "https://thehumm.com/events/local-food-all-year-long/"},
+        {"label": "Tickets and full course details", "url": "https://learningagainalmonte.ticketsplease.ca/events/local-food-all-year-long/"}
+      ]
+    }
+  ]
+}
