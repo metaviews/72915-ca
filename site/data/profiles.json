@@ -1,6 +1,22 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-17",
   "profiles": [
+    {
+      "name": "Lanark Highlands Food Pantry and Thrift Store",
+      "type": "organization",
+      "place": "Lanark village · Lanark Highlands",
+      "blurb": "Small rural food pantry serving Lanark Highlands and the surrounding area out of St. Andrew's United Church in the village of Lanark, paired with a George Street thrift store. No website — its presence is its premises, posted hours and county/community listings.",
+      "facts": [
+        "Lanark County's Community Resource Manual lists it under Food as \"Provides food baskets to families and individuals in need\" — phone 613-259-3285, at 49 George Street, Lanark, ON K0G 1K0. Unlike most agencies in the manual, it has no website link.",
+        "The pantry at St. Andrew's United Church, 115 Clarence Street, is open Tuesdays 1–4 pm, Wednesdays 5–7 pm and Thursdays 10 am–1 pm; the thrift store at 49A George Street runs Tuesday through Saturday, 10 am–3 pm.",
+        "Its annual Christmas Hamper program has sign-up sheets at both the pantry and the thrift store; St George's Clayton's free-breakfast proceeds support \"the Lanark Highlands Food Pantry for their Christmas Basket programs\" (January 2026 Mississippi Messenger)."
+      ],
+      "links": [
+        {"label": "Lanark County Community Resource Manual", "url": "https://www.lanarkcounty.ca/wp-content/uploads/2025/11/Lanark-County-Community-Resource-Manual.pdf"},
+        {"label": "Hometown Happenings, December 10", "url": "https://hometownnews.ca/hometown-happenings-dec-10-bluegrass-rocky-horror/"},
+        {"label": "Mississippi Messenger, January 2026", "url": "https://stjamescarletonplace.ca/wp-content/uploads/2026-January-Mississippi-Messenger.pdf"}
+      ]
+    },
     {
       "name": "Rethinkery Exchange",
       "type": "organization",
