@@ -5,13 +5,15 @@ Reads data/feed.json (produced by scripts/export_public_feed.py in the
 main pilot repo), data/wom.json (scripts/export_word_of_mouth.py, from the
 muse-data community corpus — front matter + topic links only) and
 data/profiles.json (hand-curated directory) and data/events.json
-(hand-curated, approved-only events listing), writes dist/index.html,
-dist/about.html, dist/events.html and dist/tags/*.html.
+(hand-curated, approved-only events listing) and data/feature.json
+(the maintained story we're following), writes dist/index.html,
+dist/about.html, dist/events.html, dist/feature.html and dist/tags/*.html.
 
 Home is three columns: word of mouth (community discussion, left/primary),
 district feed (news, secondary), directory (curated profiles, right).
-Columns stack on narrow screens in that order. The events listing gets its
-own page; the settled three-column home is untouched.
+Columns stack on narrow screens in that order. The events listing and the
+story we're following get their own pages; the settled three-column home
+is untouched.
 
 Design language mirrors the admin dashboard (settled unslop pass):
 warm stone neutrals, ink-blue civic accent used sparingly, serif page
@@ -225,6 +227,8 @@ nav a:hover { text-decoration: underline; }
   font: 500 1.45rem/1.3 "Charter", "Bitstream Charter", Georgia, serif;
   color: var(--ink); margin: 0 0 0.35rem;
 }
+.event h3 a { color: var(--ink); text-decoration: none; }
+.event h3 a:hover { color: var(--accent); text-decoration: underline; }
 .event .emeta {
   font-size: 0.85rem; color: var(--muted); margin: 0 0 0.6rem;
 }
@@ -419,6 +423,7 @@ def page(title_aria: str, body: str, updated: str = "", base: str = "",
     current_page = title_aria.split(" — ")[0] if " — " in title_aria else "72915"
     current_about = ' aria-current="page"' if current_page == "About" else ""
     current_events = ' aria-current="page"' if current_page == "Events" else ""
+    current_feature = ' aria-current="page"' if current_page == "The Cavanagh file" else ""
     wrap = "wrap wide" if wide else "wrap"
     return f"""<!doctype html>
 <html lang="en">
@@ -443,6 +448,7 @@ def page(title_aria: str, body: str, updated: str = "", base: str = "",
     <a href="{base}index.html#in-the-news">In the news</a>
     <a href="{base}index.html#whos-who">Who's who</a>
     <a href="{base}events.html"{current_events}>Events</a>
+    <a href="{base}feature.html"{current_feature}>The Cavanagh file</a>
     <a href="{base}about.html"{current_about}>About</a>
     <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch to light theme"><span class="swatch" aria-hidden="true"></span><span class="theme-label">Light mode</span></button>
   </nav>
@@ -530,6 +536,32 @@ def event_card(e: dict) -> str:
   <div class="edate">{html.escape(date_label)}</div>
   <h3><span class="sq"></span>{html.escape(e['name'])}</h3>{meta_html}
   <p>{html.escape(e.get('blurb', ''))}</p>{facts}{links_html}
+</article>"""
+
+
+def feature_entry(e: dict) -> str:
+    """One dated, attributed document in the story we're keeping up.
+
+    Same plain-spoken card language as the events page; the file is a
+    maintained record, newest first, with every entry linking back to the
+    original. No internal scores, tags or discovery signals are rendered.
+    """
+    raw_date = str(e.get("date", ""))
+    try:
+        date_label = datetime.strptime(raw_date, "%Y-%m-%d").strftime("%b %-d, %Y")
+    except ValueError:
+        date_label = raw_date       # year-only or month labels stay as written
+    source = str(e.get("source", ""))
+    meta_html = f'\n  <p class="emeta">{html.escape(source)}</p>' if source else ""
+    links = " ".join(
+        f'<a class="elink" href="{html.escape(l["url"])}" rel="noopener">'
+        f'{html.escape(l["label"])} ↗</a>'
+        for l in e.get("links", []))
+    links_html = f'\n  <div>{links}</div>' if links else ""
+    return f"""<article class="event">
+  <div class="edate">{html.escape(date_label)}</div>
+  <h3><span class="sq"></span><a href="{html.escape(e['url'])}" rel="noopener">{html.escape(e['title'])}</a></h3>{meta_html}
+  <p>{html.escape(e.get('note', ''))}</p>{links_html}
 </article>"""
 
 
@@ -660,9 +692,35 @@ def main() -> None:
         page("Events — 72915", f'<div class="events">{ev_body}</div>')
     )
 
+    # the story we're following: a maintained, attributed record, newest
+    # first. Always emitted, with a quiet empty state when the file is absent
+    # or empty — a nav link must never point at a 404.
+    f_path = HERE / "data" / "feature.json"
+    f_body = colhead("The Cavanagh file", "One story we're following closely "
+                     "and keeping up as it develops.")
+    n_feature = 0
+    if f_path.exists():
+        feature = json.loads(f_path.read_text())
+        f_body = colhead("The Cavanagh file", feature.get("intro", ""))
+        if feature.get("updated"):
+            f_body += f'\n<p class="colid">kept up {html.escape(str(feature["updated"]))}</p>'
+        entries = sorted(feature.get("entries", []),
+                         key=lambda e: str(e.get("date", "")), reverse=True)
+        n_feature = len(entries)
+        if n_feature:
+            f_body += "\n" + "\n".join(feature_entry(e) for e in entries)
+        else:
+            f_body += '\n<p class="quiet">Nothing on the file yet. Check back soon.</p>'
+    else:
+        f_body += '\n<p class="quiet">Nothing on the file yet. Check back soon.</p>'
+    (DIST / "feature.html").write_text(
+        page("The Cavanagh file — 72915", f'<div class="events">{f_body}</div>')
+    )
+
     n_wom = len(json.loads(wom_path.read_text())["items"]) if wom_path.exists() else 0
     print(f"dist/: index.html ({len(items)} items, {n_wom} threads, "
-          f"{n_dir} profiles), about.html, events.html ({n_events} events)")
+          f"{n_dir} profiles), about.html, events.html ({n_events} events), "
+          f"feature.html ({n_feature} entries)")
 
 
 if __name__ == "__main__":
