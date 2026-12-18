@@ -1,6 +1,22 @@
 {
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "profiles": [
+    {
+      "name": "A Meal for All",
+      "type": "organization",
+      "place": "Almonte",
+      "blurb": "A grassroots group made up of members from local faith communities, serving a free hot breakfast every Thursday morning at Community Presbyterian Church, 111 Church St, Almonte. No website — its presence is the weekly breakfast, an email address and its place on the region's free-meal calendars.",
+      "facts": [
+        "Free hot breakfast every Thursday, 8:30–10:30 am, at 111 Church St, Almonte — listed in the August 2026 Hometown Happenings column and again in the December 17, 2026 edition, so it recurs in the columns we watch.",
+        "The region's Free/Low Cost Meals calendar lists the breakfast alongside \"A Meal To Go\" — pick up a bag of items to create a meal at home, same Thursday hours — and gives hello@amealforall.ca and 613-257-8546.",
+        "No site of its own: the Thursday breakfast is the whole presence. A reader can simply show up, volunteer, or write to the group."
+      ],
+      "links": [
+        {"label": "Hometown Happenings, December 17", "url": "https://hometownnews.ca/hometown-happenings-dec-17-cookies-rock-and-roll/"},
+        {"label": "Hometown Happenings, August 28–30", "url": "https://hometownnews.ca/hometown-happenings-aug-28-30-ribfest-music"},
+        {"label": "Free/Low Cost Meals calendar", "url": "https://www.twpec.ca/media/xl1kpcjo/almonte-carleton-place-lanark-meal-calendar.pdf"}
+      ]
+    },
     {
       "name": "Lanark Highlands Food Pantry and Thrift Store",
       "type": "organization",
