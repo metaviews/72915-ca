@@ -80,11 +80,11 @@ h1 .hwy-15 { color: var(--muted); }
   font-size: 0.75rem; color: var(--muted);
   margin-top: 0.7rem;
 }
-/* front-page brief: short editorial synthesis, serif, no label or chrome */
-.brief { margin: 1.6rem 0 0; max-width: 48rem; }
+/* front-page brief: one-sentence editorial synthesis, serif, no label or chrome */
+.brief { margin: 1.2rem 0 0; max-width: 48rem; }
 .brief p {
-  font: 400 1.08rem/1.62 "Charter", "Bitstream Charter", Georgia, serif;
-  color: var(--ink); margin: 0 0 0.65rem;
+  font: 400 1.08rem/1.5 "Charter", "Bitstream Charter", Georgia, serif;
+  color: var(--ink); margin: 0 0 0.5rem;
 }
 .brief p:last-child { margin-bottom: 0; }
 .brief a {
@@ -95,7 +95,7 @@ h1 .hwy-15 { color: var(--muted); }
 .brief .bwhen {
   font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
   font-size: 0.7rem; line-height: 1.4; color: var(--faint);
-  margin: 0.7rem 0 0;
+  margin: 0.5rem 0 0;
 }
 nav {
   display: flex; align-items: center; flex-wrap: wrap;
@@ -293,6 +293,10 @@ footer a:hover { text-decoration: underline; }
   .grid { grid-template-columns: minmax(0, 1fr); }
   .col { padding: 0; border-left: 0; }
   .col-news { border-top: 1px solid var(--hairline); }
+  /* brief stays a single tight line of thought on small screens */
+  .brief { margin: 0.9rem 0 0; }
+  .brief p { font-size: 0.98rem; line-height: 1.45; }
+  .brief .bwhen { margin: 0.4rem 0 0; }
 }
 @media (max-width: 480px) {
   h1 { font-size: 2.6rem; }
@@ -364,7 +368,7 @@ def brief_html() -> str:
     paras = brief.get("paragraphs") or []
     if not paras:
         return ""
-    body = "\n".join(f"  <p>{md_inline(str(p))}</p>" for p in paras[:2])
+    body = "\n".join(f"  <p>{md_inline(str(p))}</p>" for p in paras[:1])
     by = html.escape(str(brief.get("updated_by", "Metaviews")))
     stamp = html.escape(str(brief.get("generated_at", "")))
     when = (f'\n  <p class="bwhen">Last updated by {by} on {stamp} Eastern</p>'
