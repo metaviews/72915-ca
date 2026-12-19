@@ -7,7 +7,8 @@ muse-data community corpus — front matter + topic links only) and
 data/profiles.json (hand-curated directory) and data/events.json
 (hand-curated, approved-only events listing) and data/feature.json
 (the maintained story we're following), writes dist/index.html,
-dist/about.html, dist/events.html, dist/feature.html and dist/tags/*.html.
+dist/about.html, dist/events.html, dist/feature.html, dist/who/ and
+dist/tags/*.html.
 
 Home is three columns: word of mouth (community discussion, left/primary),
 district feed (news, secondary), directory (curated profiles, right).
@@ -211,6 +212,18 @@ nav a:hover { text-decoration: underline; }
   font-size: 0.72rem; color: var(--accent); text-decoration: none;
 }
 .profile .plink:hover { text-decoration: underline; }
+/* /who/: full directory section, same cards at reading width */
+.directory { max-width: 48rem; }
+.directory .profile { padding: 1.3rem 0; }
+.directory .profile h4 { font-size: 1.3rem; }
+.directory .profile p { font-size: 0.95rem; }
+.directory .profile ul { font-size: 0.85rem; }
+.more {
+  display: inline-block; margin: 0.5rem 0 0;
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.72rem; color: var(--accent); text-decoration: none;
+}
+.more:hover { text-decoration: underline; }
 .quiet {
   font-size: 0.82rem; color: var(--faint); padding: 1rem 0;
   font-style: italic;
@@ -428,6 +441,7 @@ def page(title_aria: str, body: str, updated: str = "", base: str = "",
     current_about = ' aria-current="page"' if current_page == "About" else ""
     current_events = ' aria-current="page"' if current_page == "Events" else ""
     current_feature = ' aria-current="page"' if current_page == "The Cavanagh file" else ""
+    current_who = ' aria-current="page"' if current_page == "Who's who" else ""
     wrap = "wrap wide" if wide else "wrap"
     return f"""<!doctype html>
 <html lang="en">
@@ -451,6 +465,7 @@ def page(title_aria: str, body: str, updated: str = "", base: str = "",
     <a href="{base}index.html#word-of-mouth">Word of mouth</a>
     <a href="{base}index.html#in-the-news">In the news</a>
     <a href="{base}index.html#whos-who">Who's who</a>
+    <a href="{base}who/"{current_who}>Directory</a>
     <a href="{base}events.html"{current_events}>Events</a>
     <a href="{base}feature.html"{current_feature}>The Cavanagh file</a>
     <a href="{base}about.html"{current_about}>About</a>
@@ -637,6 +652,8 @@ def main() -> None:
         profiles = json.loads(dir_path.read_text())
         n_dir = len(profiles.get("profiles", []))
         if n_dir:
+            dir_body += (f'\n<a class="more" href="who/">'
+                         f'See all {n_dir} profiles →</a>')
             dir_body += "\n" + "\n".join(
                 profile_card(p) for p in profiles["profiles"])
         else:
@@ -696,6 +713,28 @@ def main() -> None:
         page("Events — 72915", f'<div class="events">{ev_body}</div>')
     )
 
+    # /who/: the full directory in its own subdirectory (initiator 2026-12-19),
+    # linked from the nav on every page and from the home directory column
+    who_dir = DIST / "who"
+    who_dir.mkdir(parents=True, exist_ok=True)
+    who_body = colhead(
+        "Who's who",
+        "The people, businesses and groups that make the district tick — "
+        "the full, hand-curated directory.")
+    if n_dir:
+        who_body += (f'\n<p class="colid">{n_dir} profiles, added as we '
+                     f'find them</p>')
+        who_body += "\n" + "\n".join(
+            profile_card(p)
+            for p in json.loads(dir_path.read_text())["profiles"])
+    else:
+        who_body += '\n<p class="quiet">Still gathering names.</p>'
+    (who_dir / "index.html").write_text(
+        page("Who's who — 72915",
+             f'<div class="directory">{who_body}</div>',
+             base="../", wide=True)
+    )
+
     # the story we're following: a maintained, attributed record, newest
     # first. Always emitted, with a quiet empty state when the file is absent
     # or empty — a nav link must never point at a 404.
@@ -724,7 +763,7 @@ def main() -> None:
     n_wom = len(json.loads(wom_path.read_text())["items"]) if wom_path.exists() else 0
     print(f"dist/: index.html ({len(items)} items, {n_wom} threads, "
           f"{n_dir} profiles), about.html, events.html ({n_events} events), "
-          f"feature.html ({n_feature} entries)")
+          f"feature.html ({n_feature} entries), who/index.html ({n_dir} profiles)")
 
 
 if __name__ == "__main__":
