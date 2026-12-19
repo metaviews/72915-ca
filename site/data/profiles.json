@@ -1,6 +1,57 @@
 {
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "profiles": [
+    {
+      "name": "Carleton Place and District Youth Centre",
+      "type": "organization",
+      "place": "Carleton Place",
+      "blurb": "Not-for-profit drop-in centre at 360 Edmund St for youth 8–18 — free and low-cost after-school programming, run by a volunteer board and a few staff. Established in 1995 with local police and business owners as a preventative measure against crime and substance use among young people in town.",
+      "facts": [
+        "Made up of a volunteer board and a few staff, funded by donations, fundraising and grants (charity registration 89066 5342 RR0001); 613-257-8901, cpyouthcenter@gmail.com.",
+        "Free membership for ages 8–12; after-school programming Monday to Friday, 2:30–7 pm, with school-year camps and a monthly activity calendar.",
+        "Its own site keeps volunteer, fundraising, job-posting and business-sponsorship doors open. It recurs in the news we watch: the \"What's Good? Carleton Place Youth Centre offers a place to connect, learn and belong\" feature appeared November 23 and again December 13, 2026."
+      ],
+      "links": [
+        {"label": "cpyouthcentre.org", "url": "https://cpyouthcentre.org/"},
+        {"label": "History and mission", "url": "https://cpyouthcentre.org/about-us/"},
+        {"label": "Youth Centre programs", "url": "https://cpyouthcentre.org/programs/youth-centre/"},
+        {"label": "What's Good? feature, December 13", "url": "https://lanarkleedstoday.ca/2026/12/13/carleton-place-youth-centre-offers-a-place-to-connect-learn-and-belong-2/"}
+      ]
+    },
+    {
+      "name": "The Cooperative Nursery School of Almonte",
+      "type": "organization",
+      "place": "Almonte · Mississippi Mills",
+      "blurb": "Parent-run co-operative nursery school in three adjoining classrooms in the lower level of Almonte United Church, 106 Elgin St — play-based early learning where parents help operate the school.",
+      "facts": [
+        "Origins in Doris Comba's private nursery school founded in 1959; at its present location by 1960. Parents established the co-operative in 1973 and it has been non-profit since, regulated under the Childcare and Early Year Act and in the Canada-wide Early Learning and Child Care Agreement since January 2025.",
+        "A Parent Executive manages it; each family takes part in fundraising, promotions, play-dough, laundry, cleaning and sanitizing. Morning programs run Monday to Thursday, 9–11:30 am, with a virtual open house on the registration page.",
+        "Registration for the 2026/2027 school year is open, including a Toddler program for children 18–30 months (acnsregistrar@gmail.com). It was one of the collection sites named in the December 18 wrap-up of the Almonte toy drive that collected 619 gifts."
+      ],
+      "links": [
+        {"label": "almontenurseryschool.ca", "url": "https://almontenurseryschool.ca/"},
+        {"label": "About the co-op", "url": "https://almontenurseryschool.ca/about-us/"},
+        {"label": "Registration and virtual open house", "url": "https://almontenurseryschool.ca/registration/"},
+        {"label": "Toy drive wrap-up, December 18", "url": "https://lanarkleedstoday.ca/2026/12/18/almonte-toy-drive-collects-619-gifts-to-support-more-than-90-local-children/"}
+      ]
+    },
+    {
+      "name": "MERA — McDonalds Corners & Elphin Recreation & Arts",
+      "type": "organization",
+      "place": "McDonald's Corners · Lanark Highlands",
+      "blurb": "Volunteer-run registered charity and not-for-profit corporation at the MERA Schoolhouse, 974 Dalhousie Concession 9A — over 25 years of arts, crafts, music and community events in the Lanark Highlands.",
+      "facts": [
+        "Its own site lists pottery, weaving, quilting, visual-arts groups, a Speakers' series, Recorder Consort, book club, workshops, art camps, monthly exhibits, concerts and community events such as the MERA Christmas Fair and the MERA Cafe.",
+        "In June 2024 it unveiled the 8 x 12 foot \"Mural of Hope\" for its 25th anniversary, painted by dozens of volunteers of all ages; the Saturday Café was started with a 2025 Lanark County grant.",
+        "Upcoming on its calendar: the Twelfth Night Wassail Party (January 2, 2027) and Intro to Rug Hooking with Ellen Fraser (January 23, 2027); Join, Volunteer and Donate are first-class links. It recurs in the Hometown Happenings columns we watch — the December 17 edition lists the MERA Saturday Café, Saturdays 10 am–2 pm."
+      ],
+      "links": [
+        {"label": "meraschoolhouse.org", "url": "https://meraschoolhouse.org/"},
+        {"label": "The MERA Schoolhouse", "url": "https://meraschoolhouse.org/venue/mera-schoolhouse/"},
+        {"label": "Become a MERA member", "url": "https://meraschoolhouse.org/become-a-mera-member/"},
+        {"label": "Hometown Happenings, December 17", "url": "https://hometownnews.ca/hometown-happenings-dec-17-cookies-rock-and-roll/"}
+      ]
+    },
     {
       "name": "A Meal for All",
       "type": "organization",
