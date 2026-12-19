@@ -464,8 +464,7 @@ def page(title_aria: str, body: str, updated: str = "", base: str = "",
   <nav>
     <a href="{base}index.html#word-of-mouth">Word of mouth</a>
     <a href="{base}index.html#in-the-news">In the news</a>
-    <a href="{base}index.html#whos-who">Who's who</a>
-    <a href="{base}who/"{current_who}>Directory</a>
+    <a href="{base}who/"{current_who}>Who's who</a>
     <a href="{base}events.html"{current_events}>Events</a>
     <a href="{base}feature.html"{current_feature}>The Cavanagh file</a>
     <a href="{base}about.html"{current_about}>About</a>
