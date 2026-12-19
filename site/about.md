@@ -2,7 +2,7 @@
 
 The number is the district: Highway 7, Highway 29 and Highway 15 — the roads that tie Carleton Place and its neighbours together.
 
-72915 keeps an eye on that district, three ways. **Word of mouth** is what folks are saying in the local community groups — every thread links back to the original conversation. **In the news** is the talk of the town, the county and the papers, run as short excerpts that always link back to the original story. And **who's who** is a hand-picked directory of the people, businesses and groups that make this place tick.
+72915 keeps an eye on that district, three ways. **Word of mouth** is what folks are saying in the local community groups — every thread links back to the original conversation. **In the news** is the talk of the town, the county and the papers, run as short excerpts that always link back to the original story. And **who's who** is a directory of the people, businesses and groups that make this place tick.
 
 ## What this is
 

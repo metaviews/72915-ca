@@ -228,7 +228,7 @@ nav a:hover { text-decoration: underline; }
   font-size: 0.82rem; color: var(--faint); padding: 1rem 0;
   font-style: italic;
 }
-/* events: hand-picked listing, ordered by how soon each one happens */
+/* events: approved listing, ordered by how soon each one happens */
 .event { padding: 1.4rem 0; border-bottom: 1px solid var(--hairline); }
 .event:last-child { border-bottom: 0; }
 .event .edate {
@@ -695,7 +695,7 @@ def main() -> None:
     ev_path = HERE / "data" / "events.json"
     ev_body = colhead(
         "What's coming up",
-        "A short hand-picked list of things worth showing up for, "
+        "A short list of things worth showing up for, "
         "checked against their own listings.")
     n_events = 0
     if ev_path.exists():
@@ -719,7 +719,7 @@ def main() -> None:
     who_body = colhead(
         "Who's who",
         "The people, businesses and groups that make the district tick — "
-        "the full, hand-curated directory.")
+        "the full directory.")
     if n_dir:
         who_body += (f'\n<p class="colid">{n_dir} profiles, added as we '
                      f'find them</p>')
