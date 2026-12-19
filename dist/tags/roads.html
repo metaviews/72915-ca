@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#roads — 72915</title>
+<meta name="description" content="Talk around town, news up the valley, and the folks who make it home. Serving Carleton Place, Mississippi Mills, Beckwith and Lanark.">
+<meta name="theme-color" content="#171613">
+<script>(function () {
+  try {
+    if (localStorage.getItem("72915-theme") === "light") {
+      document.documentElement.setAttribute("data-theme", "light");
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute("content", "#fdfcf9");
+    }
+  } catch (e) {}
+})();</script>
+<noscript><style>.theme-toggle { display: none; }</style></noscript>
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #171613; --panel: #211f1a; --hairline: #35312a;
+  --ink: #f5f1e8; --body: #d8d1c3; --muted: #a49b89; --faint: #948c7c;
+  --accent: #8fb6dd;
+}
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #fdfcf9; --panel: #f6f3ed; --hairline: #e5dfd3;
+  --ink: #211d17; --body: #3a342b; --muted: #837b6d; --faint: #a39a89;
+  --accent: #234a73;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--body);
+  font: 16px/1.6 -apple-system, "Segoe UI", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+.wrap { max-width: 680px; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+.wrap.wide { max-width: 1260px; }
+.masthead { margin-bottom: 0.4rem; }
+.masthead a { text-decoration: none; color: inherit; }
+h1 {
+  font: 500 3.4rem/1 "Charter", "Bitstream Charter", Georgia, serif;
+  letter-spacing: 0.04em; color: var(--ink); margin: 0;
+}
+/* The masthead is the district: highways 7, 29 and 15, each its own group.
+   29 carries the accent; the others sit at opposite ends of the ink scale. */
+h1 .hwy-7 { color: var(--ink); }
+h1 .hwy-29 { color: var(--accent); }
+h1 .hwy-15 { color: var(--muted); }
+.tagline {
+  font: 400 1.05rem/1.55 "Charter", "Bitstream Charter", Georgia, serif;
+  color: var(--body); max-width: 44rem; margin-top: 0.95rem;
+}
+.tagline .sq { margin-right: 0.55em; }
+.sub {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.75rem; color: var(--muted);
+  margin-top: 0.7rem;
+}
+/* front-page brief: one-sentence editorial synthesis, serif, no label or chrome */
+.brief { margin: 1.2rem 0 0; max-width: 48rem; }
+.brief p {
+  font: 400 1.08rem/1.5 "Charter", "Bitstream Charter", Georgia, serif;
+  color: var(--ink); margin: 0 0 0.5rem;
+}
+.brief p:last-child { margin-bottom: 0; }
+.brief a {
+  color: var(--accent); text-decoration: none;
+  border-bottom: 1px solid var(--hairline);
+}
+.brief a:hover { border-bottom-color: var(--accent); }
+.brief .bwhen {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.7rem; line-height: 1.4; color: var(--faint);
+  margin: 0.5rem 0 0;
+}
+nav {
+  display: flex; align-items: center; flex-wrap: wrap;
+  margin: 1.6rem 0 0; padding: 0.65rem 0; border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+}
+nav a {
+  color: var(--accent); text-decoration: none; font-size: 0.85rem;
+  margin-right: 1.4rem;
+}
+nav a[aria-current] { color: var(--ink); font-weight: 600; }
+nav a:hover { text-decoration: underline; }
+.theme-toggle {
+  margin-left: auto; display: inline-flex; align-items: center; gap: 0.45rem;
+  padding: 0.32rem 0.6rem; border: 1px solid var(--hairline); border-radius: 0;
+  background: var(--panel); color: var(--accent); cursor: pointer;
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.72rem; line-height: 1.3;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+.theme-toggle:hover { border-color: var(--accent); }
+.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.theme-toggle .swatch { width: 0.55em; height: 0.55em; background: var(--accent); }
+.updated {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.75rem; color: var(--faint); margin: 1.4rem 0 0;
+}
+/* home: three columns */
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr);
+  margin-top: 0.6rem;
+}
+.col { min-width: 0; padding: 0 1.6rem; }
+.col-wom { padding-left: 0; }
+.col-news { border-left: 1px solid var(--hairline); }
+.col-dir { padding-right: 0; border-left: 1px solid var(--hairline); }
+.colhead {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.8rem; font-weight: 500; color: var(--ink);
+  margin: 1.4rem 0 0.2rem;
+}
+.colid { font-size: 0.8rem; color: var(--faint); margin: 0 0 0.4rem; }
+.colid a { color: var(--accent); text-decoration: none; }
+.colid a:hover { text-decoration: underline; }
+.item { padding: 1.15rem 0; border-bottom: 1px solid var(--hairline); }
+.item:last-child { border-bottom: 0; }
+.item.lead { padding: 1.5rem 0; }
+.item.lead h2 { font-size: 1.2rem; line-height: 1.3; margin-bottom: 0.4rem; }
+.item.lead p { font-size: 0.9rem; color: var(--body); }
+.tag {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.7rem; color: var(--accent); text-decoration: none;
+  margin-left: 0.55rem;
+}
+.tag:hover { text-decoration: underline; }
+.noted .tag { margin-left: 0.5rem; font-size: 0.66rem; }
+.item .when {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.72rem; color: var(--faint); letter-spacing: 0.03em;
+  margin-bottom: 0.25rem;
+}
+.item h2 {
+  font: 500 0.95rem/1.4 "Charter", "Bitstream Charter", Georgia, serif;
+  margin: 0 0 0.3rem;
+}
+.item h2 a { color: var(--ink); text-decoration: none; }
+.item h2 a:hover { color: var(--accent); text-decoration: underline; }
+.item p { margin: 0; font-size: 0.92rem; color: var(--muted); }
+/* word of mouth */
+.thread { padding: 1.05rem 0; border-bottom: 1px solid var(--hairline); }
+.thread:last-child { border-bottom: 0; }
+.thread .twhen {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.7rem; color: var(--faint); letter-spacing: 0.03em;
+  margin-bottom: 0.25rem;
+}
+.thread h4 {
+  font: 500 1.2rem/1.35 "Charter", "Bitstream Charter", Georgia, serif;
+  margin: 0 0 0.3rem;
+}
+.thread h4 a { color: var(--ink); text-decoration: none; }
+.thread h4 a:hover { color: var(--accent); text-decoration: underline; }
+.thread .tgroup { font-size: 0.85rem; color: var(--muted); margin: 0; }
+.thread .tmeta {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.68rem; color: var(--faint); margin: 0.3rem 0 0;
+}
+/* directory */
+.profile { padding: 0.95rem 0; border-bottom: 1px solid var(--hairline); }
+.profile:last-child { border-bottom: 0; }
+.profile .ptype {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.72rem; color: var(--accent); margin-bottom: 0.2rem;
+}
+.profile h4 {
+  font: 500 1.02rem/1.35 "Charter", "Bitstream Charter", Georgia, serif;
+  margin: 0 0 0.3rem;
+}
+.profile p { margin: 0; font-size: 0.85rem; color: var(--muted); }
+.profile ul {
+  list-style: none; margin: 0.55rem 0 0; padding: 0;
+  font-size: 0.8rem; color: var(--body);
+}
+.profile li { padding: 0.3rem 0 0.3rem 0.9rem; position: relative; }
+.profile li::before {
+  content: ""; position: absolute; left: 0; top: 0.72em;
+  width: 0.32em; height: 0.32em; background: var(--faint);
+}
+.profile .plink {
+  display: inline-block; margin-top: 0.55rem;
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.72rem; color: var(--accent); text-decoration: none;
+}
+.profile .plink:hover { text-decoration: underline; }
+/* /who/: full directory section, same cards at reading width */
+.directory { max-width: 48rem; }
+.directory .profile { padding: 1.3rem 0; }
+.directory .profile h4 { font-size: 1.3rem; }
+.directory .profile p { font-size: 0.95rem; }
+.directory .profile ul { font-size: 0.85rem; }
+.more {
+  display: inline-block; margin: 0.5rem 0 0;
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.72rem; color: var(--accent); text-decoration: none;
+}
+.more:hover { text-decoration: underline; }
+.quiet {
+  font-size: 0.82rem; color: var(--faint); padding: 1rem 0;
+  font-style: italic;
+}
+/* events: hand-picked listing, ordered by how soon each one happens */
+.event { padding: 1.4rem 0; border-bottom: 1px solid var(--hairline); }
+.event:last-child { border-bottom: 0; }
+.event .edate {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.72rem; color: var(--faint); letter-spacing: 0.03em;
+  margin-bottom: 0.25rem;
+}
+.event h3 {
+  font: 500 1.45rem/1.3 "Charter", "Bitstream Charter", Georgia, serif;
+  color: var(--ink); margin: 0 0 0.35rem;
+}
+.event h3 a { color: var(--ink); text-decoration: none; }
+.event h3 a:hover { color: var(--accent); text-decoration: underline; }
+.event .emeta {
+  font-size: 0.85rem; color: var(--muted); margin: 0 0 0.6rem;
+}
+.event p { margin: 0; font-size: 0.95rem; color: var(--body); }
+.event ul {
+  list-style: none; margin: 0.7rem 0 0; padding: 0;
+  font-size: 0.85rem; color: var(--body);
+}
+.event li { padding: 0.3rem 0 0.3rem 0.9rem; position: relative; }
+.event li::before {
+  content: ""; position: absolute; left: 0; top: 0.72em;
+  width: 0.32em; height: 0.32em; background: var(--faint);
+}
+.event .elink {
+  display: inline-block; margin: 0.65rem 1.1rem 0 0;
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.72rem; color: var(--accent); text-decoration: none;
+}
+.event .elink:hover { text-decoration: underline; }
+footer {
+  margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--hairline);
+  font-size: 0.8rem; color: var(--faint);
+}
+footer a { color: var(--accent); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+/* about */
+.noted { margin-top: 2.6rem; }
+.noted h3 {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.8rem; font-weight: 500; color: var(--ink);
+  margin: 0 0 0.3rem;
+}
+.noted ul { list-style: none; margin: 0; padding: 0; }
+.noted li {
+  padding: 0.55rem 0; border-bottom: 1px solid var(--hairline);
+  font-size: 0.85rem;
+}
+.noted li:last-child { border-bottom: 0; }
+.noted .nwhen {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.68rem; color: var(--faint); margin-right: 0.7rem;
+}
+.noted a { color: var(--body); text-decoration: none; }
+.noted a:hover { color: var(--accent); text-decoration: underline; }
+.page h2 {
+  font: 500 1.25rem/1.3 "Charter", "Bitstream Charter", Georgia, serif;
+  color: var(--ink); margin: 2rem 0 0.5rem;
+}
+.page p, .page li { font-size: 0.95rem; }
+.page ul { padding-left: 1.2rem; }
+.page li { margin-bottom: 0.4rem; }
+.page strong { color: var(--ink); }
+.sq { display: inline-block; width: 0.5em; height: 0.5em; background: var(--accent); margin-right: 0.5em; }
+@media (max-width: 1060px) {
+  .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .col-dir {
+    grid-column: 1 / -1; border-left: 0; padding: 0 0 1.6rem;
+    border-top: 1px solid var(--hairline);
+  }
+}
+@media (max-width: 760px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .col { padding: 0; border-left: 0; }
+  .col-news { border-top: 1px solid var(--hairline); }
+  /* brief stays a single tight line of thought on small screens */
+  .brief { margin: 0.9rem 0 0; }
+  .brief p { font-size: 0.98rem; line-height: 1.45; }
+  .brief .bwhen { margin: 0.4rem 0 0; }
+}
+@media (max-width: 480px) {
+  h1 { font-size: 2.6rem; }
+  .theme-toggle { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  body, .theme-toggle { transition: none; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="masthead"><a href="../index.html"><h1><span class="hwy-7">7</span><span class="hwy-29">29</span><span class="hwy-15">15</span></h1></a></div>
+  <div class="tagline"><span class="sq"></span>Talk around town, news up the valley, and the folks who make it home.</div>
+  <div class="sub">Serving Carleton Place, Mississippi Mills, Beckwith and Lanark, on Highways 7, 29 and 15.</div>
+  
+  <nav>
+    <a href="../index.html#word-of-mouth">Word of mouth</a>
+    <a href="../index.html#in-the-news">In the news</a>
+    <a href="../index.html#whos-who">Who's who</a>
+    <a href="../who/">Directory</a>
+    <a href="../events.html">Events</a>
+    <a href="../feature.html">The Cavanagh file</a>
+    <a href="../about.html">About</a>
+    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch to light theme"><span class="swatch" aria-hidden="true"></span><span class="theme-label">Light mode</span></button>
+  </nav>
+  <div class="updated">14 items</div>
+  <article class="item">
+  <div class="when">Jul 8, 2022 · 03:00 <a class="tag" href="../tags/roads.html">#roads</a> <a class="tag" href="../tags/safety.html">#safety</a></div>
+  <h2><a href="https://news.google.com/rss/articles/CBMi-wFBVV95cUxPWnNWOEVDUDBOYmY1RjgyXzdFU016OFMtMnVJTGY0UUcwNmM4WlJQUTg2REtfeTdJMVFyemlHMFM1ci13dGRJWnVaY1VGeUFDdnpVNlo1a2xpM0cyMFQ5QkRtR2hIZ1F2LUhoY3J2YWNrZzRZMkktemV5aWM1NHE3YmtTQWR6VVYyQnVNUE5WcDRXUGFEUk12MHRlWFNBeHV0M3dFamFmSWZNYUdSTGxZMmVYMEQ1TzlhZWxfcEcxRmpoeHdacGJCVER0YjJRZG1Rd1laWEc0SmU1NXhUOVozU19rWDc0OGFDd0k3WExCbmo0Ui1GUFRJcjFQNA?oc=5" rel="noopener">Thomas Cavanagh Construction Limited vehicles damaged in Carleton Place - Inside Ottawa Valley</a></h2>
+  <p>Thomas Cavanagh Construction Limited vehicles damaged in Carleton Place Inside Ottawa Valley</p>
+</article>
+<article class="item">
+  <div class="when">Apr 8, 2020 · 03:00 <a class="tag" href="../tags/roads.html">#roads</a> <a class="tag" href="../tags/health.html">#health</a> <a class="tag" href="../tags/community.html">#community</a></div>
+  <h2><a href="https://news.google.com/rss/articles/CBMilwFBVV95cUxPOVFjMUJxVkRkTGtSSC12c1dvSXAxY3V5azdmWGRMaHRPbkgxX3RIdUl1NndkQ3I0NXRQMGVLTnE3OEpJMkhJY0ttZk9JZkNvcUxYWHRWLWltOGlseUl6UlZOcWN1QUxzTUNWS1hMSDRrZVByUUs5eHNLOUFwNTVCc3JYQ3NONEQyYkk4UFlPZnFVU09tMmlF?oc=5" rel="noopener">Cavanagh Construction donates 900 N95 masks to local hospital - Stittsville Central</a></h2>
+  <p>Cavanagh Construction donates 900 N95 masks to local hospital Stittsville Central</p>
+</article>
+<article class="item">
+  <div class="when">Dec 8, 2019 · 03:00 <a class="tag" href="../tags/roads.html">#roads</a> <a class="tag" href="../tags/business.html">#business</a></div>
+  <h2><a href="https://news.google.com/rss/articles/CBMie0FVX3lxTE1MWUZDMzNIbU1scmpNTXJBNkJCOExkZllVT2F3aTFXQzUwQ0hEaF9iNGpUbVV3MnRzZUJfanNPczB2cHBROWowaXgxalI3bXNmSmhybnphWHcxbVIwY2hPYm8tYXB0WHdDWFAzaEQ5cW1uTTNiYzZ3TW9hcw?oc=5" rel="noopener">Founder of Cavanagh Construction passes - West Carleton Online</a></h2>
+  <p>Founder of Cavanagh Construction passes West Carleton Online</p>
+</article>
+<article class="item">
+  <div class="when">Aug 31, 2017 · 03:00 <a class="tag" href="../tags/roads.html">#roads</a> <a class="tag" href="../tags/business.html">#business</a> <a class="tag" href="../tags/development.html">#development</a> <a class="tag" href="../tags/environment.html">#environment</a></div>
+  <h2><a href="https://news.google.com/rss/articles/CBMiiwFBVV95cUxNR2liSmNVaW1hcnlmMGQwckNtWXVoYW84UGRvY3lpanRjaUpsRDkxUFBDZGkxbDQzTXBmU1lrZVRfdkd6dWxVa0pkTkZUWVdMNllGNVBUYU5uTnJCS3B2TUt1c1RpX1lpMjdybUp1Z3FRVGppdFJqTHZUdE1YLUVsT3NBVDVCbEg4eHBR?oc=5" rel="noopener">Cavanagh Construction eyes 111-acre expansion of west Ottawa quarry - Ottawa Business Journal</a></h2>
+  <p>Cavanagh Construction eyes 111-acre expansion of west Ottawa quarry Ottawa Business Journal</p>
+</article>
+<article class="item">
+  <div class="when">Dec 13, 2026 · 21:34 <a class="tag" href="../tags/roads.html">#roads</a></div>
+  <h2><a href="https://lanarkist.com/2026/12/13/road-closures-and-traffic-delays-week-ending-dec-20-2026/" rel="noopener">Road closures and traffic delays, week ending Dec. 20, 2026</a></h2>
+  <p>Motorists in Lanark County and Smiths Falls should allow extra travel time for highway construction, a temporary closure in Carleton Place and bridge work during the week ahead. In Carleton Place, Mill Street between Beckwith Street and Judson Street will close Tuesday morning, Dec. 15, to accommodate work at 45–49</p>
+</article>
+<article class="item">
+  <div class="when">Dec 14, 2026 · 08:14 <a class="tag" href="../tags/safety.html">#safety</a> <a class="tag" href="../tags/roads.html">#roads</a></div>
+  <h2><a href="https://lanarkist.com/2026/12/14/lanark-county-opp-investigating-fatal-pedestrian-collision-east-of-perth/" rel="noopener">Lanark County OPP investigating fatal pedestrian collision east of Perth</a></h2>
+  <p>A 90-year-old woman has died after being struck by a vehicle while crossing a road in Drummond North Elmsley on Friday evening. Lanark OPP say their officers, along with paramedics and fire and rescue, responded to the collision on Drummond Concession 2, between Richardson Side Road and Drummond Concession 2A</p>
+</article>
+<article class="item">
+  <div class="when">Dec 14, 2026 · 09:02 <a class="tag" href="../tags/safety.html">#safety</a> <a class="tag" href="../tags/roads.html">#roads</a></div>
+  <h2><a href="https://hometownnews.ca/drummond-north-elmsley-collision-90-year-old-woman/" rel="noopener">90-year-old woman killed in Drummond-North Elmsley collision</a></h2>
+  <p>Members of the Lanark County detachment of the Ontario Provincial Police (OPP) are investigating a fatal collision involving a vehicle and a pedestrian on Drummond Concession 2 between Richardson Side […]</p>
+</article>
+<article class="item">
+  <div class="when">Dec 15, 2026 · 06:03 <a class="tag" href="../tags/roads.html">#roads</a> <a class="tag" href="../tags/safety.html">#safety</a></div>
+  <h2><a href="https://lanarkleedstoday.ca/2026/12/15/90-year-old-woman-killed-in-pedestrian-collision-east-of-perth/" rel="noopener">90-year-old woman killed in pedestrian collision east of Perth</a></h2>
+  <p>A 90-year-old woman has died after being struck by a vehicle while crossing a road east of Perth. Lanark County OPP say officers responded to the coll...</p>
+</article>
+<article class="item">
+  <div class="when">Dec 15, 2026 · 06:03 <a class="tag" href="../tags/roads.html">#roads</a> <a class="tag" href="../tags/safety.html">#safety</a></div>
+  <h2><a href="http://lanarkleedstoday.ca/2026/12/15/90-year-old-woman-killed-in-pedestrian-collision-east-of-perth/" rel="noopener">90-year-old woman killed in pedestrian collision east of Perth</a></h2>
+  <p>A 90-year-old woman has died after being struck by a vehicle while crossing a road east of Perth. Lanark County OPP say officers responded to the coll...</p>
+</article>
+<article class="item">
+  <div class="when">Dec 15, 2026 · 08:21 <a class="tag" href="../tags/roads.html">#roads</a> <a class="tag" href="../tags/safety.html">#safety</a></div>
+  <h2><a href="https://lanarkist.com/2026/12/15/carleton-place-perth-residents-facing-impaired-driving-charges-following-separate-traffic-stops/" rel="noopener">Carleton Place, Perth residents facing impaired driving charges following separate traffic stops</a></h2>
+  <p>Two Lanark County residents are facing impaired driving charges following separate traffic stops in Perth and Drummond-North Elmsley Township. Officers with the local OPP detachment conducted a traffic stop for speeding on Highway 7 in Drummond-North Elmsley Township shortly after 3:15 p.m. on Saturday, Dec. 12,…</p>
+</article>
+<article class="item">
+  <div class="when">Dec 16, 2026 · 10:52 <a class="tag" href="../tags/roads.html">#roads</a> <a class="tag" href="../tags/council.html">#council</a> <a class="tag" href="../tags/development.html">#development</a> <a class="tag" href="../tags/community.html">#community</a></div>
+  <h2><a href="https://hometownnews.ca/rideau-lakes-smiths-falls-recreation-bid/" rel="noopener">Rideau Lakes backs Smiths Falls’ $10M bid for recreation funding</a></h2>
+  <p>Rideau Lakes is throwing its support behind Smiths Falls’ bid for $10 million in provincial funding for a new regional recreation facility, without committing township taxpayers to construction or operating […]</p>
+</article>
+<article class="item">
+  <div class="when">Dec 16, 2026 · 21:36 <a class="tag" href="../tags/roads.html">#roads</a> <a class="tag" href="../tags/community.html">#community</a></div>
+  <h2><a href="https://lanarkist.com/2026/12/16/almonte-community-fills-ozo-construction-toy-drive-truck-more-than-six-times-over/" rel="noopener">Almonte community fills Ozo Construction toy drive truck more than six times over</a></h2>
+  <p>A Christmas toy drive organized by Almonte-based Ozo Construction Inc. has collected 619 gifts and gift cards in just three weeks, helping support more than 90 local children and families across Lanark County, according to a release shared with Lanarkist on Wednesday, December 16, 2026.</p>
+</article>
+<article class="item">
+  <div class="when">Dec 18, 2026 · 06:03 <a class="tag" href="../tags/council.html">#council</a> <a class="tag" href="../tags/roads.html">#roads</a></div>
+  <h2><a href="https://lanarkleedstoday.ca/2026/12/18/smiths-falls-council-looks-to-make-winter-sidewalk-clearing-more-predictable/" rel="noopener">Smiths Falls council looks to make winter sidewalk clearing more predictable</a></h2>
+  <p>Smiths Falls council wants a clearer plan for which sidewalks get cleared first during winter storms, with the safety of children and seniors among th...</p>
+</article>
+<article class="item">
+  <div class="when">Dec 18, 2026 · 11:53 <a class="tag" href="../tags/council.html">#council</a> <a class="tag" href="../tags/roads.html">#roads</a></div>
+  <h2><a href="https://lanarkist.com/2026/12/18/mississippi-mills-council-wraps-up-2026-with-annual-mayoral-address-and-look-ahead-to-new-year/" rel="noopener">Mississippi Mills council wraps up 2026 with annual mayoral address and look ahead to new year</a></h2>
+  <p>Mississippi Mills council closed out its final meeting of 2026 on Tuesday, December 15, with Mayor Christa Lowry delivering her annual address reflecting on the municipality’s accomplishments over the past year and the 2022-2026 council term. During her address, Lowry highlighted council’s progress on tackling roads…</p>
+</article>
+  <footer>Made by Metaviews in Carleton Place · <a href="../about.html">About</a></footer>
+</div>
+<script>(function () {
+  var root = document.documentElement;
+  var btn = document.getElementById("theme-toggle");
+  var label = btn.querySelector(".theme-label");
+  var meta = document.querySelector('meta[name="theme-color"]');
+  function sync(theme) {
+    var light = theme === "light";
+    label.textContent = light ? "Dark mode" : "Light mode";
+    btn.setAttribute("aria-label", light ? "Switch to dark theme" : "Switch to light theme");
+    if (meta) meta.setAttribute("content", light ? "#fdfcf9" : "#171613");
+  }
+  sync(root.getAttribute("data-theme") === "light" ? "light" : "dark");
+  btn.addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+    if (next === "light") root.setAttribute("data-theme", "light");
+    else root.removeAttribute("data-theme");
+    try { localStorage.setItem("72915-theme", next); } catch (e) {}
+    sync(next);
+  });
+})();</script>
+</body>
+</html>
