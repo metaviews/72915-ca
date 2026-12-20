@@ -1,6 +1,23 @@
 {
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "profiles": [
+    {
+      "name": "Carleton Place Community Lunch",
+      "type": "organization",
+      "place": "Carleton Place",
+      "blurb": "A free weekly community lunch every Tuesday at noon at Zion Memorial Church, 37 Franklin St — hot meals, dine-in or take-out, everyone welcome. No site of its own; its presence is the meal, the town's event series and the region's free-meal calendar.",
+      "facts": [
+        "Food Core LGL's free/low-cost meals calendar lists \"Carleton Place Community Lunch, Zion Memorial United Church — Hot, nutritious meals served every Tuesday at 12:00pm. Dine-in or take-out, all welcome,\" at 37 Franklin St, (613) 257-2133.",
+        "The town's event series runs Tuesdays noon–1 pm at Zion Memorial Church, 37 Franklin Street; the December 22, 2026 Christmas lunch page says \"Everyone is welcome\".",
+        "It recurs in the Hometown Happenings columns we watch, the December 17 edition pointing readers to the lunch as a break from the Christmas rush; a reader can simply show up on a Tuesday."
+      ],
+      "links": [
+        {"label": "Town event series", "url": "https://carletonplace.ca/series/carleton-place-community-lunch"},
+        {"label": "December 22 Christmas lunch", "url": "https://carletonplace.ca/event/carleton-place-community-lunch/2026-12-22"},
+        {"label": "Free/Low Cost Meals calendar", "url": "https://www.foodcorelgl.ca/_resources/calendars/Food_Calendar_Almonte_Carleton_Place_Lanark_Highlands.pdf"},
+        {"label": "Hometown Happenings, December 17", "url": "https://hometownnews.ca/hometown-happenings-dec-17-cookies-rock-and-roll/"}
+      ]
+    },
     {
       "name": "Carleton Place and District Youth Centre",
       "type": "organization",
