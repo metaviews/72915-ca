@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-22",
   "events": [
     {
       "name": "Local Food All Year Long",
@@ -17,6 +17,24 @@
       "links": [
         {"label": "theHumm calendar listing", "url": "https://thehumm.com/events/local-food-all-year-long/"},
         {"label": "Tickets and full course details", "url": "https://learningagainalmonte.ticketsplease.ca/events/local-food-all-year-long/"}
+      ]
+    },
+    {
+      "name": "McDonald's Corners Agricultural Society AGM",
+      "date": "2027-01-17",
+      "when": "Sunday, January 17, 2027 — doors open at noon, meeting starts at 1 pm",
+      "venue": "McDonald's Corners Ag Hall, 194 Camerons Road, McDonald's Corners",
+      "organizer": "McDonald's Corners Agricultural Society",
+      "cost": "No ticket price listed; an open invitation to members",
+      "blurb": "The annual general meeting of the Agricultural Society formed in 1853 — a look back at the past year and ahead to 2027, doubling as an open call for members to join the Board of Directors. The hall itself was built entirely by community volunteers, and the Society has been run exclusively by volunteers ever since.",
+      "facts": [
+        "Its own upcoming-events page sets the date, noon doors and 1 pm meeting at the Ag Hall, 194 Camerons Road, and says the AGM is a chance to look back on the year, celebrate what was accomplished and look ahead to 2027.",
+        "\"WE WOULD LOVE TO SEE MORE OF OUR MEMBERS GET INVOLVED!\" — for more information or to express interest in becoming a director, contact mdcas.office@gmail.com.",
+        "Formed in 1853 by the founding members of the community to celebrate and promote agriculture and put on an annual Agricultural Fair; the Board covers President, Treasurer, Secretary and Homecraft, Junior Homecraft, Agriculture and Creative Directors. Flagged by a single 0-comment, 0-reaction post in Friends in Mississippi Mills on December 21."
+      ],
+      "links": [
+        {"label": "Upcoming events (AGM details)", "url": "https://www.mdcaghall.com/future-events"},
+        {"label": "About the Society", "url": "https://www.mdcaghall.com/about"}
       ]
     }
   ]
