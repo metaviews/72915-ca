@@ -1,6 +1,41 @@
 {
-  "updated": "2026-12-20",
+  "updated": "2026-12-24",
   "profiles": [
+    {
+      "name": "The Hub Almonte (Almonte Community Co-ordinators)",
+      "type": "organization",
+      "place": "Almonte · Mississippi Mills",
+      "blurb": "A not-for-profit thrift store at 118 Mill Street, run by volunteers since 1974, reselling donated clothing, housewares, books and toys and giving the proceeds back to local causes. Its home is Almonte's former Orpheum/O'Brien Theatre, bought from the Royal Bank for $1.",
+      "facts": [
+        "The Almonte Community Co-ordinators — \"founded by women, for women and their families\" — opened The Hub at 66 Mill Street in May 1974; after a 1997 fire the Royal Bank of Canada sold them 118 Mill Street for $1 in 1998. The theatre was a triage site for victims of Almonte's 1942 wartime train wreck; renovation revealed the original 20-ft ceilings and the projection booth.",
+        "A registered Canadian charity since 1979 (118784206RR0001), operated by volunteers and open six days a week; fall/winter Thursday evenings 4–6 pm, plus an online shop. Its What We Give page totals $134,889 to local organizations; the homepage says over $75,000 a year goes to hospice care, scholarships, health needs, sports teams, Christmas baskets, Interval House and the Lanark County Food Bank.",
+        "Flagged by the Tales of Almonte history of the Mill and Bridge Streets corner (Dec 17, surfaced in the 12-23 corpus edition), which traces the corner from the People's Store to the theatres to The Hub. Interval House's own Herstory says the shelter began with a 1978 Canada Works study sponsored by The Hub in Almonte."
+      ],
+      "links": [
+        {"label": "thehubalmonte.com", "url": "https://thehubalmonte.com/"},
+        {"label": "Our Story", "url": "https://thehubalmonte.com/our-story/"},
+        {"label": "What We Give", "url": "https://thehubalmonte.com/what-we-give/"},
+        {"label": "What We Do", "url": "https://thehubalmonte.com/what-we-do/"}
+      ]
+    },
+    {
+      "name": "Craft Cycle – Creative ReUse Centre",
+      "type": "organization",
+      "place": "Carleton Place",
+      "blurb": "A creative-reuse centre built around donated craft supplies: pay-what-you-can drop-in making for adults and kids, a Maker Space at 50 Bennett St, and a public-library pass that lets anyone craft for free.",
+      "facts": [
+        "Its own domain is an \"Event Hub\" of upcoming sessions; the town's calendar shows CrafterHours at 50 Bennett St — bring an unfinished project, use the creative supplies or find what you need in the Re-Use Centre, PWYC with a suggested $10, no registration necessary. The Dec 24 Hometown Happenings column describes Crafterhours as a no-pressure creative evening held every other Thursday, 6:30–8:30 pm at Unit 3, where people finish handmade gifts, wrap presents or just sit.",
+        "CrafterNoon Kids is a \"drop-in, pay what you can, curated creative session\" in the Maker Space inside Sarah Moffat Art Studio, first Sunday of the month 11 am–3 pm, all ages — \"No registration required, but drop in does not mean drop off.\"",
+        "Carleton Place Public Library lends a CraftCycle Creative Reuse Centre pass: 90 minutes of self-led crafting at the 50 Bennett Street location with basic tools and supplies included, sessions Thursday through Sunday 11 am–3 pm; makers under 16 must be joined and supervised by an adult."
+      ],
+      "links": [
+        {"label": "craftcycle.ca event hub", "url": "https://craftcycle.ca/"},
+        {"label": "Library pass", "url": "https://carletonplacelibrary.ca/museum-park-and-recreation-passes/"},
+        {"label": "CrafterHours: U.F.O. Club", "url": "https://carletonplace.ca/event/crafterhours-u-f-o-club-un-finished-object-ages-16"},
+        {"label": "CrafterNoon Kids", "url": "https://carletonplace.ca/event/crafternoon-kids-drop-in-crafting-all-ages"},
+        {"label": "Hometown Happenings, December 24", "url": "https://hometownnews.ca/hometown-happenings-dec-24-christmas-dinners/"}
+      ]
+    },
     {
       "name": "Carleton Place Community Lunch",
       "type": "organization",
