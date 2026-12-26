@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#district — 72915</title>
+<meta name="description" content="Talk around town, news up the valley, and the folks who make it home. Serving Carleton Place, Mississippi Mills, Beckwith and Lanark.">
+<meta name="theme-color" content="#171613">
+<script>(function () {
+  try {
+    if (localStorage.getItem("72915-theme") === "light") {
+      document.documentElement.setAttribute("data-theme", "light");
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute("content", "#fdfcf9");
+    }
+  } catch (e) {}
+})();</script>
+<noscript><style>.theme-toggle { display: none; }</style></noscript>
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #171613; --panel: #211f1a; --hairline: #35312a;
+  --ink: #f5f1e8; --body: #d8d1c3; --muted: #a49b89; --faint: #948c7c;
+  --accent: #8fb6dd;
+}
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #fdfcf9; --panel: #f6f3ed; --hairline: #e5dfd3;
+  --ink: #211d17; --body: #3a342b; --muted: #837b6d; --faint: #a39a89;
+  --accent: #234a73;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--body);
+  font: 16px/1.6 -apple-system, "Segoe UI", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+.wrap { max-width: 680px; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+.wrap.wide { max-width: 1260px; }
+.masthead { margin-bottom: 0.4rem; }
+.masthead a { text-decoration: none; color: inherit; }
+h1 {
+  font: 500 3.4rem/1 "Charter", "Bitstream Charter", Georgia, serif;
+  letter-spacing: 0.04em; color: var(--ink); margin: 0;
+}
+/* The masthead is the district: highways 7, 29 and 15, each its own group.
+   29 carries the accent; the others sit at opposite ends of the ink scale. */
+h1 .hwy-7 { color: var(--ink); }
+h1 .hwy-29 { color: var(--accent); }
+h1 .hwy-15 { color: var(--muted); }
+.tagline {
+  font: 400 1.05rem/1.55 "Charter", "Bitstream Charter", Georgia, serif;
+  color: var(--body); max-width: 44rem; margin-top: 0.95rem;
+}
+.tagline .sq { margin-right: 0.55em; }
+.sub {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.75rem; color: var(--muted);
+  margin-top: 0.7rem;
+}
+/* front-page brief: one-sentence editorial synthesis, serif, no label or chrome */
+.brief { margin: 1.2rem 0 0; max-width: 48rem; }
+.brief p {
+  font: 400 1.08rem/1.5 "Charter", "Bitstream Charter", Georgia, serif;
+  color: var(--ink); margin: 0 0 0.5rem;
+}
+.brief p:last-child { margin-bottom: 0; }
+.brief a {
+  color: var(--accent); text-decoration: none;
+  border-bottom: 1px solid var(--hairline);
+}
+.brief a:hover { border-bottom-color: var(--accent); }
+.brief .bwhen {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.7rem; line-height: 1.4; color: var(--faint);
+  margin: 0.5rem 0 0;
+}
+nav {
+  display: flex; align-items: center; flex-wrap: wrap;
+  margin: 1.6rem 0 0; padding: 0.65rem 0; border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+}
+nav a {
+  color: var(--accent); text-decoration: none; font-size: 0.85rem;
+  margin-right: 1.4rem;
+}
+nav a[aria-current] { color: var(--ink); font-weight: 600; }
+nav a:hover { text-decoration: underline; }
+.theme-toggle {
+  margin-left: auto; display: inline-flex; align-items: center; gap: 0.45rem;
+  padding: 0.32rem 0.6rem; border: 1px solid var(--hairline); border-radius: 0;
+  background: var(--panel); color: var(--accent); cursor: pointer;
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.72rem; line-height: 1.3;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+.theme-toggle:hover { border-color: var(--accent); }
+.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.theme-toggle .swatch { width: 0.55em; height: 0.55em; background: var(--accent); }
+.updated {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.75rem; color: var(--faint); margin: 1.4rem 0 0;
+}
+/* home: three columns */
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr);
+  margin-top: 0.6rem;
+}
+.col { min-width: 0; padding: 0 1.6rem; }
+.col-wom { padding-left: 0; }
+.col-news { border-left: 1px solid var(--hairline); }
+.col-dir { padding-right: 0; border-left: 1px solid var(--hairline); }
+.colhead {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.8rem; font-weight: 500; color: var(--ink);
+  margin: 1.4rem 0 0.2rem;
+}
+.colid { font-size: 0.8rem; color: var(--faint); margin: 0 0 0.4rem; }
+.colid a { color: var(--accent); text-decoration: none; }
+.colid a:hover { text-decoration: underline; }
+.item { padding: 1.15rem 0; border-bottom: 1px solid var(--hairline); }
+.item:last-child { border-bottom: 0; }
+.item.lead { padding: 1.5rem 0; }
+.item.lead h2 { font-size: 1.2rem; line-height: 1.3; margin-bottom: 0.4rem; }
+.item.lead p { font-size: 0.9rem; color: var(--body); }
+.tag {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.7rem; color: var(--accent); text-decoration: none;
+  margin-left: 0.55rem;
+}
+.tag:hover { text-decoration: underline; }
+.noted .tag { margin-left: 0.5rem; font-size: 0.66rem; }
+.item .when {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.72rem; color: var(--faint); letter-spacing: 0.03em;
+  margin-bottom: 0.25rem;
+}
+.item h2 {
+  font: 500 0.95rem/1.4 "Charter", "Bitstream Charter", Georgia, serif;
+  margin: 0 0 0.3rem;
+}
+.item h2 a { color: var(--ink); text-decoration: none; }
+.item h2 a:hover { color: var(--accent); text-decoration: underline; }
+.item p { margin: 0; font-size: 0.92rem; color: var(--muted); }
+/* word of mouth */
+.thread { padding: 1.05rem 0; border-bottom: 1px solid var(--hairline); }
+.thread:last-child { border-bottom: 0; }
+.thread .twhen {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.7rem; color: var(--faint); letter-spacing: 0.03em;
+  margin-bottom: 0.25rem;
+}
+.thread h4 {
+  font: 500 1.2rem/1.35 "Charter", "Bitstream Charter", Georgia, serif;
+  margin: 0 0 0.3rem;
+}
+.thread h4 a { color: var(--ink); text-decoration: none; }
+.thread h4 a:hover { color: var(--accent); text-decoration: underline; }
+.thread .tgroup { font-size: 0.85rem; color: var(--muted); margin: 0; }
+.thread .tmeta {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.68rem; color: var(--faint); margin: 0.3rem 0 0;
+}
+/* directory */
+.profile { padding: 0.95rem 0; border-bottom: 1px solid var(--hairline); }
+.profile:last-child { border-bottom: 0; }
+.profile .ptype {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.72rem; color: var(--accent); margin-bottom: 0.2rem;
+}
+.profile h4 {
+  font: 500 1.02rem/1.35 "Charter", "Bitstream Charter", Georgia, serif;
+  margin: 0 0 0.3rem;
+}
+.profile p { margin: 0; font-size: 0.85rem; color: var(--muted); }
+.profile ul {
+  list-style: none; margin: 0.55rem 0 0; padding: 0;
+  font-size: 0.8rem; color: var(--body);
+}
+.profile li { padding: 0.3rem 0 0.3rem 0.9rem; position: relative; }
+.profile li::before {
+  content: ""; position: absolute; left: 0; top: 0.72em;
+  width: 0.32em; height: 0.32em; background: var(--faint);
+}
+.profile .plink {
+  display: inline-block; margin-top: 0.55rem;
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.72rem; color: var(--accent); text-decoration: none;
+}
+.profile .plink:hover { text-decoration: underline; }
+/* /who/: full directory section, same cards at reading width */
+.directory { max-width: 48rem; }
+.directory .profile { padding: 1.3rem 0; }
+.directory .profile h4 { font-size: 1.3rem; }
+.directory .profile p { font-size: 0.95rem; }
+.directory .profile ul { font-size: 0.85rem; }
+.more {
+  display: inline-block; margin: 0.5rem 0 0;
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.72rem; color: var(--accent); text-decoration: none;
+}
+.more:hover { text-decoration: underline; }
+.quiet {
+  font-size: 0.82rem; color: var(--faint); padding: 1rem 0;
+  font-style: italic;
+}
+/* events: approved listing, ordered by how soon each one happens */
+.event { padding: 1.4rem 0; border-bottom: 1px solid var(--hairline); }
+.event:last-child { border-bottom: 0; }
+.event .edate {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.72rem; color: var(--faint); letter-spacing: 0.03em;
+  margin-bottom: 0.25rem;
+}
+.event h3 {
+  font: 500 1.45rem/1.3 "Charter", "Bitstream Charter", Georgia, serif;
+  color: var(--ink); margin: 0 0 0.35rem;
+}
+.event h3 a { color: var(--ink); text-decoration: none; }
+.event h3 a:hover { color: var(--accent); text-decoration: underline; }
+.event .emeta {
+  font-size: 0.85rem; color: var(--muted); margin: 0 0 0.6rem;
+}
+.event p { margin: 0; font-size: 0.95rem; color: var(--body); }
+.event ul {
+  list-style: none; margin: 0.7rem 0 0; padding: 0;
+  font-size: 0.85rem; color: var(--body);
+}
+.event li { padding: 0.3rem 0 0.3rem 0.9rem; position: relative; }
+.event li::before {
+  content: ""; position: absolute; left: 0; top: 0.72em;
+  width: 0.32em; height: 0.32em; background: var(--faint);
+}
+.event .elink {
+  display: inline-block; margin: 0.65rem 1.1rem 0 0;
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.72rem; color: var(--accent); text-decoration: none;
+}
+.event .elink:hover { text-decoration: underline; }
+footer {
+  margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--hairline);
+  font-size: 0.8rem; color: var(--faint);
+}
+footer a { color: var(--accent); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+/* about */
+.noted { margin-top: 2.6rem; }
+.noted h3 {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.8rem; font-weight: 500; color: var(--ink);
+  margin: 0 0 0.3rem;
+}
+.noted ul { list-style: none; margin: 0; padding: 0; }
+.noted li {
+  padding: 0.55rem 0; border-bottom: 1px solid var(--hairline);
+  font-size: 0.85rem;
+}
+.noted li:last-child { border-bottom: 0; }
+.noted .nwhen {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.68rem; color: var(--faint); margin-right: 0.7rem;
+}
+.noted a { color: var(--body); text-decoration: none; }
+.noted a:hover { color: var(--accent); text-decoration: underline; }
+.page h2 {
+  font: 500 1.25rem/1.3 "Charter", "Bitstream Charter", Georgia, serif;
+  color: var(--ink); margin: 2rem 0 0.5rem;
+}
+.page p, .page li { font-size: 0.95rem; }
+.page ul { padding-left: 1.2rem; }
+.page li { margin-bottom: 0.4rem; }
+.page strong { color: var(--ink); }
+.sq { display: inline-block; width: 0.5em; height: 0.5em; background: var(--accent); margin-right: 0.5em; }
+@media (max-width: 1060px) {
+  .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .col-dir {
+    grid-column: 1 / -1; border-left: 0; padding: 0 0 1.6rem;
+    border-top: 1px solid var(--hairline);
+  }
+}
+@media (max-width: 760px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .col { padding: 0; border-left: 0; }
+  .col-news { border-top: 1px solid var(--hairline); }
+  /* brief stays a single tight line of thought on small screens */
+  .brief { margin: 0.9rem 0 0; }
+  .brief p { font-size: 0.98rem; line-height: 1.45; }
+  .brief .bwhen { margin: 0.4rem 0 0; }
+}
+@media (max-width: 480px) {
+  h1 { font-size: 2.6rem; }
+  .theme-toggle { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  body, .theme-toggle { transition: none; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="masthead"><a href="../index.html"><h1><span class="hwy-7">7</span><span class="hwy-29">29</span><span class="hwy-15">15</span></h1></a></div>
+  <div class="tagline"><span class="sq"></span>Talk around town, news up the valley, and the folks who make it home.</div>
+  <div class="sub">Serving Carleton Place, Mississippi Mills, Beckwith and Lanark, on Highways 7, 29 and 15.</div>
+  
+  <nav>
+    <a href="../index.html#word-of-mouth">Word of mouth</a>
+    <a href="../index.html#in-the-news">In the news</a>
+    <a href="../who/">Who's who</a>
+    <a href="../events.html">Events</a>
+    <a href="../feature.html">The Cavanagh file</a>
+    <a href="../about.html">About</a>
+    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch to light theme"><span class="swatch" aria-hidden="true"></span><span class="theme-label">Light mode</span></button>
+  </nav>
+  <div class="updated">13 items</div>
+  <article class="item">
+  <div class="when">Dec 20, 2026 · 17:00 <a class="tag" href="../tags/district.html">#district</a> <a class="tag" href="../tags/community.html">#community</a> <a class="tag" href="../tags/events.html">#events</a></div>
+  <h2><a href="http://lanarkleedstoday.ca/2026/12/20/whats-good-perths-polar-bear-is-plunging-for-others-who-serve/" rel="noopener">What’s good? Perth’s polar bear is plunging for others who serve</a></h2>
+  <p>Photo: Amanda Lavery</p>
+</article>
+<article class="item">
+  <div class="when">Dec 21, 2026 · 17:00 <a class="tag" href="../tags/district.html">#district</a></div>
+  <h2><a href="https://lanarkleedstoday.ca/2026/12/21/perth-songwriter-goes-hollywood/" rel="noopener">Perth songwriter goes Hollywood</a></h2>
+  <p>Photo: Doug Barr (Facebook)</p>
+</article>
+<article class="item">
+  <div class="when">Dec 21, 2026 · 13:52 <a class="tag" href="../tags/district.html">#district</a></div>
+  <h2><a href="https://hometownnews.ca/smiths-falls-bears-prudhomme-hat-trick-renfrew/" rel="noopener">Prud’homme’s hat trick caps Bears’ overtime comeback in Renfrew</a></h2>
+  <p>Smiths Falls Bears defeats Cornwall 5-1 before overcoming a four-goal deficit to beat the Wolves 6-5 The last home game of the year saw the Smiths Falls Bears take on […]</p>
+</article>
+<article class="item">
+  <div class="when">Dec 22, 2026 · 13:05 <a class="tag" href="../tags/district.html">#district</a> <a class="tag" href="../tags/schools.html">#schools</a> <a class="tag" href="../tags/development.html">#development</a> <a class="tag" href="../tags/business.html">#business</a></div>
+  <h2><a href="https://lanarkleedstoday.ca/2026/12/22/perth-college-set-to-reopen-with-10-million-investment/" rel="noopener">Perth college set to reopen with $10-million investment</a></h2>
+  <p>Perth is getting its college back, but with a new twist. Algonquin College&#x27;s former Perth Campus will reopen as the Perth Academy of Building Arts…</p>
+</article>
+<article class="item">
+  <div class="when">Dec 22, 2026 · 13:05 <a class="tag" href="../tags/district.html">#district</a> <a class="tag" href="../tags/schools.html">#schools</a> <a class="tag" href="../tags/development.html">#development</a> <a class="tag" href="../tags/business.html">#business</a></div>
+  <h2><a href="http://lanarkleedstoday.ca/2026/12/22/perth-college-set-to-reopen-with-10-million-investment/" rel="noopener">Perth college set to reopen with $10-million investment</a></h2>
+  <p>Perth is getting its college back, but with a new twist. Algonquin College&#x27;s former Perth Campus will reopen as the Perth Academy of Building Arts…</p>
+</article>
+<article class="item">
+  <div class="when">Dec 22, 2026 · 10:37 <a class="tag" href="../tags/district.html">#district</a> <a class="tag" href="../tags/council.html">#council</a> <a class="tag" href="../tags/community.html">#community</a> <a class="tag" href="../tags/roads.html">#roads</a></div>
+  <h2><a href="https://lanarkleedstoday.ca/2026/12/22/ten-quotes-that-tell-the-story-of-2026-in-smiths-falls-perth-and-lanark-county/" rel="noopener">Ten quotes that tell the story of 2026 in Smiths Falls, Perth and Lanark County</a></h2>
+  <p>A high-speed rail line nobody asked for, two mayoral races, food banks under strain and neighbours looking after neighbours - 2026 in Smiths Falls…</p>
+</article>
+<article class="item">
+  <div class="when">Dec 22, 2026 · 10:37 <a class="tag" href="../tags/district.html">#district</a> <a class="tag" href="../tags/community.html">#community</a> <a class="tag" href="../tags/council.html">#council</a> <a class="tag" href="../tags/roads.html">#roads</a></div>
+  <h2><a href="http://lanarkleedstoday.ca/2026/12/22/ten-quotes-that-tell-the-story-of-2026-in-smiths-falls-perth-and-lanark-county/" rel="noopener">Ten quotes that tell the story of 2026 in Smiths Falls, Perth and Lanark County</a></h2>
+  <p>A high-speed rail line nobody asked for, two mayoral races, food banks under strain and neighbours looking after neighbours - 2026 in Smiths Falls…</p>
+</article>
+<article class="item">
+  <div class="when">Dec 22, 2026 · 13:51 <a class="tag" href="../tags/district.html">#district</a> <a class="tag" href="../tags/schools.html">#schools</a></div>
+  <h2><a href="https://lanarkist.com/2026/12/22/new-skilled-trades-academy-to-take-over-former-algonquin-college-campus-in-perth/" rel="noopener">New skilled trades academy to take over former Algonquin College campus in Perth</a></h2>
+  <p>Algonquin College’s former Perth campus will continue to serve as a post-secondary education facility under an agreement involving the Ontario government, the Town of Perth and the newly established Perth Academy of Building Arts and Science. Lanark–Frontenac–Kingston MPP John Jordan announced on Tuesday, Dec. 22 that…</p>
+</article>
+<article class="item">
+  <div class="when">Dec 23, 2026 · 06:09 <a class="tag" href="../tags/district.html">#district</a> <a class="tag" href="../tags/schools.html">#schools</a> <a class="tag" href="../tags/development.html">#development</a> <a class="tag" href="../tags/business.html">#business</a></div>
+  <h2><a href="https://lanarkleedstoday.ca/2026/12/23/perth-college-set-to-reopen-with-10-million-investment/" rel="noopener">College saved: Perth college set to reopen with $10-million investment</a></h2>
+  <p>You may as well put those &quot;Save our college&quot; signs away as a keepsake. Perth is getting its college back, but with a new twist. Algonquin College&#x27;s…</p>
+</article>
+<article class="item">
+  <div class="when">Dec 23, 2026 · 17:41 <a class="tag" href="../tags/district.html">#district</a> <a class="tag" href="../tags/council.html">#council</a></div>
+  <h2><a href="https://hometownnews.ca/perth-controversy-christian-heritage-month/" rel="noopener">Beyond the Perth controversy: What is Christian Heritage Month?</a></h2>
+  <p>A controversy over a mayoral proclamation in Perth has drawn attention to a national movement seeking recognition of December as Christian Heritage Month and the circumstances that led to its […]</p>
+</article>
+<article class="item">
+  <div class="when">Dec 23, 2026 · 13:06 <a class="tag" href="../tags/district.html">#district</a> <a class="tag" href="../tags/development.html">#development</a> <a class="tag" href="../tags/council.html">#council</a> <a class="tag" href="../tags/community.html">#community</a></div>
+  <h2><a href="https://lanarkist.com/2026/12/23/perth-submits-provincial-funding-application-for-proposed-regional-recreation-centre/" rel="noopener">Perth submits provincial funding application for proposed regional recreation centre</a></h2>
+  <p>The Town of Perth has submitted an application for provincial funding to help advance a proposed regional recreation centre that would serve residents across Lanark County, according to a release issued on Wednesday, December 23, 2026.</p>
+</article>
+<article class="item">
+  <div class="when">Dec 24, 2026 · 00:13 <a class="tag" href="../tags/district.html">#district</a> <a class="tag" href="../tags/council.html">#council</a></div>
+  <h2><a href="https://hometownnews.ca/mississippi-mills-2027-budget-infrastructure-staff/" rel="noopener">Mississippi Mills weighs infrastructure and staffing needs in draft 2027 budget</a></h2>
+  <p>Infrastructure upgrades, future staffing needs and the looming end of federal funding were among the topics discussed during Mississippi Mills’ 2027 budget deliberations on Dec. 16. Melanie Knight, director of […]</p>
+</article>
+<article class="item">
+  <div class="when">Dec 24, 2026 · 06:02 <a class="tag" href="../tags/district.html">#district</a> <a class="tag" href="../tags/community.html">#community</a></div>
+  <h2><a href="https://lanarkleedstoday.ca/2026/12/24/not-sure-what-to-donate-to-the-table-in-perth-the-answer-might-surprise-you/" rel="noopener">Not sure what to donate to The Table in Perth? The answer might surprise you</a></h2>
+  <p>Rob Rainer, ED of the Table CFC</p>
+</article>
+  <footer>Made by Metaviews in Carleton Place · <a href="../about.html">About</a></footer>
+</div>
+<script>(function () {
+  var root = document.documentElement;
+  var btn = document.getElementById("theme-toggle");
+  var label = btn.querySelector(".theme-label");
+  var meta = document.querySelector('meta[name="theme-color"]');
+  function sync(theme) {
+    var light = theme === "light";
+    label.textContent = light ? "Dark mode" : "Light mode";
+    btn.setAttribute("aria-label", light ? "Switch to dark theme" : "Switch to light theme");
+    if (meta) meta.setAttribute("content", light ? "#fdfcf9" : "#171613");
+  }
+  sync(root.getAttribute("data-theme") === "light" ? "light" : "dark");
+  btn.addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+    if (next === "light") root.setAttribute("data-theme", "light");
+    else root.removeAttribute("data-theme");
+    try { localStorage.setItem("72915-theme", next); } catch (e) {}
+    sync(next);
+  });
+})();</script>
+</body>
+</html>

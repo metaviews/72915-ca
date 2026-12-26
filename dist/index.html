@@ -1,0 +1,1069 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>72915</title>
+<meta name="description" content="Talk around town, news up the valley, and the folks who make it home. Serving Carleton Place, Mississippi Mills, Beckwith and Lanark.">
+<meta name="theme-color" content="#171613">
+<script>(function () {
+  try {
+    if (localStorage.getItem("72915-theme") === "light") {
+      document.documentElement.setAttribute("data-theme", "light");
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute("content", "#fdfcf9");
+    }
+  } catch (e) {}
+})();</script>
+<noscript><style>.theme-toggle { display: none; }</style></noscript>
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #171613; --panel: #211f1a; --hairline: #35312a;
+  --ink: #f5f1e8; --body: #d8d1c3; --muted: #a49b89; --faint: #948c7c;
+  --accent: #8fb6dd;
+}
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #fdfcf9; --panel: #f6f3ed; --hairline: #e5dfd3;
+  --ink: #211d17; --body: #3a342b; --muted: #837b6d; --faint: #a39a89;
+  --accent: #234a73;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--body);
+  font: 16px/1.6 -apple-system, "Segoe UI", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+.wrap { max-width: 680px; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+.wrap.wide { max-width: 1260px; }
+.masthead { margin-bottom: 0.4rem; }
+.masthead a { text-decoration: none; color: inherit; }
+h1 {
+  font: 500 3.4rem/1 "Charter", "Bitstream Charter", Georgia, serif;
+  letter-spacing: 0.04em; color: var(--ink); margin: 0;
+}
+/* The masthead is the district: highways 7, 29 and 15, each its own group.
+   29 carries the accent; the others sit at opposite ends of the ink scale. */
+h1 .hwy-7 { color: var(--ink); }
+h1 .hwy-29 { color: var(--accent); }
+h1 .hwy-15 { color: var(--muted); }
+.tagline {
+  font: 400 1.05rem/1.55 "Charter", "Bitstream Charter", Georgia, serif;
+  color: var(--body); max-width: 44rem; margin-top: 0.95rem;
+}
+.tagline .sq { margin-right: 0.55em; }
+.sub {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.75rem; color: var(--muted);
+  margin-top: 0.7rem;
+}
+/* front-page brief: one-sentence editorial synthesis, serif, no label or chrome */
+.brief { margin: 1.2rem 0 0; max-width: 48rem; }
+.brief p {
+  font: 400 1.08rem/1.5 "Charter", "Bitstream Charter", Georgia, serif;
+  color: var(--ink); margin: 0 0 0.5rem;
+}
+.brief p:last-child { margin-bottom: 0; }
+.brief a {
+  color: var(--accent); text-decoration: none;
+  border-bottom: 1px solid var(--hairline);
+}
+.brief a:hover { border-bottom-color: var(--accent); }
+.brief .bwhen {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.7rem; line-height: 1.4; color: var(--faint);
+  margin: 0.5rem 0 0;
+}
+nav {
+  display: flex; align-items: center; flex-wrap: wrap;
+  margin: 1.6rem 0 0; padding: 0.65rem 0; border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+}
+nav a {
+  color: var(--accent); text-decoration: none; font-size: 0.85rem;
+  margin-right: 1.4rem;
+}
+nav a[aria-current] { color: var(--ink); font-weight: 600; }
+nav a:hover { text-decoration: underline; }
+.theme-toggle {
+  margin-left: auto; display: inline-flex; align-items: center; gap: 0.45rem;
+  padding: 0.32rem 0.6rem; border: 1px solid var(--hairline); border-radius: 0;
+  background: var(--panel); color: var(--accent); cursor: pointer;
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.72rem; line-height: 1.3;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+.theme-toggle:hover { border-color: var(--accent); }
+.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.theme-toggle .swatch { width: 0.55em; height: 0.55em; background: var(--accent); }
+.updated {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.75rem; color: var(--faint); margin: 1.4rem 0 0;
+}
+/* home: three columns */
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr);
+  margin-top: 0.6rem;
+}
+.col { min-width: 0; padding: 0 1.6rem; }
+.col-wom { padding-left: 0; }
+.col-news { border-left: 1px solid var(--hairline); }
+.col-dir { padding-right: 0; border-left: 1px solid var(--hairline); }
+.colhead {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.8rem; font-weight: 500; color: var(--ink);
+  margin: 1.4rem 0 0.2rem;
+}
+.colid { font-size: 0.8rem; color: var(--faint); margin: 0 0 0.4rem; }
+.colid a { color: var(--accent); text-decoration: none; }
+.colid a:hover { text-decoration: underline; }
+.item { padding: 1.15rem 0; border-bottom: 1px solid var(--hairline); }
+.item:last-child { border-bottom: 0; }
+.item.lead { padding: 1.5rem 0; }
+.item.lead h2 { font-size: 1.2rem; line-height: 1.3; margin-bottom: 0.4rem; }
+.item.lead p { font-size: 0.9rem; color: var(--body); }
+.tag {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.7rem; color: var(--accent); text-decoration: none;
+  margin-left: 0.55rem;
+}
+.tag:hover { text-decoration: underline; }
+.noted .tag { margin-left: 0.5rem; font-size: 0.66rem; }
+.item .when {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.72rem; color: var(--faint); letter-spacing: 0.03em;
+  margin-bottom: 0.25rem;
+}
+.item h2 {
+  font: 500 0.95rem/1.4 "Charter", "Bitstream Charter", Georgia, serif;
+  margin: 0 0 0.3rem;
+}
+.item h2 a { color: var(--ink); text-decoration: none; }
+.item h2 a:hover { color: var(--accent); text-decoration: underline; }
+.item p { margin: 0; font-size: 0.92rem; color: var(--muted); }
+/* word of mouth */
+.thread { padding: 1.05rem 0; border-bottom: 1px solid var(--hairline); }
+.thread:last-child { border-bottom: 0; }
+.thread .twhen {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.7rem; color: var(--faint); letter-spacing: 0.03em;
+  margin-bottom: 0.25rem;
+}
+.thread h4 {
+  font: 500 1.2rem/1.35 "Charter", "Bitstream Charter", Georgia, serif;
+  margin: 0 0 0.3rem;
+}
+.thread h4 a { color: var(--ink); text-decoration: none; }
+.thread h4 a:hover { color: var(--accent); text-decoration: underline; }
+.thread .tgroup { font-size: 0.85rem; color: var(--muted); margin: 0; }
+.thread .tmeta {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.68rem; color: var(--faint); margin: 0.3rem 0 0;
+}
+/* directory */
+.profile { padding: 0.95rem 0; border-bottom: 1px solid var(--hairline); }
+.profile:last-child { border-bottom: 0; }
+.profile .ptype {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.72rem; color: var(--accent); margin-bottom: 0.2rem;
+}
+.profile h4 {
+  font: 500 1.02rem/1.35 "Charter", "Bitstream Charter", Georgia, serif;
+  margin: 0 0 0.3rem;
+}
+.profile p { margin: 0; font-size: 0.85rem; color: var(--muted); }
+.profile ul {
+  list-style: none; margin: 0.55rem 0 0; padding: 0;
+  font-size: 0.8rem; color: var(--body);
+}
+.profile li { padding: 0.3rem 0 0.3rem 0.9rem; position: relative; }
+.profile li::before {
+  content: ""; position: absolute; left: 0; top: 0.72em;
+  width: 0.32em; height: 0.32em; background: var(--faint);
+}
+.profile .plink {
+  display: inline-block; margin-top: 0.55rem;
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.72rem; color: var(--accent); text-decoration: none;
+}
+.profile .plink:hover { text-decoration: underline; }
+/* /who/: full directory section, same cards at reading width */
+.directory { max-width: 48rem; }
+.directory .profile { padding: 1.3rem 0; }
+.directory .profile h4 { font-size: 1.3rem; }
+.directory .profile p { font-size: 0.95rem; }
+.directory .profile ul { font-size: 0.85rem; }
+.more {
+  display: inline-block; margin: 0.5rem 0 0;
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.72rem; color: var(--accent); text-decoration: none;
+}
+.more:hover { text-decoration: underline; }
+.quiet {
+  font-size: 0.82rem; color: var(--faint); padding: 1rem 0;
+  font-style: italic;
+}
+/* events: approved listing, ordered by how soon each one happens */
+.event { padding: 1.4rem 0; border-bottom: 1px solid var(--hairline); }
+.event:last-child { border-bottom: 0; }
+.event .edate {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.72rem; color: var(--faint); letter-spacing: 0.03em;
+  margin-bottom: 0.25rem;
+}
+.event h3 {
+  font: 500 1.45rem/1.3 "Charter", "Bitstream Charter", Georgia, serif;
+  color: var(--ink); margin: 0 0 0.35rem;
+}
+.event h3 a { color: var(--ink); text-decoration: none; }
+.event h3 a:hover { color: var(--accent); text-decoration: underline; }
+.event .emeta {
+  font-size: 0.85rem; color: var(--muted); margin: 0 0 0.6rem;
+}
+.event p { margin: 0; font-size: 0.95rem; color: var(--body); }
+.event ul {
+  list-style: none; margin: 0.7rem 0 0; padding: 0;
+  font-size: 0.85rem; color: var(--body);
+}
+.event li { padding: 0.3rem 0 0.3rem 0.9rem; position: relative; }
+.event li::before {
+  content: ""; position: absolute; left: 0; top: 0.72em;
+  width: 0.32em; height: 0.32em; background: var(--faint);
+}
+.event .elink {
+  display: inline-block; margin: 0.65rem 1.1rem 0 0;
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.72rem; color: var(--accent); text-decoration: none;
+}
+.event .elink:hover { text-decoration: underline; }
+footer {
+  margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--hairline);
+  font-size: 0.8rem; color: var(--faint);
+}
+footer a { color: var(--accent); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+/* about */
+.noted { margin-top: 2.6rem; }
+.noted h3 {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.8rem; font-weight: 500; color: var(--ink);
+  margin: 0 0 0.3rem;
+}
+.noted ul { list-style: none; margin: 0; padding: 0; }
+.noted li {
+  padding: 0.55rem 0; border-bottom: 1px solid var(--hairline);
+  font-size: 0.85rem;
+}
+.noted li:last-child { border-bottom: 0; }
+.noted .nwhen {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.68rem; color: var(--faint); margin-right: 0.7rem;
+}
+.noted a { color: var(--body); text-decoration: none; }
+.noted a:hover { color: var(--accent); text-decoration: underline; }
+.page h2 {
+  font: 500 1.25rem/1.3 "Charter", "Bitstream Charter", Georgia, serif;
+  color: var(--ink); margin: 2rem 0 0.5rem;
+}
+.page p, .page li { font-size: 0.95rem; }
+.page ul { padding-left: 1.2rem; }
+.page li { margin-bottom: 0.4rem; }
+.page strong { color: var(--ink); }
+.sq { display: inline-block; width: 0.5em; height: 0.5em; background: var(--accent); margin-right: 0.5em; }
+@media (max-width: 1060px) {
+  .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .col-dir {
+    grid-column: 1 / -1; border-left: 0; padding: 0 0 1.6rem;
+    border-top: 1px solid var(--hairline);
+  }
+}
+@media (max-width: 760px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .col { padding: 0; border-left: 0; }
+  .col-news { border-top: 1px solid var(--hairline); }
+  /* brief stays a single tight line of thought on small screens */
+  .brief { margin: 0.9rem 0 0; }
+  .brief p { font-size: 0.98rem; line-height: 1.45; }
+  .brief .bwhen { margin: 0.4rem 0 0; }
+}
+@media (max-width: 480px) {
+  h1 { font-size: 2.6rem; }
+  .theme-toggle { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  body, .theme-toggle { transition: none; }
+}
+</style>
+</head>
+<body>
+<div class="wrap wide">
+  <div class="masthead"><a href="index.html"><h1><span class="hwy-7">7</span><span class="hwy-29">29</span><span class="hwy-15">15</span></h1></a></div>
+  <div class="tagline"><span class="sq"></span>Talk around town, news up the valley, and the folks who make it home.</div>
+  <div class="sub">Serving Carleton Place, Mississippi Mills, Beckwith and Lanark, on Highways 7, 29 and 15.</div>
+  <div class="brief">
+  <p>After <a href="https://lanarkist.com/2026/12/17/christian-heritage-month-founder-raises-concerns-over-equitable-treatment-following-perth-proclamation-reversal/">the Perth proclamation reversal</a>, concerns over equitable treatment sit beside 619 gifts from the Almonte toy drive and first-degree murder charges in <a href="https://lanarkist.com/2026/12/17/two-more-charged-in-2024-lombardy-homicide-opp-confirm-accused-also-facing-charges-in-robbie-thomson-case/">the 2024 Lombardy death</a>.</p>
+  <p class="bwhen">Last updated by Metaviews on 2026-12-18 08:39 Eastern</p>
+</div>
+  <nav>
+    <a href="index.html#word-of-mouth">Word of mouth</a>
+    <a href="index.html#in-the-news">In the news</a>
+    <a href="who/">Who's who</a>
+    <a href="events.html">Events</a>
+    <a href="feature.html">The Cavanagh file</a>
+    <a href="about.html">About</a>
+    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch to light theme"><span class="swatch" aria-hidden="true"></span><span class="theme-label">Light mode</span></button>
+  </nav>
+  
+  <div class="grid">
+<div class="col col-wom" id="word-of-mouth"><h3 class="colhead"><span class="sq"></span>Word of mouth</h3>
+  <p class="colid">What folks are saying in the local groups — every thread links back to the original.</p>
+<p class="colid">as of 2026-12-26 18:07</p>
+<article class="thread">
+  <div class="twhen">2026-12-26</div>
+  <h4><a href="https://facebook.com/groups/mississippimillsfriends/permalink/2313090499099144/" rel="noopener">Note to Mayor Lowry asking to ban open fires in Blakeney Park, Dec. 25 update says signs remain and pits dismantled</a></h4>
+  <p class="tgroup">Friends in Mississippi Mills, Blakeney</p>
+  <p class="tmeta">25 comments, 71 reactions</p>
+</article>
+<article class="thread">
+  <div class="twhen">2026-12-26</div>
+  <h4><a href="https://facebook.com/groups/661204194653339/permalink/2413745132732561/" rel="noopener">I feel this, Carleton Place Neighbours and Community</a></h4>
+  <p class="tgroup">Carleton Place Neighbours and Community, Carleton Place</p>
+  <p class="tmeta">7 comments, 92 reactions</p>
+</article>
+<article class="thread">
+  <div class="twhen">2026-12-26</div>
+  <h4><a href="https://facebook.com/groups/200586204003185/permalink/212778549450617/" rel="noopener">Memories of Mama&#x27;s Place, Almonte, 2018 post resurfaced</a></h4>
+  <p class="tgroup">The Tales of Almonte, Almonte</p>
+  <p class="tmeta">22 comments, 18 reactions</p>
+</article>
+<article class="thread">
+  <div class="twhen">2026-12-26</div>
+  <h4><a href="https://facebook.com/groups/livingincarletonplace/permalink/2988282161540892/" rel="noopener">Santa spotted on Bridge St., Carleton Place</a></h4>
+  <p class="tgroup">Living in Carleton Place, Carleton Place</p>
+  <p class="tmeta">4 comments, 34 reactions</p>
+</article>
+<article class="thread">
+  <div class="twhen">2026-12-26</div>
+  <h4><a href="https://facebook.com/groups/livingincarletonplace/permalink/2987521551616953/" rel="noopener">Shoutout to Timmies at Franktown/Coleman, box of Kleenex for a nosebleed, Carleton Place</a></h4>
+  <p class="tgroup">Living in Carleton Place, Carleton Place</p>
+  <p class="tmeta">0 comments, 33 reactions</p>
+</article>
+<article class="thread">
+  <div class="twhen">2026-12-26</div>
+  <h4><a href="https://facebook.com/groups/smithsfallstogether/permalink/29331852523184452/" rel="noopener">Winter tires 185/65/15 wanted, Smiths Falls</a></h4>
+  <p class="tgroup">Smiths Falls Together!, Smiths Falls</p>
+  <p class="tmeta">6 comments, 1 reactions</p>
+</article>
+<article class="thread">
+  <div class="twhen">2026-12-26</div>
+  <h4><a href="https://facebook.com/groups/livingincarletonplace/permalink/2989545154747926/" rel="noopener">Whether Be sweet will be open Dec. 26, Carleton Place</a></h4>
+  <p class="tgroup">Living in Carleton Place, Carleton Place</p>
+  <p class="tmeta">4 comments, 3 reactions</p>
+</article>
+<article class="thread">
+  <div class="twhen">2026-12-26</div>
+  <h4><a href="https://facebook.com/groups/200586204003185/permalink/2246094712785647/" rel="noopener">No readable text returned, The Tales of Almonte, Dec. 25 9:32 a.m.</a></h4>
+  <p class="tgroup">The Tales of Almonte, Almonte</p>
+  <p class="tmeta">2 comments, 7 reactions</p>
+</article>
+<article class="thread">
+  <div class="twhen">2026-12-26</div>
+  <h4><a href="https://facebook.com/groups/livingincarletonplace/permalink/2989126701456438/" rel="noopener">Any takeout restaurant open Christmas Day, Carleton Place</a></h4>
+  <p class="tgroup">Living in Carleton Place, Carleton Place</p>
+  <p class="tmeta">4 comments, 3 reactions</p>
+</article>
+<article class="thread">
+  <div class="twhen">2026-12-26</div>
+  <h4><a href="https://facebook.com/groups/661204194653339/permalink/2415267599246981/" rel="noopener">Two hearts, Carleton Place Neighbours and Community, Dec. 25 8:47 p.m.</a></h4>
+  <p class="tgroup">Carleton Place Neighbours and Community, Carleton Place</p>
+  <p class="tmeta">1 comments, 7 reactions</p>
+</article>
+<article class="thread">
+  <div class="twhen">2026-12-26</div>
+  <h4><a href="https://facebook.com/groups/livingincarletonplace/permalink/2987884528247322/" rel="noopener">Dog grooming clippers to borrow, Carleton Place</a></h4>
+  <p class="tgroup">Living in Carleton Place, Carleton Place</p>
+  <p class="tmeta">2 comments, 0 reactions</p>
+</article>
+<article class="thread">
+  <div class="twhen">2026-12-26</div>
+  <h4><a href="https://facebook.com/groups/smithsfallstogether/permalink/29379494581753579/" rel="noopener">Smiths Falls pickup laundry with no scent asked for</a></h4>
+  <p class="tgroup">Smiths Falls Together!, Smiths Falls</p>
+  <p class="tmeta">2 comments, 0 reactions</p>
+</article>
+<article class="thread">
+  <div class="twhen">2026-12-26</div>
+  <h4><a href="https://facebook.com/groups/livingincarletonplace/permalink/2987829151586193/" rel="noopener">Amazon package drop-off location around Johnston, Carleton Place</a></h4>
+  <p class="tgroup">Living in Carleton Place, Carleton Place</p>
+  <p class="tmeta">1 comments, 1 reactions</p>
+</article>
+<article class="thread">
+  <div class="twhen">2026-12-26</div>
+  <h4><a href="https://facebook.com/groups/livingincarletonplace/permalink/2987599948275780/" rel="noopener">Debit card left at Independent customer service, Carleton Place</a></h4>
+  <p class="tgroup">Living in Carleton Place, Carleton Place</p>
+  <p class="tmeta">1 comments, 1 reactions</p>
+</article>
+<article class="thread">
+  <div class="twhen">2026-12-26</div>
+  <h4><a href="https://facebook.com/groups/livingincarletonplace/permalink/2986515531717555/" rel="noopener">Wallet found downtown and left at the post office, Carleton Place</a></h4>
+  <p class="tgroup">Living in Carleton Place, Carleton Place</p>
+  <p class="tmeta">1 comments, 1 reactions</p>
+</article>
+<article class="thread">
+  <div class="twhen">2026-12-26</div>
+  <h4><a href="https://facebook.com/groups/smithsfallstogether/permalink/29379599915076379/" rel="noopener">No readable text returned, Smiths Falls Together!, Dec. 25 9:46 p.m.</a></h4>
+  <p class="tgroup">Smiths Falls Together!, Smiths Falls</p>
+  <p class="tmeta">1 comments, 0 reactions</p>
+</article>
+<article class="thread">
+  <div class="twhen">2026-12-26</div>
+  <h4><a href="https://facebook.com/groups/mississippimillsfriends/permalink/2508992926175566/" rel="noopener">Inspiration share link, Friends in Mississippi Mills, Dec. 25 9:38 p.m.</a></h4>
+  <p class="tgroup">Friends in Mississippi Mills, Mississippi Mills</p>
+  <p class="tmeta">0 comments, 1 reactions</p>
+</article>
+<article class="thread">
+  <div class="twhen">2026-12-26</div>
+  <h4><a href="https://facebook.com/groups/661204194653339/permalink/2415634635876944/" rel="noopener">Snow removal work offered for Dec. 29 storm, $20-40 a driveway, Carleton Place</a></h4>
+  <p class="tgroup">Carleton Place Neighbours and Community, Carleton Place</p>
+  <p class="tmeta">0 comments, 1 reactions</p>
+</article>
+<article class="thread">
+  <div class="twhen">2026-12-26</div>
+  <h4><a href="https://facebook.com/groups/livingincarletonplace/permalink/2989612048074570/" rel="noopener">No readable text returned, Living in Carleton Place, Dec. 25 11:57 p.m.</a></h4>
+  <p class="tgroup">Living in Carleton Place, Carleton Place</p>
+  <p class="tmeta">0 comments, 0 reactions</p>
+</article>
+<article class="thread">
+  <div class="twhen">2026-12-26</div>
+  <h4><a href="https://facebook.com/groups/200586204003185/permalink/2246588306069621/" rel="noopener">No readable text returned, The Tales of Almonte, Dec. 25 9:20 p.m.</a></h4>
+  <p class="tgroup">The Tales of Almonte, Almonte</p>
+  <p class="tmeta">0 comments, 0 reactions</p>
+</article>
+<article class="thread">
+  <div class="twhen">2026-12-25</div>
+  <h4><a href="https://facebook.com/groups/mississippimillsfriends/permalink/2508759612865564/" rel="noopener">Anyone alone for Christmas, box of homemade treats to share, Mississippi Mills</a></h4>
+  <p class="tgroup">Friends in Mississippi Mills, Mississippi Mills</p>
+  <p class="tmeta">16 comments, 125 reactions</p>
+</article>
+<article class="thread">
+  <div class="twhen">2026-12-25</div>
+  <h4><a href="https://facebook.com/groups/smithsfallstogether/permalink/29374820435554327/" rel="noopener">Spare alcohol to buy on Christmas Day, stores closed, Smiths Falls</a></h4>
+  <p class="tgroup">Smiths Falls Together!, Smiths Falls</p>
+  <p class="tmeta">60 comments, 12 reactions</p>
+</article>
+<article class="thread">
+  <div class="twhen">2026-12-25</div>
+  <h4><a href="https://facebook.com/groups/661204194653339/permalink/2413444989429242/" rel="noopener">Post with no readable text returned, 16 comments, Carleton Place Neighbours</a></h4>
+  <p class="tgroup">Carleton Place Neighbours and Community, Carleton Place</p>
+  <p class="tmeta">16 comments, 38 reactions</p>
+</article>
+<article class="thread">
+  <div class="twhen">2026-12-25</div>
+  <h4><a href="https://facebook.com/groups/mississippimillsfriends/permalink/2508873669520825/" rel="noopener">Sign language teacher or ASL class asked for in Mississippi Mills</a></h4>
+  <p class="tgroup">Friends in Mississippi Mills, Mississippi Mills</p>
+  <p class="tmeta">32 comments, 2 reactions</p>
+</article>
+<article class="thread">
+  <div class="twhen">2026-12-25</div>
+  <h4><a href="https://facebook.com/groups/livingincarletonplace/permalink/2983168812052227/" rel="noopener">Thanks to businesses, organizations, Town Council and volunteers for Christmas Day Dinner, Carleton Place</a></h4>
+  <p class="tgroup">Living in Carleton Place, Carleton Place</p>
+  <p class="tmeta">1 comments, 47 reactions</p>
+</article>
+<article class="thread">
+  <div class="twhen">2026-12-25</div>
+  <h4><a href="https://facebook.com/groups/mississippimillsfriends/permalink/2508761006198758/" rel="noopener">Cooking the turkey heart for a cat, Mississippi Mills</a></h4>
+  <p class="tgroup">Friends in Mississippi Mills, Mississippi Mills</p>
+  <p class="tmeta">17 comments, 7 reactions</p>
+</article>
+<article class="thread">
+  <div class="twhen">2026-12-25</div>
+  <h4><a href="https://facebook.com/groups/smithsfallstogether/permalink/29368110382891999/" rel="noopener">Raised on William Street East by William and Nellie Foley, Christmas in Smiths Falls</a></h4>
+  <p class="tgroup">Smiths Falls Together!, Smiths Falls</p>
+  <p class="tmeta">7 comments, 15 reactions</p>
+</article>
+<article class="thread">
+  <div class="twhen">2026-12-25</div>
+  <h4><a href="https://facebook.com/groups/661204194653339/permalink/2413594632747611/" rel="noopener">Post with no readable text returned, Dec. 24, Carleton Place Neighbours</a></h4>
+  <p class="tgroup">Carleton Place Neighbours and Community, Carleton Place</p>
+  <p class="tmeta">6 comments, 11 reactions</p>
+</article></div>
+<div class="col col-news" id="in-the-news"><h3 class="colhead"><span class="sq"></span>In the news</h3>
+<section class="noted">
+  <h3>Also noted</h3>
+  <ul>
+<li>
+  <span class="nwhen">Dec 23, 2026</span>
+  <a href="https://hometownnews.ca/carleton-place-council-briefs-water-main/" rel="noopener">Carleton Place council briefs: Water main upgrades, budget savings and rink lighting</a>
+  <a class="tag" href="tags/council.html">#council</a> <a class="tag" href="tags/roads.html">#roads</a>
+</li>
+<li>
+  <span class="nwhen">Dec 24, 2026</span>
+  <a href="https://lanarkleedstoday.ca/2026/12/24/smiths-falls-mourns-peter-au-teacher-environmentalist-and-bridge-builder-at-88/" rel="noopener">Smiths Falls mourns Peter Au, teacher, environmentalist and bridge-builder, at 88</a>
+  <a class="tag" href="tags/roads.html">#roads</a> <a class="tag" href="tags/schools.html">#schools</a> <a class="tag" href="tags/environment.html">#environment</a> <a class="tag" href="tags/community.html">#community</a>
+</li>
+<li>
+  <span class="nwhen">Dec 24, 2026</span>
+  <a href="https://lanarkleedstoday.ca/2026/12/24/mcpherson-college-return-a-turning-point-for-perth/" rel="noopener">McPherson: College return a turning point for Perth</a>
+  <a class="tag" href="tags/council.html">#council</a> <a class="tag" href="tags/schools.html">#schools</a>
+</li>
+<li>
+  <span class="nwhen">Dec 24, 2026</span>
+  <a href="http://lanarkleedstoday.ca/2026/12/24/mcpherson-college-return-a-turning-point-for-perth/" rel="noopener">McPherson: College return a turning point for Perth</a>
+  <a class="tag" href="tags/council.html">#council</a> <a class="tag" href="tags/schools.html">#schools</a>
+</li>
+<li>
+  <span class="nwhen">Dec 24, 2026</span>
+  <a href="http://lanarkleedstoday.ca/2026/12/24/smiths-falls-mourns-peter-au-teacher-environmentalist-and-bridge-builder-at-88/" rel="noopener">Smiths Falls mourns Peter Au, teacher, environmentalist and bridge-builder, at 88</a>
+  <a class="tag" href="tags/roads.html">#roads</a> <a class="tag" href="tags/schools.html">#schools</a> <a class="tag" href="tags/environment.html">#environment</a> <a class="tag" href="tags/community.html">#community</a>
+</li>
+<li>
+  <span class="nwhen">Dec 24, 2026</span>
+  <a href="https://lanarkleedstoday.ca/2026/12/24/not-sure-what-to-donate-to-the-table-in-perth-the-answer-might-surprise-you/" rel="noopener">Not sure what to donate to The Table in Perth? The answer might surprise you</a>
+  <a class="tag" href="tags/district.html">#district</a> <a class="tag" href="tags/community.html">#community</a>
+</li>
+<li>
+  <span class="nwhen">Dec 24, 2026</span>
+  <a href="https://hometownnews.ca/mississippi-mills-2027-budget-infrastructure-staff/" rel="noopener">Mississippi Mills weighs infrastructure and staffing needs in draft 2027 budget</a>
+  <a class="tag" href="tags/district.html">#district</a> <a class="tag" href="tags/council.html">#council</a>
+</li>
+<li>
+  <span class="nwhen">Dec 23, 2026</span>
+  <a href="https://lanarkist.com/2026/12/23/perth-submits-provincial-funding-application-for-proposed-regional-recreation-centre/" rel="noopener">Perth submits provincial funding application for proposed regional recreation centre</a>
+  <a class="tag" href="tags/district.html">#district</a> <a class="tag" href="tags/development.html">#development</a> <a class="tag" href="tags/council.html">#council</a> <a class="tag" href="tags/community.html">#community</a>
+</li>
+<li>
+  <span class="nwhen">Dec 23, 2026</span>
+  <a href="https://hometownnews.ca/282-smoke-and-carbon-monoxide-alarms/" rel="noopener">Perth, Mississippi Mills and Montague fire departments to receive free smoke and CO alarms</a>
+  <a class="tag" href="tags/safety.html">#safety</a> <a class="tag" href="tags/community.html">#community</a>
+</li>
+<li>
+  <span class="nwhen">Dec 23, 2026</span>
+  <a href="https://beckwith.ca/notice-of-public-meeting/" rel="noopener">NOTICE OF PUBLIC MEETING</a>
+  <a class="tag" href="tags/council.html">#council</a> <a class="tag" href="tags/safety.html">#safety</a>
+</li>
+<li>
+  <span class="nwhen">Dec 23, 2026</span>
+  <a href="https://hometownnews.ca/arklan-community-public-school-art-for-aid/" rel="noopener">Arklan students earn recognition for Indigenous rights and reconciliation project</a>
+  <a class="tag" href="tags/community.html">#community</a> <a class="tag" href="tags/schools.html">#schools</a>
+</li>
+<li>
+  <span class="nwhen">Dec 23, 2026</span>
+  <a href="https://hometownnews.ca/perth-controversy-christian-heritage-month/" rel="noopener">Beyond the Perth controversy: What is Christian Heritage Month?</a>
+  <a class="tag" href="tags/district.html">#district</a> <a class="tag" href="tags/council.html">#council</a>
+</li>
+<li>
+  <span class="nwhen">Dec 23, 2026</span>
+  <a href="https://lanarkleedstoday.ca/2026/12/23/mississippi-mills-council-pushes-back-on-proposed-tax-increase/" rel="noopener">Mississippi Mills council pushes back on proposed tax increase</a>
+  <a class="tag" href="tags/council.html">#council</a>
+</li>
+<li>
+  <span class="nwhen">Dec 23, 2026</span>
+  <a href="https://lanarkleedstoday.ca/2026/12/23/smiths-falls-incoming-police-chief-confirms-one-year-appointment-plans-to-retire-after-2027/" rel="noopener">Smiths Falls’ incoming police chief confirms one-year appointment, plans to retire after 2027</a>
+  <a class="tag" href="tags/safety.html">#safety</a>
+</li>
+<li>
+  <span class="nwhen">Dec 23, 2026</span>
+  <a href="https://lanarkleedstoday.ca/2026/12/23/perth-college-set-to-reopen-with-10-million-investment/" rel="noopener">College saved: Perth college set to reopen with $10-million investment</a>
+  <a class="tag" href="tags/district.html">#district</a> <a class="tag" href="tags/schools.html">#schools</a> <a class="tag" href="tags/development.html">#development</a> <a class="tag" href="tags/business.html">#business</a>
+</li>
+<li>
+  <span class="nwhen">Dec 22, 2026</span>
+  <a href="https://lanarkist.com/2026/12/22/new-skilled-trades-academy-to-take-over-former-algonquin-college-campus-in-perth/" rel="noopener">New skilled trades academy to take over former Algonquin College campus in Perth</a>
+  <a class="tag" href="tags/district.html">#district</a> <a class="tag" href="tags/schools.html">#schools</a>
+</li>
+<li>
+  <span class="nwhen">Dec 22, 2026</span>
+  <a href="https://lanarkleedstoday.ca/2026/12/22/ten-quotes-that-tell-the-story-of-2026-in-smiths-falls-perth-and-lanark-county/" rel="noopener">Ten quotes that tell the story of 2026 in Smiths Falls, Perth and Lanark County</a>
+  <a class="tag" href="tags/district.html">#district</a> <a class="tag" href="tags/council.html">#council</a> <a class="tag" href="tags/community.html">#community</a> <a class="tag" href="tags/roads.html">#roads</a>
+</li>
+<li>
+  <span class="nwhen">Dec 22, 2026</span>
+  <a href="http://lanarkleedstoday.ca/2026/12/22/ten-quotes-that-tell-the-story-of-2026-in-smiths-falls-perth-and-lanark-county/" rel="noopener">Ten quotes that tell the story of 2026 in Smiths Falls, Perth and Lanark County</a>
+  <a class="tag" href="tags/district.html">#district</a> <a class="tag" href="tags/community.html">#community</a> <a class="tag" href="tags/council.html">#council</a> <a class="tag" href="tags/roads.html">#roads</a>
+</li>
+<li>
+  <span class="nwhen">Dec 22, 2026</span>
+  <a href="https://lanarkist.com/2026/12/22/cp-catch-the-ace-fundraiser-raises-1-62-million-for-local-organizations/" rel="noopener">CP Catch the Ace fundraiser raises $1.62 million for local organizations</a>
+  <a class="tag" href="tags/community.html">#community</a> <a class="tag" href="tags/health.html">#health</a> <a class="tag" href="tags/events.html">#events</a>
+</li>
+<li>
+  <span class="nwhen">Dec 22, 2026</span>
+  <a href="https://hometownnews.ca/lynn-younghusband-citizen-of-the-year/" rel="noopener">Lynn Younghusband named Carleton Place’s 2026 Citizen of the Year</a>
+  <a class="tag" href="tags/community.html">#community</a>
+</li>
+<li>
+  <span class="nwhen">Dec 22, 2026</span>
+  <a href="https://hometownnews.ca/smiths-falls-community-food-bank-4k-ufcw/" rel="noopener">UFCW members donate $4,000 to Smiths Falls Community Food Bank</a>
+  <a class="tag" href="tags/community.html">#community</a>
+</li>
+<li>
+  <span class="nwhen">Dec 22, 2026</span>
+  <a href="https://lanarkleedstoday.ca/2026/12/22/perth-college-set-to-reopen-with-10-million-investment/" rel="noopener">Perth college set to reopen with $10-million investment</a>
+  <a class="tag" href="tags/district.html">#district</a> <a class="tag" href="tags/schools.html">#schools</a> <a class="tag" href="tags/development.html">#development</a> <a class="tag" href="tags/business.html">#business</a>
+</li>
+<li>
+  <span class="nwhen">Dec 22, 2026</span>
+  <a href="http://lanarkleedstoday.ca/2026/12/22/perth-college-set-to-reopen-with-10-million-investment/" rel="noopener">Perth college set to reopen with $10-million investment</a>
+  <a class="tag" href="tags/district.html">#district</a> <a class="tag" href="tags/schools.html">#schools</a> <a class="tag" href="tags/development.html">#development</a> <a class="tag" href="tags/business.html">#business</a>
+</li>
+<li>
+  <span class="nwhen">Dec 22, 2026</span>
+  <a href="https://lanarkleedstoday.ca/2026/12/22/carleton-place-names-new-citizen-of-the-year/" rel="noopener">Carleton Place names new citizen of the year.</a>
+  <a class="tag" href="tags/community.html">#community</a>
+</li>
+<li>
+  <span class="nwhen">Dec 22, 2026</span>
+  <a href="http://lanarkleedstoday.ca/2026/12/22/carleton-place-names-new-citizen-of-the-year/" rel="noopener">Carleton Place names new citizen of the year.</a>
+  <a class="tag" href="tags/community.html">#community</a>
+</li>
+<li>
+  <span class="nwhen">Dec 22, 2026</span>
+  <a href="https://lanarkleedstoday.ca/2026/12/22/opp-investigating-after-two-year-old-suffers-life-threatening-injuries-in-montague-township/" rel="noopener">OPP investigating after two-year-old suffers life-threatening injuries in Montague Township</a>
+  <a class="tag" href="tags/safety.html">#safety</a>
+</li>
+<li>
+  <span class="nwhen">Dec 22, 2026</span>
+  <a href="http://lanarkleedstoday.ca/2026/12/22/opp-investigating-after-two-year-old-suffers-life-threatening-injuries-in-montague-township/" rel="noopener">OPP investigating after two-year-old suffers life-threatening injuries in Montague Township</a>
+  <a class="tag" href="tags/safety.html">#safety</a> <a class="tag" href="tags/health.html">#health</a>
+</li>
+<li>
+  <span class="nwhen">Dec 22, 2026</span>
+  <a href="https://lanarkleedstoday.ca/2026/12/22/behind-the-badge-after-32-years-of-serving-smiths-falls-chief-empey-is-ready-to-just-be-jodi/" rel="noopener">Behind the badge: After 32½ years of serving Smiths Falls, Chief Empey is ready to just be Jodi</a>
+  <a class="tag" href="tags/safety.html">#safety</a>
+</li>
+<li>
+  <span class="nwhen">Dec 22, 2026</span>
+  <a href="http://lanarkleedstoday.ca/2026/12/22/behind-the-badge-after-32-years-of-serving-smiths-falls-chief-empey-is-ready-to-just-be-jodi/" rel="noopener">Behind the badge: After 32½ years of serving Smiths Falls, Chief Empey is ready to just be Jodi</a>
+  <a class="tag" href="tags/safety.html">#safety</a>
+</li>
+<li>
+  <span class="nwhen">Dec 21, 2026</span>
+  <a href="https://carletonplace.ca/new-years-day-levee-skate-january-1st-2027" rel="noopener">New Year’s Day Levee Skate – January 1st, 2027</a>
+  <a class="tag" href="tags/council.html">#council</a> <a class="tag" href="tags/events.html">#events</a>
+</li>
+<li>
+  <span class="nwhen">Dec 21, 2026</span>
+  <a href="http://lanarkleedstoday.ca/2026/12/21/tay-valley-pauses-8-million-recreation-facility-commitment-for-further-review/" rel="noopener">Tay Valley pauses $8-million recreation facility commitment for further review</a>
+  <a class="tag" href="tags/council.html">#council</a>
+</li>
+<li>
+  <span class="nwhen">Dec 21, 2026</span>
+  <a href="http://lanarkleedstoday.ca/2026/12/21/big-improvements-could-be-coming-to-lower-reach-park-in-2027/" rel="noopener">Big improvements could be coming to Lower Reach Park in 2027</a>
+  <a class="tag" href="tags/council.html">#council</a> <a class="tag" href="tags/development.html">#development</a>
+</li>
+<li>
+  <span class="nwhen">Dec 21, 2026</span>
+  <a href="https://lanarkleedstoday.ca/2026/12/21/tay-valley-pauses-8-million-recreation-facility-commitment-for-further-review/" rel="noopener">Tay Valley pauses $8-million recreation facility commitment for further review</a>
+  <a class="tag" href="tags/council.html">#council</a> <a class="tag" href="tags/development.html">#development</a>
+</li>
+<li>
+  <span class="nwhen">Dec 21, 2026</span>
+  <a href="https://hometownnews.ca/smiths-falls-bears-prudhomme-hat-trick-renfrew/" rel="noopener">Prud’homme’s hat trick caps Bears’ overtime comeback in Renfrew</a>
+  <a class="tag" href="tags/district.html">#district</a>
+</li>
+<li>
+  <span class="nwhen">Dec 21, 2026</span>
+  <a href="https://lanarkleedstoday.ca/2026/12/21/perth-songwriter-goes-hollywood/" rel="noopener">Perth songwriter goes Hollywood</a>
+  <a class="tag" href="tags/district.html">#district</a>
+</li>
+<li>
+  <span class="nwhen">Dec 20, 2026</span>
+  <a href="https://hometownnews.ca/lanark-county-paramedics-stuff-an-ambulance-2026/" rel="noopener">Lanark County paramedics collect more than 1,000 pounds of food and $1,700 for local food banks</a>
+  <a class="tag" href="tags/safety.html">#safety</a> <a class="tag" href="tags/community.html">#community</a>
+</li>
+<li>
+  <span class="nwhen">Dec 21, 2026</span>
+  <a href="https://hometownnews.ca/mississippi-mills-council-2027-tax-increase/" rel="noopener">Mississippi Mills council looking to trim proposed 2027 tax increase</a>
+  <a class="tag" href="tags/council.html">#council</a>
+</li>
+<li>
+  <span class="nwhen">Dec 21, 2026</span>
+  <a href="https://hometownnews.ca/mississippi-mills-mayor-almonte-growth/" rel="noopener">Mississippi Mills mayor looks to balance growth, affordability in new term</a>
+  <a class="tag" href="tags/council.html">#council</a> <a class="tag" href="tags/development.html">#development</a> <a class="tag" href="tags/housing.html">#housing</a>
+</li>
+<li>
+  <span class="nwhen">Dec 21, 2026</span>
+  <a href="https://lanarkleedstoday.ca/2026/12/21/big-improvements-could-be-coming-to-lower-reach-park-in-2027/" rel="noopener">Big improvements could be coming to Lower Reach Park in 2027</a>
+  <a class="tag" href="tags/council.html">#council</a> <a class="tag" href="tags/development.html">#development</a>
+</li>
+<li>
+  <span class="nwhen">Dec 20, 2026</span>
+  <a href="https://lanarkist.com/2026/12/20/road-closures-and-traffic-delays-week-ending-dec-27-2026/" rel="noopener">Road closures and traffic delays, week ending Dec. 27, 2026</a>
+  <a class="tag" href="tags/roads.html">#roads</a>
+</li>
+<li>
+  <span class="nwhen">Dec 20, 2026</span>
+  <a href="https://lanarkist.com/2026/12/20/best-craft-brewery-in-the-lanark-region-2026/" rel="noopener">Best craft brewery in the Lanark region 2026</a>
+  <a class="tag" href="tags/business.html">#business</a>
+</li>
+<li>
+  <span class="nwhen">Dec 20, 2026</span>
+  <a href="http://lanarkleedstoday.ca/2026/12/20/whats-good-perths-polar-bear-is-plunging-for-others-who-serve/" rel="noopener">What’s good? Perth’s polar bear is plunging for others who serve</a>
+  <a class="tag" href="tags/district.html">#district</a> <a class="tag" href="tags/community.html">#community</a> <a class="tag" href="tags/events.html">#events</a>
+</li>
+<li>
+  <span class="nwhen">Dec 20, 2026</span>
+  <a href="https://lanarkleedstoday.ca/2026/12/20/this-weeks-news-in-review-73/" rel="noopener">This week’s news in review</a>
+  <a class="tag" href="tags/safety.html">#safety</a>
+</li>
+<li>
+  <span class="nwhen">Dec 20, 2026</span>
+  <a href="https://hometownnews.ca/smiths-falls-police-weapons-animal-order-walmart/" rel="noopener">Weapons call at Pizza Pizza, animal prohibition order and Walmart incident prompt Smiths Falls police investigations</a>
+  <a class="tag" href="tags/safety.html">#safety</a>
+</li>
+<li>
+  <span class="nwhen">Aug 31, 2017</span>
+  <a href="https://news.google.com/rss/articles/CBMiiwFBVV95cUxNR2liSmNVaW1hcnlmMGQwckNtWXVoYW84UGRvY3lpanRjaUpsRDkxUFBDZGkxbDQzTXBmU1lrZVRfdkd6dWxVa0pkTkZUWVdMNllGNVBUYU5uTnJCS3B2TUt1c1RpX1lpMjdybUp1Z3FRVGppdFJqTHZUdE1YLUVsT3NBVDVCbEg4eHBR?oc=5" rel="noopener">Cavanagh Construction eyes 111-acre expansion of west Ottawa quarry - Ottawa Business Journal</a>
+  <a class="tag" href="tags/roads.html">#roads</a> <a class="tag" href="tags/business.html">#business</a> <a class="tag" href="tags/development.html">#development</a> <a class="tag" href="tags/environment.html">#environment</a>
+</li>
+<li>
+  <span class="nwhen">Dec 8, 2019</span>
+  <a href="https://news.google.com/rss/articles/CBMie0FVX3lxTE1MWUZDMzNIbU1scmpNTXJBNkJCOExkZllVT2F3aTFXQzUwQ0hEaF9iNGpUbVV3MnRzZUJfanNPczB2cHBROWowaXgxalI3bXNmSmhybnphWHcxbVIwY2hPYm8tYXB0WHdDWFAzaEQ5cW1uTTNiYzZ3TW9hcw?oc=5" rel="noopener">Founder of Cavanagh Construction passes - West Carleton Online</a>
+  <a class="tag" href="tags/roads.html">#roads</a> <a class="tag" href="tags/business.html">#business</a>
+</li>
+<li>
+  <span class="nwhen">Apr 8, 2020</span>
+  <a href="https://news.google.com/rss/articles/CBMilwFBVV95cUxPOVFjMUJxVkRkTGtSSC12c1dvSXAxY3V5azdmWGRMaHRPbkgxX3RIdUl1NndkQ3I0NXRQMGVLTnE3OEpJMkhJY0ttZk9JZkNvcUxYWHRWLWltOGlseUl6UlZOcWN1QUxzTUNWS1hMSDRrZVByUUs5eHNLOUFwNTVCc3JYQ3NONEQyYkk4UFlPZnFVU09tMmlF?oc=5" rel="noopener">Cavanagh Construction donates 900 N95 masks to local hospital - Stittsville Central</a>
+  <a class="tag" href="tags/roads.html">#roads</a> <a class="tag" href="tags/health.html">#health</a> <a class="tag" href="tags/community.html">#community</a>
+</li>
+<li>
+  <span class="nwhen">Jul 8, 2022</span>
+  <a href="https://news.google.com/rss/articles/CBMi-wFBVV95cUxPWnNWOEVDUDBOYmY1RjgyXzdFU016OFMtMnVJTGY0UUcwNmM4WlJQUTg2REtfeTdJMVFyemlHMFM1ci13dGRJWnVaY1VGeUFDdnpVNlo1a2xpM0cyMFQ5QkRtR2hIZ1F2LUhoY3J2YWNrZzRZMkktemV5aWM1NHE3YmtTQWR6VVYyQnVNUE5WcDRXUGFEUk12MHRlWFNBeHV0M3dFamFmSWZNYUdSTGxZMmVYMEQ1TzlhZWxfcEcxRmpoeHdacGJCVER0YjJRZG1Rd1laWEc0SmU1NXhUOVozU19rWDc0OGFDd0k3WExCbmo0Ui1GUFRJcjFQNA?oc=5" rel="noopener">Thomas Cavanagh Construction Limited vehicles damaged in Carleton Place - Inside Ottawa Valley</a>
+  <a class="tag" href="tags/roads.html">#roads</a> <a class="tag" href="tags/safety.html">#safety</a>
+</li>
+<li>
+  <span class="nwhen">Jun 16, 2023</span>
+  <a href="https://news.google.com/rss/articles/CBMihgJBVV95cUxORWdMZ2ZRSWttUFJjN0ZJNGl0OTcyMHo0UG82QW9FSGNzQXhFcHhjSFpoM3BxWUd0THdEREdMNk5KMXhFVm1sZ0h5Wm5tWXVwSjkxeUMydEpha3JNRWNsTzkwNEhSMTVSSExIOGpkT0o4UjlycFJlVFhFMmNzVlJKakRxUHdEYkFoWWVQSElqSlhjeTB1QWlRR21wWms1WXFNN3ltYTVRb3FPYWZpTHhpal9RYnlHYlhPWlZnQTJWb050eXBCSHdlVmtRTVdLdU1iZ2VXQlVJWUYxY0J5Q19HXy1LOFFheVZEc3lfQ0wzQUpWMUdBUHpEWW5YOVRRQzc2UlhNeWR3?oc=5" rel="noopener">Thomas Cavanagh Construction tapped for $7.2M Almonte downtown renewal project - Inside Ottawa Valley</a>
+  <a class="tag" href="tags/roads.html">#roads</a> <a class="tag" href="tags/development.html">#development</a>
+</li>
+<li>
+  <span class="nwhen">Oct 3, 2023</span>
+  <a href="https://news.google.com/rss/articles/CBMinAFBVV95cUxOYThnSXcyMy1sYXk3RFA2ZmM0bWs5MXc4UERjTFFkSzhQQzJnZklGSEVsWDZ3eUR0b2JEVXU2UmhYdlI3c0ozWGIxenlXck1RRXRzLTZiSTl5ekVZbHlfT3BZSnZMTE14VVRPekRESDNsdnVVd2hKZGtyQTBQazNtY05aenlJQWdJU09SaEIwTGtZWHNzWjBTR1N1dVY?oc=5" rel="noopener">Maple farmer worries proposed gravel pit will decimate family business - CBC</a>
+  <a class="tag" href="tags/business.html">#business</a> <a class="tag" href="tags/development.html">#development</a> <a class="tag" href="tags/environment.html">#environment</a>
+</li>
+<li>
+  <span class="nwhen">Oct 11, 2023</span>
+  <a href="https://breachmedia.ca/doug-ford-donor-cavanagh-pushes-highland-line-pit/" rel="noopener">Ford PCs took $60K from donors linked to company pushing giant gravel mine</a>
+  <a class="tag" href="tags/roads.html">#roads</a> <a class="tag" href="tags/environment.html">#environment</a> <a class="tag" href="tags/development.html">#development</a>
+</li>
+<li>
+  <span class="nwhen">Apr 22, 2025</span>
+  <a href="https://news.google.com/rss/articles/CBMipAFBVV95cUxNZ1pBLVR0c0UzMHpOcnp0TjhQalJ4Q2ZHbE1iaFZQSFFYd2lzNlhPWnAtd3dKWFRBbHAzTS1hU0RiV1J5N0xGNXZUd2ZHNUl2clFUdTdscFkzejZoVE5LMFFiTGlTMHlid2V3R0M4S0liMlVnbzR5bnlnZkVZMkpXRy1vQUR0UFJ3NVFZR2R5SU5NeEhVRklLNmxobHQ0bVN6SFpseA?oc=5" rel="noopener">Ottawa Council rejects Cavanagh Construction quarry expansion plan - Ontario Construction News</a>
+  <a class="tag" href="tags/council.html">#council</a> <a class="tag" href="tags/roads.html">#roads</a> <a class="tag" href="tags/development.html">#development</a>
+</li>
+<li>
+  <span class="nwhen">Jan 26, 2026</span>
+  <a href="https://hometownnews.ca/lanark-county-opp-impaired-driving-beckwith/" rel="noopener">Traffic complaint leads to impaired driving charge</a>
+  <a class="tag" href="tags/safety.html">#safety</a> <a class="tag" href="tags/roads.html">#roads</a>
+</li>
+<li>
+  <span class="nwhen">Feb 5, 2026</span>
+  <a href="https://hometownnews.ca/ipv-investigation-leeds-sexual-assault-charge/" rel="noopener">Lanark County OPP investigated a report involving intimate partner violence</a>
+  <a class="tag" href="tags/safety.html">#safety</a>
+</li>
+<li>
+  <span class="nwhen">Feb 26, 2026</span>
+  <a href="https://news.google.com/rss/articles/CBMia0FVX3lxTE1kaVZMckpxdEl0TzViSF9tRjBjMWRHSzNsSXNrY1VWdVhVNFNBWkk5aVVUUjdvcXNLUXE3WHhHVWRmb2VDYUZySVZfU1k1aWNWX09VZGdjWWpzUUNrT2dIUDh1ejdwdjMxT0F3?oc=5" rel="noopener">Hospitals thank Cavanagh Construction and Other Generous Donors - hometownnews.ca</a>
+  <a class="tag" href="tags/roads.html">#roads</a> <a class="tag" href="tags/health.html">#health</a> <a class="tag" href="tags/community.html">#community</a>
+</li>
+<li>
+  <span class="nwhen">Feb 26, 2026</span>
+  <a href="https://news.google.com/rss/articles/CBMicEFVX3lxTE1obDlBM0piaGNYaXpTcmtBOW8wbTAyNlB5dlh5OGdEeTdRY1U3LThSdnk2TkNNNkFtRDEtMDlfX3kyZHFhTnh0MkI0M0Nqd1lDdDl2alpMQVlhVHRZUjhucTN4dk9wMzZGMVAzM1pLQWE?oc=5" rel="noopener">Cavanagh Construction to be awarded Beckwith Phase 2 tender - hometownnews.ca</a>
+  <a class="tag" href="tags/roads.html">#roads</a>
+</li>
+<li>
+  <span class="nwhen">Feb 28, 2026</span>
+  <a href="https://news.google.com/rss/articles/CBMifkFVX3lxTE44M3BlbUxxdnNXSTJiSjRVY1FhdDhtR1Qyc2JNNFp1TFo4UEZVaXQ4VEFjenRLVU9KVlh5VENuQkRMZElMTHBXOENINzVwcjlDMF9kYWUyRkRkYkFkaWg2ejkzN0l5anRTN2d2aDJ3YVlwZFktQUtyUGp4Uk9vQQ?oc=5" rel="noopener">Cavanagh Construction revises Highland Line pit proposal in Lanark Highlands - hometownnews.ca</a>
+  <a class="tag" href="tags/roads.html">#roads</a> <a class="tag" href="tags/development.html">#development</a> <a class="tag" href="tags/environment.html">#environment</a>
+</li>
+<li>
+  <span class="nwhen">May 27, 2026</span>
+  <a href="https://news.google.com/rss/articles/CBMimAFBVV95cUxOd0tuR25WQ0FPbXB6ZFVxTmsyZ1dneXRpb3hiX3pLSmc3WTBWUWpUakVMRUpXdTN3X1h0Yy1oN1gwMXVHc2hJaWlFY2VGZ3hoREp3VjRSSFI2cDdsTktLZWFzTTltQWVrcFhvX0RJak1aQWw3VmJ2ZFRlTzJkYjlOMWt5ZmJoM2ZBdmxGZlVteVRiX1BCQTNxQw?oc=5" rel="noopener">Thomas Cavanagh Construction Limited Extends Strategic Partnership with Palantir Technologies Through December 31, 2035 - Yahoo! Finance Canada</a>
+  <a class="tag" href="tags/roads.html">#roads</a> <a class="tag" href="tags/business.html">#business</a>
+</li>
+<li>
+  <span class="nwhen">May 27, 2026</span>
+  <a href="https://thomascavanagh.ca/thomas-cavanagh-construction-limited-extends-strategic-partnership-with-palantir-technologies-through-december-31-2035/" rel="noopener">Thomas Cavanagh Construction Limited Extends Strategic Partnership with Palantir Technologies Through December 31, 2035</a>
+  <a class="tag" href="tags/roads.html">#roads</a> <a class="tag" href="tags/business.html">#business</a>
+</li>
+<li>
+  <span class="nwhen">May 28, 2026</span>
+  <a href="https://news.google.com/rss/articles/CBMi3wFBVV95cUxOSm5qZ212VWYyQjl1LXFpYlBmRzl1YnhRbFlmeldIZUZRMGQ5Snh4WUpRTGd6VHNyZHR1M0RPX3dFNnFUYzJ0NEQtam15TjJ0MS1CSkUzRmhSZHlNWHd1YnZlOUM5eGZTWTNnaEtSdVg2NUVoQXlLVy1FbE5HVzdhUGpPcVNYZ3hnazI2QkV0YWlTVmpNOWtwRXBDRHRnY3JvOHB5aW85TE5xTmZFTVV0Vmt6SnlmZW9EWkROMFJuSUZmaDVYYUg3dk5rb0Rpb3dKTG1LXzhLemUtNGNCRTdR?oc=5" rel="noopener">Thomas Cavanagh Construction Locks In 11-Year Palantir Technologies (NASDAQ: PLTR) Deal Through 2035 - Foreign Policy Journal</a>
+  <a class="tag" href="tags/roads.html">#roads</a> <a class="tag" href="tags/business.html">#business</a>
+</li>
+  </ul>
+</section></div>
+<div class="col col-dir" id="whos-who"><h3 class="colhead"><span class="sq"></span>Who&#x27;s who</h3>
+  <p class="colid">The people, businesses and groups that make the district tick.</p>
+<a class="more" href="who/">See all 22 profiles →</a>
+<article class="profile">
+  <div class="ptype">organization, Carleton Place · office at 10970 Hwy 7; reserves across the district</div>
+  <h4>Mississippi Madawaska Land Trust</h4>
+  <p>A local land trust protecting private land in the Mississippi and Madawaska watersheds — more than 4,300 acres across 18 properties — with seven reserves open to the public free of charge for hiking and snowshoeing.</p>
+<ul>
+  <li>Its mission is &quot;To legally protect and steward private lands which have ecological, biodiverse, aesthetic and cultural value, while at the same time fostering engagement with wilderness.&quot; Registered charity 87859 1007 RR0001, 613-253-2722; the office at 10970 Hwy 7, Carleton Place sits inside the Mississippi Valley Conservation Authority building.</li>
+  <li>&quot;Access is free at all locations&quot;; trails on seven properties are maintained with volunteer help and group visits are by arrangement. Poole Family Nature Sanctuary at 318 Concession 11, Carleton Place has a 2 km interpretive trail. The volunteer page currently seeks Seed Collectors for the Black Ash Community Action Network, plus event helpers, board members and office support.</li>
+  <li>In 2026 it protected another 293 acres at Clyde Lake and Mikinaak, opened Chatson Woods and Aird Creek MapleCross to year-round public access and ran 13 community events; its &quot;Give Nature A Gift&quot; appeal asks for $50,000 by December 31. Its first Christmas Bird Count runs December 27, 8:30 am–12:30 pm at Keddy Nature Sanctuary and Salamander Forest, part of the 76th annual Carleton Place count. Flagged by the Dec 18 corpus thread on the 4,300-acre year and recurring watcher items through December.</li>
+</ul>
+  <div><a class="plink" href="https://www.mmlt.ca/" rel="noopener">mmlt.ca ↗</a> <a class="plink" href="https://www.mmlt.ca/nature-trails" rel="noopener">Nature trails and access ↗</a> <a class="plink" href="https://www.mmlt.ca/become-a-volunteer" rel="noopener">Become a volunteer ↗</a> <a class="plink" href="https://www.mmlt.ca/event/christmas-bird-count-2026/" rel="noopener">Christmas Bird Count, December 27 ↗</a> <a class="plink" href="https://hometownnews.ca/mississippi-madawaska-land-trust-year-end-goal/" rel="noopener">Year-end appeal (Hometown News) ↗</a> <a class="plink" href="https://lanarkleedstoday.ca/2026/12/02/whats-good-11/" rel="noopener">&quot;What&#x27;s good? Giving nature a gift&quot; (Lake 88.1) ↗</a></div>
+</article>
+<article class="profile">
+  <div class="ptype">organization, Almonte · Mississippi Mills</div>
+  <h4>The Hub Almonte (Almonte Community Co-ordinators)</h4>
+  <p>A not-for-profit thrift store at 118 Mill Street, run by volunteers since 1974, reselling donated clothing, housewares, books and toys and giving the proceeds back to local causes. Its home is Almonte&#x27;s former Orpheum/O&#x27;Brien Theatre, bought from the Royal Bank for $1.</p>
+<ul>
+  <li>The Almonte Community Co-ordinators — &quot;founded by women, for women and their families&quot; — opened The Hub at 66 Mill Street in May 1974; after a 1997 fire the Royal Bank of Canada sold them 118 Mill Street for $1 in 1998. The theatre was a triage site for victims of Almonte&#x27;s 1942 wartime train wreck; renovation revealed the original 20-ft ceilings and the projection booth.</li>
+  <li>A registered Canadian charity since 1979 (118784206RR0001), operated by volunteers and open six days a week; fall/winter Thursday evenings 4–6 pm, plus an online shop. Its What We Give page totals $134,889 to local organizations; the homepage says over $75,000 a year goes to hospice care, scholarships, health needs, sports teams, Christmas baskets, Interval House and the Lanark County Food Bank.</li>
+  <li>Flagged by the Tales of Almonte history of the Mill and Bridge Streets corner (Dec 17, surfaced in the 12-23 corpus edition), which traces the corner from the People&#x27;s Store to the theatres to The Hub. Interval House&#x27;s own Herstory says the shelter began with a 1978 Canada Works study sponsored by The Hub in Almonte.</li>
+</ul>
+  <div><a class="plink" href="https://thehubalmonte.com/" rel="noopener">thehubalmonte.com ↗</a> <a class="plink" href="https://thehubalmonte.com/our-story/" rel="noopener">Our Story ↗</a> <a class="plink" href="https://thehubalmonte.com/what-we-give/" rel="noopener">What We Give ↗</a> <a class="plink" href="https://thehubalmonte.com/what-we-do/" rel="noopener">What We Do ↗</a></div>
+</article>
+<article class="profile">
+  <div class="ptype">organization, Carleton Place</div>
+  <h4>Craft Cycle – Creative ReUse Centre</h4>
+  <p>A creative-reuse centre built around donated craft supplies: pay-what-you-can drop-in making for adults and kids, a Maker Space at 50 Bennett St, and a public-library pass that lets anyone craft for free.</p>
+<ul>
+  <li>Its own domain is an &quot;Event Hub&quot; of upcoming sessions; the town&#x27;s calendar shows CrafterHours at 50 Bennett St — bring an unfinished project, use the creative supplies or find what you need in the Re-Use Centre, PWYC with a suggested $10, no registration necessary. The Dec 24 Hometown Happenings column describes Crafterhours as a no-pressure creative evening held every other Thursday, 6:30–8:30 pm at Unit 3, where people finish handmade gifts, wrap presents or just sit.</li>
+  <li>CrafterNoon Kids is a &quot;drop-in, pay what you can, curated creative session&quot; in the Maker Space inside Sarah Moffat Art Studio, first Sunday of the month 11 am–3 pm, all ages — &quot;No registration required, but drop in does not mean drop off.&quot;</li>
+  <li>Carleton Place Public Library lends a CraftCycle Creative Reuse Centre pass: 90 minutes of self-led crafting at the 50 Bennett Street location with basic tools and supplies included, sessions Thursday through Sunday 11 am–3 pm; makers under 16 must be joined and supervised by an adult.</li>
+</ul>
+  <div><a class="plink" href="https://craftcycle.ca/" rel="noopener">craftcycle.ca event hub ↗</a> <a class="plink" href="https://carletonplacelibrary.ca/museum-park-and-recreation-passes/" rel="noopener">Library pass ↗</a> <a class="plink" href="https://carletonplace.ca/event/crafterhours-u-f-o-club-un-finished-object-ages-16" rel="noopener">CrafterHours: U.F.O. Club ↗</a> <a class="plink" href="https://carletonplace.ca/event/crafternoon-kids-drop-in-crafting-all-ages" rel="noopener">CrafterNoon Kids ↗</a> <a class="plink" href="https://hometownnews.ca/hometown-happenings-dec-24-christmas-dinners/" rel="noopener">Hometown Happenings, December 24 ↗</a></div>
+</article>
+<article class="profile">
+  <div class="ptype">organization, Carleton Place</div>
+  <h4>Carleton Place Community Lunch</h4>
+  <p>A free weekly community lunch every Tuesday at noon at Zion Memorial Church, 37 Franklin St — hot meals, dine-in or take-out, everyone welcome. No site of its own; its presence is the meal, the town&#x27;s event series and the region&#x27;s free-meal calendar.</p>
+<ul>
+  <li>Food Core LGL&#x27;s free/low-cost meals calendar lists &quot;Carleton Place Community Lunch, Zion Memorial United Church — Hot, nutritious meals served every Tuesday at 12:00pm. Dine-in or take-out, all welcome,&quot; at 37 Franklin St, (613) 257-2133.</li>
+  <li>The town&#x27;s event series runs Tuesdays noon–1 pm at Zion Memorial Church, 37 Franklin Street; the December 22, 2026 Christmas lunch page says &quot;Everyone is welcome&quot;.</li>
+  <li>It recurs in the Hometown Happenings columns we watch, the December 17 edition pointing readers to the lunch as a break from the Christmas rush; a reader can simply show up on a Tuesday.</li>
+</ul>
+  <div><a class="plink" href="https://carletonplace.ca/series/carleton-place-community-lunch" rel="noopener">Town event series ↗</a> <a class="plink" href="https://carletonplace.ca/event/carleton-place-community-lunch/2026-12-22" rel="noopener">December 22 Christmas lunch ↗</a> <a class="plink" href="https://www.foodcorelgl.ca/_resources/calendars/Food_Calendar_Almonte_Carleton_Place_Lanark_Highlands.pdf" rel="noopener">Free/Low Cost Meals calendar ↗</a> <a class="plink" href="https://hometownnews.ca/hometown-happenings-dec-17-cookies-rock-and-roll/" rel="noopener">Hometown Happenings, December 17 ↗</a></div>
+</article>
+<article class="profile">
+  <div class="ptype">organization, Carleton Place</div>
+  <h4>Carleton Place and District Youth Centre</h4>
+  <p>Not-for-profit drop-in centre at 360 Edmund St for youth 8–18 — free and low-cost after-school programming, run by a volunteer board and a few staff. Established in 1995 with local police and business owners as a preventative measure against crime and substance use among young people in town.</p>
+<ul>
+  <li>Made up of a volunteer board and a few staff, funded by donations, fundraising and grants (charity registration 89066 5342 RR0001); 613-257-8901, cpyouthcenter@gmail.com.</li>
+  <li>Free membership for ages 8–12; after-school programming Monday to Friday, 2:30–7 pm, with school-year camps and a monthly activity calendar.</li>
+  <li>Its own site keeps volunteer, fundraising, job-posting and business-sponsorship doors open. It recurs in the news we watch: the &quot;What&#x27;s Good? Carleton Place Youth Centre offers a place to connect, learn and belong&quot; feature appeared November 23 and again December 13, 2026.</li>
+</ul>
+  <div><a class="plink" href="https://cpyouthcentre.org/" rel="noopener">cpyouthcentre.org ↗</a> <a class="plink" href="https://cpyouthcentre.org/about-us/" rel="noopener">History and mission ↗</a> <a class="plink" href="https://cpyouthcentre.org/programs/youth-centre/" rel="noopener">Youth Centre programs ↗</a> <a class="plink" href="https://lanarkleedstoday.ca/2026/12/13/carleton-place-youth-centre-offers-a-place-to-connect-learn-and-belong-2/" rel="noopener">What&#x27;s Good? feature, December 13 ↗</a></div>
+</article>
+<article class="profile">
+  <div class="ptype">organization, Almonte · Mississippi Mills</div>
+  <h4>The Cooperative Nursery School of Almonte</h4>
+  <p>Parent-run co-operative nursery school in three adjoining classrooms in the lower level of Almonte United Church, 106 Elgin St — play-based early learning where parents help operate the school.</p>
+<ul>
+  <li>Origins in Doris Comba&#x27;s private nursery school founded in 1959; at its present location by 1960. Parents established the co-operative in 1973 and it has been non-profit since, regulated under the Childcare and Early Year Act and in the Canada-wide Early Learning and Child Care Agreement since January 2025.</li>
+  <li>A Parent Executive manages it; each family takes part in fundraising, promotions, play-dough, laundry, cleaning and sanitizing. Morning programs run Monday to Thursday, 9–11:30 am, with a virtual open house on the registration page.</li>
+  <li>Registration for the 2026/2027 school year is open, including a Toddler program for children 18–30 months (acnsregistrar@gmail.com). It was one of the collection sites named in the December 18 wrap-up of the Almonte toy drive that collected 619 gifts.</li>
+</ul>
+  <div><a class="plink" href="https://almontenurseryschool.ca/" rel="noopener">almontenurseryschool.ca ↗</a> <a class="plink" href="https://almontenurseryschool.ca/about-us/" rel="noopener">About the co-op ↗</a> <a class="plink" href="https://almontenurseryschool.ca/registration/" rel="noopener">Registration and virtual open house ↗</a> <a class="plink" href="https://lanarkleedstoday.ca/2026/12/18/almonte-toy-drive-collects-619-gifts-to-support-more-than-90-local-children/" rel="noopener">Toy drive wrap-up, December 18 ↗</a></div>
+</article>
+<article class="profile">
+  <div class="ptype">organization, McDonald&#x27;s Corners · Lanark Highlands</div>
+  <h4>MERA — McDonalds Corners &amp; Elphin Recreation &amp; Arts</h4>
+  <p>Volunteer-run registered charity and not-for-profit corporation at the MERA Schoolhouse, 974 Dalhousie Concession 9A — over 25 years of arts, crafts, music and community events in the Lanark Highlands.</p>
+<ul>
+  <li>Its own site lists pottery, weaving, quilting, visual-arts groups, a Speakers&#x27; series, Recorder Consort, book club, workshops, art camps, monthly exhibits, concerts and community events such as the MERA Christmas Fair and the MERA Cafe.</li>
+  <li>In June 2024 it unveiled the 8 x 12 foot &quot;Mural of Hope&quot; for its 25th anniversary, painted by dozens of volunteers of all ages; the Saturday Café was started with a 2025 Lanark County grant.</li>
+  <li>Upcoming on its calendar: the Twelfth Night Wassail Party (January 2, 2027) and Intro to Rug Hooking with Ellen Fraser (January 23, 2027); Join, Volunteer and Donate are first-class links. It recurs in the Hometown Happenings columns we watch — the December 17 edition lists the MERA Saturday Café, Saturdays 10 am–2 pm.</li>
+</ul>
+  <div><a class="plink" href="https://meraschoolhouse.org/" rel="noopener">meraschoolhouse.org ↗</a> <a class="plink" href="https://meraschoolhouse.org/venue/mera-schoolhouse/" rel="noopener">The MERA Schoolhouse ↗</a> <a class="plink" href="https://meraschoolhouse.org/become-a-mera-member/" rel="noopener">Become a MERA member ↗</a> <a class="plink" href="https://hometownnews.ca/hometown-happenings-dec-17-cookies-rock-and-roll/" rel="noopener">Hometown Happenings, December 17 ↗</a></div>
+</article>
+<article class="profile">
+  <div class="ptype">organization, Almonte</div>
+  <h4>A Meal for All</h4>
+  <p>A grassroots group made up of members from local faith communities, serving a free hot breakfast every Thursday morning at Community Presbyterian Church, 111 Church St, Almonte. No website — its presence is the weekly breakfast, an email address and its place on the region&#x27;s free-meal calendars.</p>
+<ul>
+  <li>Free hot breakfast every Thursday, 8:30–10:30 am, at 111 Church St, Almonte — listed in the August 2026 Hometown Happenings column and again in the December 17, 2026 edition, so it recurs in the columns we watch.</li>
+  <li>The region&#x27;s Free/Low Cost Meals calendar lists the breakfast alongside &quot;A Meal To Go&quot; — pick up a bag of items to create a meal at home, same Thursday hours — and gives hello@amealforall.ca and 613-257-8546.</li>
+  <li>No site of its own: the Thursday breakfast is the whole presence. A reader can simply show up, volunteer, or write to the group.</li>
+</ul>
+  <div><a class="plink" href="https://hometownnews.ca/hometown-happenings-dec-17-cookies-rock-and-roll/" rel="noopener">Hometown Happenings, December 17 ↗</a> <a class="plink" href="https://hometownnews.ca/hometown-happenings-aug-28-30-ribfest-music" rel="noopener">Hometown Happenings, August 28–30 ↗</a> <a class="plink" href="https://www.twpec.ca/media/xl1kpcjo/almonte-carleton-place-lanark-meal-calendar.pdf" rel="noopener">Free/Low Cost Meals calendar ↗</a></div>
+</article>
+<article class="profile">
+  <div class="ptype">organization, Lanark village · Lanark Highlands</div>
+  <h4>Lanark Highlands Food Pantry and Thrift Store</h4>
+  <p>Small rural food pantry serving Lanark Highlands and the surrounding area out of St. Andrew&#x27;s United Church in the village of Lanark, paired with a George Street thrift store. No website — its presence is its premises, posted hours and county/community listings.</p>
+<ul>
+  <li>Lanark County&#x27;s Community Resource Manual lists it under Food as &quot;Provides food baskets to families and individuals in need&quot; — phone 613-259-3285, at 49 George Street, Lanark, ON K0G 1K0. Unlike most agencies in the manual, it has no website link.</li>
+  <li>The pantry at St. Andrew&#x27;s United Church, 115 Clarence Street, is open Tuesdays 1–4 pm, Wednesdays 5–7 pm and Thursdays 10 am–1 pm; the thrift store at 49A George Street runs Tuesday through Saturday, 10 am–3 pm.</li>
+  <li>Its annual Christmas Hamper program has sign-up sheets at both the pantry and the thrift store; St George&#x27;s Clayton&#x27;s free-breakfast proceeds support &quot;the Lanark Highlands Food Pantry for their Christmas Basket programs&quot; (January 2026 Mississippi Messenger).</li>
+</ul>
+  <div><a class="plink" href="https://www.lanarkcounty.ca/wp-content/uploads/2025/11/Lanark-County-Community-Resource-Manual.pdf" rel="noopener">Lanark County Community Resource Manual ↗</a> <a class="plink" href="https://hometownnews.ca/hometown-happenings-dec-10-bluegrass-rocky-horror/" rel="noopener">Hometown Happenings, December 10 ↗</a> <a class="plink" href="https://stjamescarletonplace.ca/wp-content/uploads/2026-January-Mississippi-Messenger.pdf" rel="noopener">Mississippi Messenger, January 2026 ↗</a></div>
+</article>
+<article class="profile">
+  <div class="ptype">organization, Carleton Place</div>
+  <h4>Rethinkery Exchange</h4>
+  <p>A small-group workshop room on Bridge Street — &quot;Do the work in the room&quot; — the Carleton Place space of Rethinkery Inc., a leadership-and-culture practice running full-day in-person workshops and open houses with seats limited and new dates announced by newsletter.</p>
+<ul>
+  <li>Upcoming full-day workshops at the Rethinkery Exchange, 92 Bridge Street: the NaturalStrengths Intensive (January 28, 2027, 9:30 am–4 pm) and The Leadership Gap: Women in Leadership (March 25, 2027, 9 am–4 pm), both booked through Eventbrite.</li>
+  <li>Rethinkery Inc. does personal and professional development for leaders in high-stakes industries — coaching and consulting, 15 workshop formats, fractional leadership and its year-long Boat Rockers mastermind — with a free Hidden Threats Assessment offer.</li>
+  <li>Its own events page is the place new dates appear, alongside an email newsletter for getting them; contact hello@rethinkery.ca.</li>
+</ul>
+  <div><a class="plink" href="https://www.rethinkery.ca/events/" rel="noopener">rethinkery.ca/events ↗</a> <a class="plink" href="https://www.rethinkery.ca/" rel="noopener">rethinkery.ca ↗</a></div>
+</article>
+<article class="profile">
+  <div class="ptype">organization, Carleton Place</div>
+  <h4>The Cheerful Giver</h4>
+  <p>Volunteer-scale thrift shop on the Lansdowne Avenue corner — affordable second-hand shopping whose back room quietly runs a free Community Fridge &amp; Food Pantry for neighbours in need: groceries and pantry items, no questions, for families, retirees and people experiencing homelessness.</p>
+<ul>
+  <li>The Community Fridge &amp; Food Pantry at 2 Lansdowne Avenue is free and open to anyone, Tuesday–Saturday, 10 am–4 pm (613-519-2517) — the thrift shop&#x27;s affordable shopping and donation drop-offs sustain it.</li>
+  <li>No website — its presence is the storefront, its Facebook page, and its listing in the Carleton Place library&#x27;s community resources directory.</li>
+  <li>When a resident asked on the Carleton Place Neighbours and Community group where to donate clothing in town (December 2026), neighbours named The Cheerful Giver first — with several arguing for giving locally over chain thrift stores.</li>
+</ul>
+  <div><a class="plink" href="https://www.facebook.com/cheerful.giver.676049/" rel="noopener">Facebook page ↗</a> <a class="plink" href="https://carletonplacelibrary.ca/community-resources/" rel="noopener">Library community resources listing ↗</a></div>
+</article>
+<article class="profile">
+  <div class="ptype">organization, Lanark County · office in Perth</div>
+  <h4>Lanark County Community Justice</h4>
+  <p>Grassroots restorative-justice charity born in Almonte after the December 1997 main-street fire that killed two people — for over 20 years it has brought the person who caused harm, the people affected and trained community volunteers together in facilitated forums to repair harm and rebuild relationships, alongside youth and adult court diversion.</p>
+<ul>
+  <li>Started by concerned Almonte citizens — youth workers, police officers, business people and parents — after the 1997 fire; incorporated July 7, 2000, with interest groups in Carleton Place, Lanark Highlands, Mississippi Mills, Perth and Smiths Falls, and charitable status since 2003.</li>
+  <li>Programs today run from the Community Service Hub at 1881 Rogers Road, Perth (co-located with YAK Youth Services): community justice forums, youth and adult court diversion, restorative families and parenting, restorative practice training for educators, and Triple P parenting support.</li>
+  <li>December 2026: co-hosted a Beckwith forum with Lanark County Interval House on restorative justice as a possible additional pathway for IPV survivors (~60 attendees — survivors, police, Crown attorneys, mental-health professionals), and has secured funding to develop the work, with a community working group forming.</li>
+</ul>
+  <div><a class="plink" href="https://www.commjustice.org/" rel="noopener">commjustice.org ↗</a> <a class="plink" href="https://lanarkleedstoday.ca/silencebroken" rel="noopener">Silence Broken: The IPV Talks ↗</a></div>
+</article>
+<article class="profile">
+  <div class="ptype">organization, Lanark County · serves Almonte, Carleton Place &amp; Perth</div>
+  <h4>Cornerstone Landing Youth Services</h4>
+  <p>The only agency in Lanark County focused solely on preventing and ending youth homelessness — more than 15 years of Housing First for Youth: immediate stable housing plus wraparound support for young people 16–24, in a county with zero emergency youth shelters and no public transit.</p>
+<ul>
+  <li>Owns its first house since December 2020 — three transitional beds, the county&#x27;s first secondary housing unit (a one-bedroom affordable home) and a Tiny Home detached bachelor unit in the works.</li>
+  <li>2024 impact from its own dashboard: 94 youth reached, 77 housing moves, 11 new jobs secured, 85% housing stability after 12 months — and every $1 invested saves the community an estimated $2.17 in emergency costs.</li>
+  <li>Hosts the county&#x27;s Coldest Night of the Year fundraising walk, February 27, 2027 — registration is open, with 7 teams already signed up.</li>
+</ul>
+  <div><a class="plink" href="https://cornerstonelanding.com/" rel="noopener">cornerstonelanding.com ↗</a> <a class="plink" href="https://cnoy.org/location/lanarkcounty" rel="noopener">Coldest Night of the Year — Lanark County ↗</a></div>
+</article>
+<article class="profile">
+  <div class="ptype">organization, Carleton Place · Perth</div>
+  <h4>The Cannabis Shop</h4>
+  <p>Locally rooted, AGCO-licensed recreational cannabis retailer — its Carleton Place store at 2b 545 McNeely Avenue, opened in 2021, with a second store at 95 Dufferin Street, Perth — stocking only Cannabis Act-authorized product, from dried flower and pre-rolls to edibles, oils and vapes, with a staff its reviewers call fast, friendly and knowledgeable.</p>
+<ul>
+  <li>Fully licensed and printed on its own site: store authorizations CRSA1239100 (Carleton Place) and CRSA1239099 (Perth), operated by 13569838 Canada Inc. o/a The Cannabis Shop (CROL1233257).</li>
+  <li>Reviewers single out the service — &#x27;Service was fast and friendly. Associate was helpful and knowledgeable when answering my questions&#x27; (verified shopper, Leafly) — and Weedmaps shoppers rate the store 5 stars.</li>
+  <li>Its own site sets the environment: a &#x27;High there!&#x27; welcome, staff &#x27;here to answer your questions and help you find just what you&#x27;re looking for,&#x27; and a promised friendly environment with knowledgeable staff; online ordering serves the Perth store.</li>
+</ul>
+  <div><a class="plink" href="https://cannabis-shop.ca/" rel="noopener">cannabis-shop.ca ↗</a></div>
+</article>
+<article class="profile">
+  <div class="ptype">organization, Ashton</div>
+  <h4>Ashton Brewing Company</h4>
+  <p>Craft brewery and English-style brew pub on the banks of the Jock River at 113 Old Mill Road, Ashton — its own ales on tap alongside traditional pub fare, open daily from 11 am, with beer to go through the ABC Beer Shop online.</p>
+<ul>
+  <li>Born against the banks of the Jock River with renowned brewmaster Lorne Hart; 2011 saw the birth of its flagship Amber Ale.</li>
+  <li>One of only a few breweries in North America still practising open fermentation — it is generations into its original Ringwood house yeast, and as of 2023 had brewed more than 3,000 batches.</li>
+  <li>The family has owned and operated over 20 pubs, including Patty&#x27;s Pub and Quinn&#x27;s Ale House in Ottawa; it acquired the Old Mill in Ashton, which it calls &#x27;undoubtedly one of Canada&#x27;s most authentic English pubs.&#x27;</li>
+</ul>
+  <div><a class="plink" href="https://www.ashtonbrewingcompany.com/" rel="noopener">ashtonbrewingcompany.com ↗</a></div>
+</article>
+<article class="profile">
+  <div class="ptype">organization, Carleton Place</div>
+  <h4>Stalwart Brewing Co.</h4>
+  <p>Carleton Place&#x27;s craft brewery and taproom at 10 High Street — small-batch beers from timeless classics to innovative brews, hand pies and charcuterie boards, free pool all day every day, and a rolling events calendar, open seven days a week.</p>
+<ul>
+  <li>Opened in December 2015 by friends who had been brewing their own beer on the side while working at Ottawa&#x27;s Wellington Gastropub — now a full production brewery in the heart of town.</li>
+  <li>Its flagship Dr. Feelgood IPA was renamed Snake Oil IPA for LCBO shelves after a label dispute — the CBC story is linked from the brewery&#x27;s own site.</li>
+  <li>Taproom programming runs year-round: quiz nights, Thursday all-you-can-eat Taco Nights (with beef braised in its Thriller Chocolate Double Porter) and Pints Against Humanity, its twisted take on Cards Against Humanity.</li>
+</ul>
+  <div><a class="plink" href="https://www.stalwartbrewing.ca/" rel="noopener">stalwartbrewing.ca ↗</a></div>
+</article>
+<article class="profile">
+  <div class="ptype">organization, Almonte · Mississippi Mills</div>
+  <h4>Learning Again in Almonte</h4>
+  <p>Completely volunteer-run lifelong-learning non-profit — an amalgamation of Learning In Almonte and Almonte Lectures — bringing multi-week courses and public lectures to Almonte, pay-what-you-can, with registration through its own ticketing site.</p>
+<ul>
+  <li>Roots go to 2008, when Carleton University professor Don Wiles launched &#x27;Learning in Almonte&#x27;; after the Covid shutdown, a group of volunteers relaunched the tradition as Learning Again in Almonte.</li>
+  <li>Any money left at year&#x27;s end is donated to local charities — &#x27;particularly our treasured public library.&#x27;</li>
+  <li>Winter/Spring 2027 season announced: courses &#x27;Eating Locally, All Year Long&#x27;, &#x27;Talking Across Differences&#x27; (Dr. Deborah Connors, March) and &#x27;One Mississippi&#x27;, a April celebration of the Mississippi River; lectures at the Almonte library branch (155 High St) include Dr. Val Steeves on &#x27;Beyond the Algorithms: Revealing the True Cost of AI&#x27;.</li>
+</ul>
+  <div><a class="plink" href="https://www.learningagainalmonte.ca/" rel="noopener">learningagainalmonte.ca ↗</a> <a class="plink" href="https://learningagainalmonte.ticketsplease.ca/" rel="noopener">learningagainalmonte.ticketsplease.ca ↗</a></div>
+</article>
+<article class="profile">
+  <div class="ptype">organization, Carleton Place</div>
+  <h4>Downtown Carleton Place BIA</h4>
+  <p>The association of the historic downtown&#x27;s businesses — founded in 1992 by a group of like-minded business owners — working on street beautification, safety, marketing and economic development along Bridge Street and the riverside core, at 136 Bridge Street.</p>
+<ul>
+  <li>Organizes the town&#x27;s marquee downtown events, including Summerfest, Pumpkinfest and the annual Holiday BUStle.</li>
+  <li>The 2026 Holiday BUStle runs Sunday, December 6, 12–5 pm: park once at municipal lots and ride two free mini-coaches through the downtown, with gift-with-purchase offers supporting the Lanark County Food Bank (the first 50 donations matched with a $10 downtown gift card).</li>
+  <li>Its mandate spans street beautification, cleanliness and décor, safety and security, brand building and marketing, and supporting economic development — sustained, self-reliant funding raised and spent within the BIA area.</li>
+</ul>
+  <div><a class="plink" href="https://downtowncarletonplace.com/" rel="noopener">downtowncarletonplace.com ↗</a></div>
+</article>
+<article class="profile">
+  <div class="ptype">organization, Lanark County · Carleton Place</div>
+  <h4>Lanark County Food Bank – The Hunger Stop</h4>
+  <p>Lanark County&#x27;s food bank — non-denominational, non-political, and needs-based, providing food to everyone who asks — operating from its &#x27;forever home&#x27; at 115 Industrial Avenue in Carleton Place since October 2026. &#x27;Communities without Hunger&#x27; is its working motto: it runs client delivery service, food-bank gardens and drop-off programs county-wide.</p>
+<ul>
+  <li>Started operation in October 1988, begun by concerned Carleton Place residents during the recession of the 1980s — first from a volunteer&#x27;s living room, then storefronts on Bridge and Allan Streets, 84 Mill Street (2020) and now 115 Industrial Avenue.</li>
+  <li>Sustained solely by private donations and receiving no government support — run by a volunteer board, a full-time and a part-time paid manager, and roughly 190 volunteers.</li>
+  <li>Charity registration 892308768RR0001; client service hours five days a week plus Monday/Wednesday drop-off windows, and home delivery for clients who can&#x27;t shop or travel.</li>
+</ul>
+  <div><a class="plink" href="https://lanarkcountyfoodbank.ca/" rel="noopener">lanarkcountyfoodbank.ca ↗</a></div>
+</article>
+<article class="profile">
+  <div class="ptype">organization, Carleton Place</div>
+  <h4>Mississippi Mudds</h4>
+  <p>Carleton Place&#x27;s volunteer community theatre company — music, drama and dance on stage in the historic Carleton Place Town Hall since 1973. Over 53 years the Mudds have presented more than 130 performances, from musical revues and family-friendly musicals to Broadway showcases and murder mysteries.</p>
+<ul>
+  <li>Founded in 1973; the company&#x27;s own count is over 130 performances across 53 years — musical revues, family-friendly musicals, Broadway showcases, murder mysteries and community performances.</li>
+  <li>Its stage is set within the historic Carleton Place Town Hall, which it calls a venue for experiencing &#x27;the magic of live theatre.&#x27;</li>
+  <li>Still active in 2026: auditions with online registration are open now, and current-show tickets sell through its box office, mudds.ticketsplease.ca.</li>
+</ul>
+  <div><a class="plink" href="https://www.mississippimudds.ca/" rel="noopener">mississippimudds.ca ↗</a> <a class="plink" href="https://mudds.ticketsplease.ca/" rel="noopener">mudds.ticketsplease.ca ↗</a></div>
+</article>
+<article class="profile">
+  <div class="ptype">organization, Carleton Place</div>
+  <h4>Carleton Place Canoe Club</h4>
+  <p>Canada&#x27;s oldest continuously operating canoe club, founded in 1893 as the Ottawa Valley Canoe Association and reorganized under its present name in 1900. On the shores of the Mississippi River at Riverside Park, it has taught and raced paddlers of the district for over 130 years.</p>
+<ul>
+  <li>A charter member (1900) of the Canadian Canoe Association and the oldest club still in it; its first regatta ran at Lake Park in 1893.</li>
+  <li>Opened its membership to women in 1903 — among the first clubs anywhere to do so — and early ladies&#x27; war canoe championships were raced here.</li>
+  <li>A working origin of the town&#x27;s paddling culture: sprint, high-performance, dragon boat and Paddle-ALL programs have produced numerous Canadian champions.</li>
+</ul>
+  <div><a class="plink" href="https://www.cpcanoeclub.com/" rel="noopener">cpcanoeclub.com ↗</a></div>
+</article>
+<article class="profile">
+  <div class="ptype">organization, Ashton · Carleton Place</div>
+  <h4>Thomas Cavanagh Construction Limited</h4>
+  <p>Eastern Ontario contractor and aggregates producer — construction, asphalt, concrete, land development and homebuilding — founded in 1953 by Thomas Cavanagh with a single dump truck. More than 1,200 employees across three divisions.</p>
+<ul>
+  <li>Head office on Highway 7 in Ashton since 1984; a concrete plant (Cavanagh Concrete) operates at 205 Industrial Avenue in Carleton Place.</li>
+  <li>Rebuilt the historic mill in Almonte as the Enerdu hydroelectric facility, completed 2018.</li>
+  <li>Founder&#x27;s $1,000,000 gift to the Carleton Place &amp; District Memorial Hospital named its emergency wing; the Thomas Cavanagh Foundation continues the giving.</li>
+</ul>
+  <div><a class="plink" href="https://thomascavanagh.ca/" rel="noopener">thomascavanagh.ca ↗</a></div>
+</article></div>
+</div>
+  <footer>Made by Metaviews in Carleton Place · <a href="about.html">About</a></footer>
+</div>
+<script>(function () {
+  var root = document.documentElement;
+  var btn = document.getElementById("theme-toggle");
+  var label = btn.querySelector(".theme-label");
+  var meta = document.querySelector('meta[name="theme-color"]');
+  function sync(theme) {
+    var light = theme === "light";
+    label.textContent = light ? "Dark mode" : "Light mode";
+    btn.setAttribute("aria-label", light ? "Switch to dark theme" : "Switch to light theme");
+    if (meta) meta.setAttribute("content", light ? "#fdfcf9" : "#171613");
+  }
+  sync(root.getAttribute("data-theme") === "light" ? "light" : "dark");
+  btn.addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+    if (next === "light") root.setAttribute("data-theme", "light");
+    else root.removeAttribute("data-theme");
+    try { localStorage.setItem("72915-theme", next); } catch (e) {}
+    sync(next);
+  });
+})();</script>
+</body>
+</html>
