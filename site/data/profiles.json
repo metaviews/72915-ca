@@ -1,6 +1,25 @@
 {
-  "updated": "2026-12-24",
+  "updated": "2026-12-26",
   "profiles": [
+    {
+      "name": "Mississippi Madawaska Land Trust",
+      "type": "organization",
+      "place": "Carleton Place · office at 10970 Hwy 7; reserves across the district",
+      "blurb": "A local land trust protecting private land in the Mississippi and Madawaska watersheds — more than 4,300 acres across 18 properties — with seven reserves open to the public free of charge for hiking and snowshoeing.",
+      "facts": [
+        "Its mission is \"To legally protect and steward private lands which have ecological, biodiverse, aesthetic and cultural value, while at the same time fostering engagement with wilderness.\" Registered charity 87859 1007 RR0001, 613-253-2722; the office at 10970 Hwy 7, Carleton Place sits inside the Mississippi Valley Conservation Authority building.",
+        "\"Access is free at all locations\"; trails on seven properties are maintained with volunteer help and group visits are by arrangement. Poole Family Nature Sanctuary at 318 Concession 11, Carleton Place has a 2 km interpretive trail. The volunteer page currently seeks Seed Collectors for the Black Ash Community Action Network, plus event helpers, board members and office support.",
+        "In 2026 it protected another 293 acres at Clyde Lake and Mikinaak, opened Chatson Woods and Aird Creek MapleCross to year-round public access and ran 13 community events; its \"Give Nature A Gift\" appeal asks for $50,000 by December 31. Its first Christmas Bird Count runs December 27, 8:30 am–12:30 pm at Keddy Nature Sanctuary and Salamander Forest, part of the 76th annual Carleton Place count. Flagged by the Dec 18 corpus thread on the 4,300-acre year and recurring watcher items through December."
+      ],
+      "links": [
+        {"label": "mmlt.ca", "url": "https://www.mmlt.ca/"},
+        {"label": "Nature trails and access", "url": "https://www.mmlt.ca/nature-trails"},
+        {"label": "Become a volunteer", "url": "https://www.mmlt.ca/become-a-volunteer"},
+        {"label": "Christmas Bird Count, December 27", "url": "https://www.mmlt.ca/event/christmas-bird-count-2026/"},
+        {"label": "Year-end appeal (Hometown News)", "url": "https://hometownnews.ca/mississippi-madawaska-land-trust-year-end-goal/"},
+        {"label": "\"What's good? Giving nature a gift\" (Lake 88.1)", "url": "https://lanarkleedstoday.ca/2026/12/02/whats-good-11/"}
+      ]
+    },
     {
       "name": "The Hub Almonte (Almonte Community Co-ordinators)",
       "type": "organization",
