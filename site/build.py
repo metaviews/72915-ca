@@ -382,9 +382,11 @@ def brief_html() -> str:
     if not paras:
         return ""
     body = "\n".join(f"  <p>{md_inline(str(p))}</p>" for p in paras[:1])
-    by = html.escape(str(brief.get("updated_by", "Metaviews")))
     stamp = html.escape(str(brief.get("generated_at", "")))
-    when = (f'\n  <p class="bwhen">Last updated by {by} on {stamp} Eastern</p>'
+    # Freshness only, no attribution: regular regeneration is automatic, and
+    # public copy states what something is, never how it was chosen or by whom
+    # (initiator 2026-12-19, "no hands in public copy").
+    when = (f'\n  <p class="bwhen">Updated {stamp} Eastern</p>'
             if stamp else "")
     return f'<div class="brief">\n{body}{when}\n</div>'
 
