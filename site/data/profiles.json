@@ -1,6 +1,23 @@
 {
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "profiles": [
+    {
+      "name": "Handy Conversations",
+      "type": "organization",
+      "place": "Carleton Place",
+      "blurb": "A small ASL school in Carleton Place teaching prenatal signing, signing with babies and young children, and Introduction to ASL / General Interest courses. Its stated goal is to support people experiencing hearing loss, struggling with verbal communication, or who are neurodivergent.",
+      "facts": [
+        "Its own site runs a live \"Current Course & Workshop Schedule\" with solo and group booking calendars (all fees include HST) and says \"spaces are limited for each session, so early registration is recommended.\" Introduction to ASL is a one-day, 3-hour workshop for adults with no prior ASL knowledge; all courses can be customized for families, educators, healthcare providers and teams within companies or organizations.",
+        "Instructor Laurie Graham is a Hard of Hearing, CHS SN (Canadian Hearing Services, Signing Naturally) certified ASL Instructor with over three decades in communication, accessibility advocacy and inclusion, including work as an Educational Interpreter, Intervenor for DeafBlind individuals and private training consultant.",
+        "Flagged by corpus thread 2026-12-25-asl-teacher-class-mississippi-mills.md: Danni Wood's Dec 25 request for an ASL teacher or class grew from 15 to 40 comments, with independent commenters repeatedly naming Laurie Graham and Handy Conversations. The Carleton Place & District Chamber lists the school in Carleton Place (613-298-4263) and ran a member spotlight on July 8, 2026 — used only to verify, not to discover."
+      ],
+      "links": [
+        {"label": "handyconversations.com", "url": "https://www.handyconversations.com/"},
+        {"label": "Meet the instructor", "url": "https://www.handyconversations.com/meet-the-instructor"},
+        {"label": "Introduction to ASL booking", "url": "https://www.handyconversations.com/booking-calendar/introduction-to-asl-solo"},
+        {"label": "Chamber member directory", "url": "https://cpchamber.chambermemberpro.com/"}
+      ]
+    },
     {
       "name": "Mississippi Madawaska Land Trust",
       "type": "organization",
