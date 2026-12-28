@@ -1,6 +1,40 @@
 {
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "profiles": [
+    {
+      "name": "St. James Breakfast Table",
+      "type": "community meal program",
+      "place": "Carleton Place · 225 Edmund St",
+      "blurb": "A free hot breakfast every Wednesday morning in the parish hall of St. James Anglican Church, open to anyone. Its own invitation: \"Join us each Wednesday between 8:00 and 10:00 a.m. Hot breakfast served: eggs, toast, muffins, etc. Hope to see you there!\"",
+      "facts": [
+        "The church's About page says \"We want to be known in Carleton Place as the church that cares\" and \"St James' Breakfast Table provides a meal every week on Wednesday mornings.\" The town's Community Safety and Well-being listing gives \"Free breakfast every Wednesday, 8:30-10:30 am\" and notes St. Jimmy's Table's free Friday dinner and fellowship for families; the Dec 24 Hometown Happenings column says 8 to 10 a.m. at 225 Edmund St. Contact 613-257-3178, office@stjamescarletonplace.ca.",
+        "The January 2026 Mississippi Messenger, the parish's own newsletter, runs a \"FREE HOT BREAKFAST, Wednesdays, 225 Edmund St, 8 to 10 am, All Welcome!\" notice alongside a dated \"St Jimmy's Table\" (Friday, January 23, 5:30 p.m., \"New Year, New Possibilities, Bring a Friend\") with \"All events are FREE!\"",
+        "Named in editions of the region's Free/Low Cost Meals calendar — the same calendars behind the A Meal for All and Carleton Place Community Lunch entries. A 2023 diocesan Perspective piece (confirmation only) traces the origin: three friends who met for breakfast learned from Centre 105's program in Cornwall and built a volunteer-run breakfast in the church kitchen; local businesses donate food, and funds are often donated back to the Lanark County Food Bank and the Christmas Basket program. Flagged by the Wednesday-breakfast line recurring in watcher items 350, 501 and 610 (Dec 10, 17, 24 columns)."
+      ],
+      "links": [
+        {"label": "St James Breakfast Table", "url": "https://stjamescarletonplace.ca/2022/st-james-breakfast-table-2/"},
+        {"label": "About the church", "url": "https://stjamescarletonplace.ca/about-us/"},
+        {"label": "Town social-services listing", "url": "https://carletonplace.ca/live/community-safety-and-well-being"},
+        {"label": "January 2026 Mississippi Messenger", "url": "https://stjamescarletonplace.ca/wp-content/uploads/2026-January-Mississippi-Messenger.pdf"},
+        {"label": "Free/Low Cost Meals calendar", "url": "https://www.foodcorelgl.ca/_resources/calendars/Food_Calendar_Almonte_Carleton_Place_Lanark_Highlands.pdf"},
+        {"label": "Hometown Happenings, December 24", "url": "https://hometownnews.ca/hometown-happenings-dec-24-christmas-dinners/"}
+      ]
+    },
+    {
+      "name": "St. George's Clayton Community Breakfast",
+      "type": "community breakfast program",
+      "place": "Clayton · 2786 County Road",
+      "blurb": "A free community breakfast on the second Saturday of each month (except July and August) in the church hall at St. George's Anglican Church, Clayton — eggs, sausages, pancakes with local maple syrup, hash browns, toast, juice, tea and coffee from 9–11, with donations accepted but never expected or required.",
+      "facts": [
+        "The January 2026 Mississippi Messenger: \"For a few years now the people of St George's Anglican Church in Clayton have been hosting a free community breakfast on the second Saturday of each month, with the exception of July and August.\" Guests grew from an average of 25 to 40–55; \"A lot of visiting takes place!\"",
+        "\"This venture was never meant to be a church fundraiser, but rather part of our mandate for local community outreach.\" The breakfasts became self-sufficient and turned a profit; at year end the congregation had $3,000 to divide among six schools' student food programs, the Mississippi Mills Youth Centre, the Almonte Lions Club and Lanark Highlands Food Pantry Christmas Basket programs, Cornerstone Landing, Home Hospice North Lanark, Interval House, and Cyndi Porter in Clayton who arranges Christmas meals and gifts for local families.",
+        "The Dec 10 Hometown Happenings column gives a dated instance: Saturday, Dec 12, 8:30–10:30 a.m., 2786 County Road, Clayton, \"Free-will donations.\" Flagged by watcher item 350 plus corpus thread 2026-12-19-st-georges-clayton-christmas-eve.md; the same parish newsletter already anchors the approved Lanark Highlands Food Pantry entry."
+      ],
+      "links": [
+        {"label": "January 2026 Mississippi Messenger", "url": "https://stjamescarletonplace.ca/wp-content/uploads/2026-January-Mississippi-Messenger.pdf"},
+        {"label": "Hometown Happenings, December 10", "url": "https://hometownnews.ca/hometown-happenings-dec-10-bluegrass-rocky-horror/"}
+      ]
+    },
     {
       "name": "Handy Conversations",
       "type": "organization",
