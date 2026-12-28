@@ -218,6 +218,37 @@ nav a:hover { text-decoration: underline; }
 .directory .profile h4 { font-size: 1.3rem; }
 .directory .profile p { font-size: 0.95rem; }
 .directory .profile ul { font-size: 0.85rem; }
+/* /who/: expandable entries and a letter jump (2026-12-28) */
+.dirindex {
+  margin: 0.9rem 0 1.2rem;
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+}
+.dirindex a { color: var(--accent); text-decoration: none; margin-right: 0.55rem; }
+.dirindex a:hover { text-decoration: underline; }
+.dletter {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.78rem; color: var(--faint);
+  margin: 1.5rem 0 0.2rem; padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--hairline);
+}
+.profile { scroll-margin-top: 1rem; }
+.profile summary { list-style: none; cursor: pointer; }
+.profile summary::-webkit-details-marker { display: none; }
+.profile summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.profile .pbody { padding-top: 0.3rem; }
+.profile .pfold {
+  display: inline-block; margin-top: 0.45rem;
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.72rem; color: var(--accent);
+}
+.profile .pless { display: none; }
+.profile[open] .pmore { display: none; }
+.profile[open] .pless { display: inline; }
+.profile.teaser .more { font-size: 0.72rem; }
+@media (max-width: 760px) {
+  .directory .profile h4 { font-size: 1.12rem; }
+}
 .more {
   display: inline-block; margin: 0.5rem 0 0;
   font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
@@ -332,6 +363,23 @@ THEME_INIT = """(function () {
       if (m) m.setAttribute("content", "#fdfcf9");
     }
   } catch (e) {}
+})();"""
+
+# A front-page "Read more" link lands on /who/#<slug>. Open that entry on
+# arrival so the click actually reveals the full record (2026-12-28).
+DIRECTORY_JS = """(function () {
+  function openTarget() {
+    var id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { return; }
+    if (!id) return;
+    var el = document.getElementById(id);
+    if (el && el.tagName === "DETAILS") {
+      el.open = true;
+      el.scrollIntoView();
+    }
+  }
+  openTarget();
+  window.addEventListener("hashchange", openTarget);
 })();"""
 
 # Runs at the end of <body> once the button exists. Label names the theme
@@ -476,6 +524,7 @@ def page(title_aria: str, body: str, updated: str = "", base: str = "",
   {body}
   <footer>Made by Metaviews in Carleton Place · <a href="{base}about.html">About</a></footer>
 </div>
+<script>{DIRECTORY_JS}</script>
 <script>{THEME_TOGGLE}</script>
 </body>
 </html>
@@ -484,6 +533,7 @@ def page(title_aria: str, body: str, updated: str = "", base: str = "",
 
 LEAD_MIN = 60.0        # lead display tier — on the recency-weighted rank
 STANDARD_MIN = 20.0    # standard feed tier; below this -> compact "Also noted"
+HOME_PROFILES = 8      # short directory teasers on the front page; /who/ has all
 # Ranks arrive from the exporter (score * exp(-age/24h)); they degrade as
 # items age, so typography follows newness: a stale high-score item slides
 # out of lead instead of squatting there (initiator direction 2026-11-25:
@@ -517,7 +567,65 @@ def wom_thread(t: dict) -> str:
 </article>"""
 
 
-def profile_card(p: dict) -> str:
+ABBREVIATIONS = ("St.", "Mr.", "Mrs.", "Ms.", "Dr.", "a.m.", "p.m.",
+                 "Inc.", "Ltd.", "Co.", "No.")
+
+
+def first_sentence(text: str) -> str:
+    """First real sentence; don't break on 'St. James' or 'a.m. Hot'."""
+    for match in re.finditer(r"[.!?](?=\s|$)", text):
+        prefix = text[:match.end()]
+        if any(prefix.endswith(abbr) for abbr in ABBREVIATIONS):
+            continue
+        rest = text[match.end():].lstrip()
+        if not rest or rest[0].isupper() or rest[0] in "\"“'":
+            return prefix.strip()
+    return text.strip()
+
+
+def profile_summary(p: dict, limit: int = 165) -> str:
+    """A short, honest summary of a profile, clipped on a word edge."""
+    text = first_sentence((p.get("blurb") or "").strip())
+    if len(text) > limit:
+        cut = text[:limit].rsplit(" ", 1)[0].rstrip(",;:")
+        # don't leave a dangling fragment after a dash or comma ("— eggs…")
+        for sep in (" — ", ", "):
+            pos = cut.rfind(sep)
+            if pos > limit - 45:
+                cut = cut[:pos].rstrip(",;:")
+                break
+        text = cut + "…"
+    return text
+
+
+def profile_slug(name: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-") or "entry"
+
+
+def profile_card(p: dict, mode: str = "full") -> str:
+    """A directory entry. 'teaser' is the short front-page form with a link
+    to the full entry; 'full' is the expandable /who/ form."""
+    name = p["name"]
+    slug = profile_slug(name)
+    meta = f"{p.get('type', '')}, {p.get('place', '')}"
+    summary = profile_summary(p)
+    if mode == "teaser":
+        return f"""<article class="profile teaser">
+  <div class="ptype">{html.escape(meta)}</div>
+  <h4>{html.escape(name)}</h4>
+  <p>{html.escape(summary)}</p>
+  <a class="more" href="who/#{slug}">Read more →</a>
+</article>"""
+
+    blurb = (p.get("blurb") or "").strip()
+    # the summary is already visible in <summary>; the body shows only the
+    # remaining sentences (or the whole blurb when the summary was clipped)
+    first = first_sentence(blurb)
+    if summary.endswith("…"):
+        rest = blurb
+    else:
+        rest = blurb[len(first):].strip() if blurb.startswith(first) else blurb
+    blurb_html = f'\n  <p class="pfull">{html.escape(rest)}</p>' if rest else ""
     facts = ""
     if p.get("facts"):
         lis = "\n".join(f"  <li>{html.escape(f)}</li>" for f in p["facts"])
@@ -526,11 +634,15 @@ def profile_card(p: dict) -> str:
         f'<a class="plink" href="{html.escape(l["url"])}" rel="noopener">{html.escape(l["label"])} ↗</a>'
         for l in p.get("links", []))
     links_html = f"\n  <div>{links}</div>" if links else ""
-    return f"""<article class="profile">
-  <div class="ptype">{html.escape(p.get('type', ''))}, {html.escape(p.get('place', ''))}</div>
-  <h4>{html.escape(p['name'])}</h4>
-  <p>{html.escape(p.get('blurb', ''))}</p>{facts}{links_html}
-</article>"""
+    return f"""<details class="profile" id="{slug}">
+  <summary>
+    <div class="ptype">{html.escape(meta)}</div>
+    <h4>{html.escape(name)}</h4>
+    <p>{html.escape(summary)}</p>
+    <span class="pfold"><span class="pmore">Read more +</span><span class="pless">Show less −</span></span>
+  </summary>
+  <div class="pbody">{blurb_html}{facts}{links_html}</div>
+</details>"""
 
 
 def event_card(e: dict) -> str:
@@ -643,20 +755,22 @@ def main() -> None:
     # --- district feed (secondary column): news aggregation ---
     # (rows built above)
 
-    # --- directory (right column): curated profiles ---
+    # --- directory (right column): short summaries, link to the full /who/ ---
     dir_path = HERE / "data" / "profiles.json"
     dir_body = colhead(
         "Who's who",
         "The people, businesses and groups that make the district tick.")
     n_dir = 0
+    profiles_all = []
     if dir_path.exists():
-        profiles = json.loads(dir_path.read_text())
-        n_dir = len(profiles.get("profiles", []))
+        profiles_all = json.loads(dir_path.read_text()).get("profiles", [])
+        n_dir = len(profiles_all)
         if n_dir:
             dir_body += (f'\n<a class="more" href="who/">'
                          f'See all {n_dir} profiles →</a>')
+            dir_body += '\n<p class="colid">Latest additions</p>'
             dir_body += "\n" + "\n".join(
-                profile_card(p) for p in profiles["profiles"])
+                profile_card(p, "teaser") for p in profiles_all[:HOME_PROFILES])
         else:
             dir_body += '\n<p class="quiet">Still gathering names.</p>'
     else:
@@ -723,11 +837,24 @@ def main() -> None:
         "The people, businesses and groups that make the district tick — "
         "the full directory.")
     if n_dir:
-        who_body += (f'\n<p class="colid">{n_dir} profiles, added as we '
-                     f'find them</p>')
-        who_body += "\n" + "\n".join(
-            profile_card(p)
-            for p in json.loads(dir_path.read_text())["profiles"])
+        who_body += (f'\n<p class="colid">{n_dir} profiles, A to Z</p>')
+        ordered = sorted(profiles_all, key=lambda p: p["name"].lower())
+        letters = []
+        for p in ordered:
+            letter = p["name"][0].upper()
+            if letter not in letters:
+                letters.append(letter)
+        who_body += ('\n<nav class="dirindex" aria-label="Jump to a letter">'
+                     + " ".join(f'<a href="#letter-{L}">{L}</a>' for L in letters)
+                     + '</nav>')
+        current = None
+        for p in ordered:
+            letter = p["name"][0].upper()
+            if letter != current:
+                who_body += (f'\n<div class="dletter" id="letter-{letter}">'
+                             f'{letter}</div>')
+                current = letter
+            who_body += "\n" + profile_card(p)
     else:
         who_body += '\n<p class="quiet">Still gathering names.</p>'
     (who_dir / "index.html").write_text(
