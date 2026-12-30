@@ -562,7 +562,8 @@ def colhead(title: str, intro: str = "") -> str:
 
 
 def wom_thread(t: dict) -> str:
-    place = ", ".join(p for p in (t.get("group"), t.get("town")) if p)
+    place = ", ".join(p for p in (t.get("group"), t.get("organization"),
+                                  t.get("town")) if p)
     meta = ", ".join(
         f"{t[k]} {k}" for k in ("comments", "reactions") if t.get(k))
     meta_html = (f'\n  <p class="tmeta">{html.escape(meta)}</p>'
