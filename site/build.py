@@ -142,6 +142,10 @@ nav a:hover { text-decoration: underline; }
 .colid { font-size: 0.8rem; color: var(--faint); margin: 0 0 0.4rem; }
 .colid a { color: var(--accent); text-decoration: none; }
 .colid a:hover { text-decoration: underline; }
+.colnote {
+  font: 400 0.98rem/1.5 "Charter", "Bitstream Charter", Georgia, serif;
+  color: var(--muted); margin: 0 0 0.9rem;
+}
 .item { padding: 1.15rem 0; border-bottom: 1px solid var(--hairline); }
 .item:last-child { border-bottom: 0; }
 .item.lead { padding: 1.5rem 0; }
@@ -181,6 +185,9 @@ nav a:hover { text-decoration: underline; }
 .thread h4 a { color: var(--ink); text-decoration: none; }
 .thread h4 a:hover { color: var(--accent); text-decoration: underline; }
 .thread .tgroup { font-size: 0.85rem; color: var(--muted); margin: 0; }
+.thread .tnote {
+  font-size: 0.92rem; line-height: 1.45; color: var(--muted); margin: 0 0 0.3rem;
+}
 .thread .tmeta {
   font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
   font-size: 0.68rem; color: var(--faint); margin: 0.3rem 0 0;
@@ -560,9 +567,15 @@ def wom_thread(t: dict) -> str:
         f"{t[k]} {k}" for k in ("comments", "reactions") if t.get(k))
     meta_html = (f'\n  <p class="tmeta">{html.escape(meta)}</p>'
                  if meta else "")
+    # The corpus's raw topic label is evidence, not the published line:
+    # wom.json carries an editorial headline and an optional grounded note.
+    headline = t.get("headline") or t.get("topic", "")
+    note = t.get("note") or ""
+    note_html = (f'\n  <p class="tnote">{html.escape(note)}</p>'
+                 if note else "")
     return f"""<article class="thread">
   <div class="twhen">{html.escape(t.get('date', ''))}</div>
-  <h4><a href="{html.escape(t['link'])}" rel="noopener">{html.escape(t['topic'])}</a></h4>
+  <h4><a href="{html.escape(t['link'])}" rel="noopener">{html.escape(headline)}</a></h4>{note_html}
   <p class="tgroup">{html.escape(place)}</p>{meta_html}
 </article>"""
 
@@ -745,6 +758,10 @@ def main() -> None:
     if wom_path.exists():
         wom = json.loads(wom_path.read_text())
         wom_body += (f'\n<p class="colid">as of {html.escape(wom["generated_at"])}</p>')
+        # One sentence worked out of the current threads themselves.
+        reading = (wom.get("reading") or "").strip()
+        if reading:
+            wom_body += f'\n<p class="colnote">{html.escape(reading)}</p>'
         if wom.get("items"):
             wom_body += "\n" + "\n".join(wom_thread(t) for t in wom["items"])
         else:
