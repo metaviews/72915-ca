@@ -1,6 +1,25 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2026-12-31",
   "profiles": [
+    {
+      "name": "Riversong Players",
+      "type": "community theatre company",
+      "place": "Almonte · Mississippi Mills",
+      "blurb": "A grassroots, intergenerational theatre company grounded in creativity, spirit and healing — licensed musicals at the Almonte Old Town Hall, immersive Ghost Walks through town, a youth summer intensive and a chorus. Founded by Beth Anne Robertson.",
+      "facts": [
+        "Its About page: \"Riversong Players is a grassroots, intergenerational theatre company grounded in creativity, spirit, and healing. We offer a safe and vibrant space for self-expression — through voice, movement, ritual, and collaboration.\" Founded by Beth Anne Robertson, a Drama Therapist, Holistic Psychotherapist and Multidisciplinary Healer; its values are \"Voice as medicine / Creativity as connection / Art as a path to transformation\", with the damselfly as guiding symbol and a four-person teaching team.",
+        "The events page is a full working season at real premises: Godspell (Jun 5–7), The Lightning Thief (Sep 18–20) and Finding Neverland (Dec 18–20) at Almonte Old Town Hall; The Ghost Walk of Almonte (Oct 16–30); Puffs auditions with April 15–18, 2027 performances at the Mississippi Valley Textile Museum; a Youth Summer Intensive that culminates in a licensed production; and Almonte Celtfest.",
+        "A live participation hook on the homepage: \"Auditions for LIZZIE are being held January 16th!!! We need 4 Women, 18+!!!! We are also looking for musicians (guitar, bass, cello & drums)!\" alongside \"Join Our Company\" and \"Adopt A Song!\". Its \"Audition/Magic Maker Form\" and info@riversongplayers.com are the open doors. Flagged by corpus thread 2026-12-30-riversong-players-lizzie-june-2027-almonte-old-town-hall.md — a single 0-comment, 0-reaction image-text post announcing Lizzie, June 10–13, 2027 at the Old Town Hall."
+      ],
+      "links": [
+        {"label": "riversongplayers.com", "url": "https://www.riversongplayers.com/"},
+        {"label": "About", "url": "https://www.riversongplayers.com/about"},
+        {"label": "Events and season", "url": "https://www.riversongplayers.com/events"},
+        {"label": "Audition / Magic Maker Form", "url": "https://www.riversongplayers.com/lizzie-audition"},
+        {"label": "Contact", "url": "https://www.riversongplayers.com/contact"},
+        {"label": "Millstone News: Finding Neverland", "url": "https://millstonenews.com/finding-neverland-takes-flight-this-december/"}
+      ]
+    },
     {
       "name": "St. James Breakfast Table",
       "type": "community meal program",
