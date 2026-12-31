@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22",
+  "updated": "2026-12-31",
   "events": [
     {
       "name": "Local Food All Year Long",
@@ -35,6 +35,24 @@
       "links": [
         {"label": "Upcoming events (AGM details)", "url": "https://www.mdcaghall.com/future-events"},
         {"label": "About the Society", "url": "https://www.mdcaghall.com/about"}
+      ]
+    },
+    {
+      "name": "The Hunger Stop Community Open House",
+      "date": "2027-01-17",
+      "when": "Sunday, January 17, 2027 — 2 to 4 p.m.",
+      "venue": "115 Industrial Avenue, Carleton Place",
+      "organizer": "Lanark County Food Bank – The Hunger Stop",
+      "cost": "Free, open to the public",
+      "blurb": "A thank-you to everyone who funded the food bank's \"forever home\": tour the 4,000 sq ft renovated space bought this year after a year-long property search and celebrate the move into a permanent location. Manager Tammy Parent says the open house is a chance \"to say thanks to everybody who contributed to our project\" — not a volunteer drive, since there is already a waitlist of people wanting to join the team.",
+      "facts": [
+        "\"We're so proud of our renovation and new space,\" Parent told the Lanarkist. \"And we are most proud of the compassionate services that we offer, ensuring nobody goes hungry in our community.\" The event is open to donors, volunteers and community members, with tours of the renovated space and a look at the organization's work.",
+        "Date caveat: the December 30, 2026 article prints \"January 17, 2026\" — evidently a year typo, since it says \"next month\" and calls this a way to \"kick off plans for the new year\". The 115 Industrial Avenue address is corroborated on the food bank's own site. Flagged by watcher DB item 668 (lanarkist-feed, Dec 30 17:36) and the same headline in feed.json.",
+        "The Hunger Stop already appears in the 72915.ca directory; this is its first dated event on the listing. The town's event calendar shows nothing for the food bank, open house or Industrial Avenue on January 17."
+      ],
+      "links": [
+        {"label": "Lanarkist: open house announcement", "url": "https://lanarkist.com/2026/12/30/lanark-county-food-bank-to-host-open-house-celebrating-permanent-move-into-new-location/"},
+        {"label": "Lanark County Food Bank – The Hunger Stop", "url": "https://lanarkcountyfoodbank.ca/"}
       ]
     }
   ]
