@@ -1,6 +1,25 @@
 {
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "profiles": [
+    {
+      "name": "Mississippi Lakes Association",
+      "type": "volunteer lake association / not-for-profit",
+      "place": "Mississippi Lake · Beckwith, Carleton Place, Mississippi Mills, Drummond/North Elmsley",
+      "blurb": "The volunteer association for the roughly 1,200 residential properties around Mississippi Lake — \"Living close to Nature\" — keeping a weekly water-level chart, running a Lake Plan, monitoring water quality, loons and invasive plants, and speaking for the lake to four municipalities.",
+      "facts": [
+        "Incorporated in 2002 (federal not-for-profit 400464-7, confirmation only); over 550 registered members as of February 2025, with a current board of directors and committees/teams. Open doors on the homepage: membership forms, \"Be a Volunteer!\", \"Become a Director!\", donate, report infractions and general inquiries.",
+        "Its water-level chart is produced by MLA from Mississippi Valley Conservation Authority data, with weekly historical levels for 2014–2025 and annual peaks back to 2008. The Mississippi Lake Plan 2015 set six goals, 18 objectives and 65 actions; Lake Plan 2021, adopted May 2021 after a community survey, updated the actions to guide the next five years. It was built with the four municipalities, MVCA, Watersheds Canada, MNRF and the Lanark Health Unit.",
+        "Volunteers look after cautionary buoys, take water quality samples, count loons and run annual invasive aquatic plant surveys. \"Your Mississippi Minute\" has run since September 2015 — 79 editions and 650 subscribers as of September 2026 — with story ideas welcome. Flagged by corpus thread 2026-12-30-mississippi-lake-water-level-rising-dec-30.md, the MLA's own Dec 30 post on the lake's third peak of the year and second record monthly high (5 comments); also a Dec 30 evening edition headline and a WOM recurring-actor item, with no watcher-DB or feed.json mentions."
+      ],
+      "links": [
+        {"label": "mlakes.org", "url": "https://www.mlakes.org/"},
+        {"label": "Lake water levels", "url": "https://www.mlakes.org/lake-water-levels"},
+        {"label": "Our organization", "url": "https://www.mlakes.org/about-us/our-organization"},
+        {"label": "Volunteer with the MLA", "url": "https://www.mlakes.org/about-us/volunteer-with-the-mla"},
+        {"label": "Mississippi Lake Plan", "url": "https://www.mlakes.org/about-us/lake-plan"},
+        {"label": "Your Mississippi Minute", "url": "https://www.mlakes.org/your-mississippi-minute"}
+      ]
+    },
     {
       "name": "Riversong Players",
       "type": "community theatre company",
